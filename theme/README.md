@@ -8,7 +8,7 @@ One look for every Mati Mati project: the main site, the conjugator, Buul, China
 | `mati-theme.css` | The brand tokens: colours, the eight colour series, light and dark surfaces, fonts, radii, and the `.mati-logo` monogram. It styles no element, so any project can load it under its own styles. |
 | `mati-base.css` | Optional: base type and the main site's components (pills, pill groups, chips, tags, frosted panels, the floating HUD header, the footer card). A new project can use it to look like the main site from the start. |
 | `img/` | Favicon, logo monogram and the P11 star pattern. |
-| `vite.js` | Plugin for Vite projects in this repository (Buul, Chinamitl). |
+| `vite.js` | Plugin for Vite projects in this repository (Chinamitl). |
 
 ## Palette of the day
 
@@ -28,7 +28,7 @@ Use the roles, never raw hex values, so the palette of the day and dark mode jus
 
 ## Use it in a new project
 
-Static pages, with the theme copied next to them at build time (as Epi-Olmec does):
+Static pages, with the theme copied next to them at build time (as Epi-Olmec and Buul do):
 
 ```html
 <head>

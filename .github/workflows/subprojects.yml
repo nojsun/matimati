@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [buul, chinamitl]
+        project: [chinamitl]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [coniugatio, epi-olmec]
+        project: [buul, coniugatio, epi-olmec]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -49,4 +49,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ${{ matrix.project }}
+      # The WebAssembly crates (coniugatio-wasm, epi-olmec-wasm) are built by pages.yml;
+      # Buul's app crate also builds and tests natively.
       - run: cargo test --workspace --exclude ${{ matrix.project }}-wasm

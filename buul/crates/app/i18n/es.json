@@ -1,0 +1,230 @@
+{
+  "subtitle": "El juego de mesa maya",
+  "mainSite": {
+    "label": "Volver a Mati Mati",
+    "href": "../"
+  },
+  "menu": "Menú",
+  "nav": {
+    "playOnline": "Jugar en línea",
+    "joinGame": "Unirse con un código",
+    "playBots": "Jugar con bots",
+    "learn": "Aprender",
+    "settings": "Configuración",
+    "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro",
+    "account": "Cuenta",
+    "aboutUs": "Sobre nosotros"
+  },
+  "close": "Cerrar",
+  "modeBlurbs": {
+    "race": "Carrera del maíz: corre contra tu oponente para coronar a tus tropas",
+    "capture": "Modo captura: lucha contra tus enemigos y captura sus ejércitos"
+  },
+  "player": "Jugador {0}",
+  "roll": "Lanzar",
+  "crownedPieces": "Piezas coronadas",
+  "capturedPieces": "Piezas capturadas",
+  "status": {
+    "victory": "¡Victoria!",
+    "defeated": "Derrota",
+    "draw": "¡Empate!",
+    "waiting": "Esperando al otro jugador",
+    "thinking": "Pensando…",
+    "yourTurn": "Tu turno: ¡lanza los dados!",
+    "pick": "Sacaste {0}: elige una pieza",
+    "confirm": "Pulsa la casilla marcada para mover"
+  },
+  "target": {
+    "move": "Mover aquí",
+    "capture": "Mover aquí y capturar",
+    "crown": "Mover aquí y coronar la pieza",
+    "base": "Vuelve a la base",
+    "rescue": "Capturar y rescatar tu pieza",
+    "truce": "Capturar al rescatador: tregua, el intercambio vuelve a la base"
+  },
+  "event": {
+    "rescue": "¡Rescate! La pieza capturada vuelve a la base",
+    "truce": "¡Tregua! Las piezas del intercambio vuelven a la base"
+  },
+  "wins": "¡Gana {0}!",
+  "result": {
+    "race": "Las cinco piezas coronadas",
+    "capture": "Las cinco piezas enemigas capturadas"
+  },
+  "playAgain": "Jugar de nuevo",
+  "viewBoard": "Ver el tablero",
+  "online": {
+    "createTitle": "Jugar {0} en línea",
+    "joinTitle": "Unirse a la partida de un amigo",
+    "waitingTitle": "Invita a tu amigo",
+    "playingAs": "Jugarás como {0}.",
+    "guestIntro": "Elige un apodo para esta partida, o inicia sesión para usar tu cuenta.",
+    "orSignIn": "Mejor iniciar sesión con Google",
+    "needsNickname": "Primero crea tu apodo en Cuenta.",
+    "openAccount": "Abrir Cuenta",
+    "create": "Crear partida",
+    "join": "Unirse",
+    "connecting": "Conectando…",
+    "codeLabel": "Código de partida",
+    "inviteLabel": "Enlace de invitación",
+    "share": "Envía este código o enlace a tu amigo. La partida empieza en cuanto se una.",
+    "shareText": "¡Juega Buul conmigo!",
+    "copyLink": "Copiar enlace",
+    "copied": "¡Copiado!",
+    "shareButton": "Compartir…",
+    "waiting": "Esperando a que tu amigo se una…",
+    "cancel": "Cancelar esta partida",
+    "trust": "Los dados se lanzan en el dispositivo de cada jugador, así que juega con personas de confianza.",
+    "errors": {
+      "bad-code": "Escribe el código de 6 dígitos.",
+      "not-found": "No hay ninguna partida esperando con ese código. Revísalo con tu amigo.",
+      "full": "Esa partida ya empezó con otra persona.",
+      "guests-disabled": "Jugar como invitado aún no está activado. Inicia sesión con Google.",
+      "connection": "No se pudo conectar. Revisa tu internet e inténtalo de nuevo."
+    },
+    "you": "Tú",
+    "opponentTurn": "{0} está jugando…",
+    "waitingStatus": "Esperando a que tu amigo se una…",
+    "left": "{0} salió de la partida",
+    "backToBots": "Jugar contra un bot",
+    "leave": "Salir de la partida"
+  },
+  "gameId": "ID de partida",
+  "moves": "Movimientos",
+  "noMoves": "Aún no hay movimientos",
+  "pass": "pasa",
+  "personality": {
+    "aggressive": "Agresivo",
+    "defensive": "Defensivo",
+    "moderate": "Moderado"
+  },
+  "personalityHint": {
+    "aggressive": "Busca capturas y avanza sin miedo.",
+    "defensive": "Mantiene sus piezas fuera de peligro.",
+    "moderate": "Equilibra ataque y seguridad."
+  },
+  "settingsPanel": {
+    "title": "Configuración",
+    "language": "Idioma",
+    "sound": "Sonido",
+    "soundOn": "Activado",
+    "soundOff": "Desactivado",
+    "color": "Color de tus piezas",
+    "colorHint": "En las partidas en línea tu amigo también lo ve. Si tu rival tiene el mismo color, el suyo cambia en tu pantalla.",
+    "colors": {
+      "turquoise": "Turquesa",
+      "orange": "Naranja",
+      "mayaRed": "Rojo maya",
+      "mayaYellow": "Amarillo maya",
+      "lightGreen": "Verde claro",
+      "mexicanPink": "Rosa mexicano",
+      "mayaBlue": "Azul maya",
+      "purple": "Morado",
+      "cacao": "Cacao",
+      "obsidian": "Obsidiana"
+    },
+    "opponent": "Rival bot",
+    "opponentHint": "Para las partidas contra bots. El cambio se aplica de inmediato.",
+    "random": "Aleatorio",
+    "randomHint": "Un rival distinto en cada partida."
+  },
+  "account": {
+    "title": "Cuenta",
+    "loading": "Cargando…",
+    "intro": "Inicia sesión para conservar tus estadísticas en cualquier dispositivo. Siempre puedes jugar sin cuenta.",
+    "signIn": "Continuar con Google",
+    "ageNote": "Las cuentas son para mayores de 13 años. Solo guardamos un apodo y tus estadísticas de juego.",
+    "privacyLink": "Lee nuestra política de privacidad",
+    "createTitle": "Crea tu apodo",
+    "createIntro": "Elige cómo quieres que te llamen en Buul. Por favor, no uses tu nombre real.",
+    "create": "Crear",
+    "suggest": "Sugerir un apodo",
+    "nickname": "Apodo",
+    "nicknameHint": "Se muestra en lugar de tu nombre real. De 2 a 20 caracteres.",
+    "nicknameProblems": {
+      "length": "Usa entre 2 y 20 caracteres.",
+      "characters": "Usa solo letras, números, espacios y _ - . (sin espacios dobles).",
+      "offensive": "Ese apodo no está permitido. Por favor, elige uno respetuoso."
+    },
+    "save": "Guardar",
+    "saved": "Guardado",
+    "stats": "Tus estadísticas (partidas contra bots)",
+    "mode": "Modo",
+    "played": "Jugadas",
+    "won": "Ganadas",
+    "signOut": "Cerrar sesión",
+    "deleteAccount": "Eliminar mi cuenta",
+    "deleteConfirm": "Esto elimina para siempre tu apodo, tus estadísticas y tu cuenta. Google te pedirá que confirmes que eres tú.",
+    "deleteYes": "Sí, eliminar todo",
+    "cancel": "Cancelar",
+    "profileFailed": "Iniciaste sesión, pero no se pudo cargar tu perfil.",
+    "retry": "Reintentar",
+    "errors": {
+      "unauthorized-domain": "El inicio de sesión aún no está activado para esta dirección web.",
+      "popup-blocked": "Tu navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "other": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "body": "<p><em>Última actualización: octubre de 2026.</em> Buul es un proyecto de <strong>Mati Mati</strong>. Preguntas o solicitudes: <a href=\"mailto:matimati.info@gmail.com\">matimati.info@gmail.com</a>.</p><h3>Jugar sin cuenta</h3><p>No recopilamos ningún dato personal. Tu idioma, sonido y bot elegido se guardan solo en tu propio navegador.</p><h3>Iniciar sesión</h3><p>Las cuentas usan «Continuar con Google» a través de Firebase Authentication, un servicio de Google. Para iniciar tu sesión, Firebase recibe el correo, el nombre y la foto de tu cuenta de Google. Solo los usamos para iniciar tu sesión: no mostramos tu nombre ni tu foto, y nunca te enviamos correos.</p><h3>Qué guardamos</h3><p>El apodo que elijas, tus estadísticas de juego (partidas jugadas y ganadas contra bots en cada modo) y la fecha en que creaste tu cuenta. Se guardan en Google Cloud Firestore, en centros de datos de la Unión Europea.</p><h3>Jugar en línea</h3><p>Para jugar en línea sin cuenta, Firebase le da a tu navegador un identificador anónimo aleatorio, sin correo ni nombre. Mientras dura una partida en línea guardamos los apodos de ambos jugadores, ese identificador o el de tu cuenta, y las jugadas. Tu rival ve tu apodo. La partida se elimina cuando ambos jugadores salen. Una partida sin terminar se elimina cuando tiene dos días, la próxima vez que alguno de sus jugadores juegue en línea, y al crear una partida nueva se eliminan tus invitaciones anteriores sin respuesta. Puedes pedirnos que eliminemos cualquier partida en cualquier momento.</p><h3>Lo que nunca hacemos</h3><p>Sin anuncios, sin analíticas, sin rastreo, y nunca vendemos ni compartimos tus datos.</p><h3>Quién puede verlos</h3><p>Solo tú, además de tu apodo para tu rival en una partida en línea. Las reglas de seguridad impiden que cualquier otra persona lea o cambie tus datos. El equipo de Mati Mati solo puede acceder a la base de datos para mantener el servicio.</p><h3>Dónde se procesan</h3><p>Firebase es operado por Google, así que los datos de inicio de sesión pueden procesarse fuera de tu país, incluso en Estados Unidos, bajo las condiciones de protección de datos de Google.</p><h3>Eliminar tus datos</h3><p>Abre <strong>Cuenta → Eliminar mi cuenta</strong> para borrar al instante y para siempre tu apodo, tus estadísticas, tus partidas en línea y tu cuenta, o escríbenos y lo haremos por ti.</p><h3>Menores</h3><p>Las cuentas y el juego en línea son para mayores de 13 años. Quienes sean menores pueden jugar contra los bots, que no guarda nada sobre ellos.</p><h3>Cambios</h3><p>Si esta política cambia, actualizaremos esta página y su fecha.</p>"
+  },
+  "about": {
+    "title": "Sobre nosotros",
+    "intro": "¡Te damos la bienvenida! Somos <strong>Mati Mati</strong>, una comunidad dedicada a enseñar, investigar y reunir recursos sobre comunidades minoritarias de todo el mundo.",
+    "buul": "Esta edición digital de Buul forma parte de ese trabajo: una manera de compartir un juego maya tradicional con todas las personas que quieran aprenderlo y jugarlo.",
+    "contact": "Nos encantará saber de ti. Puedes escribirnos o seguir nuestro trabajo aquí:",
+    "email": "Correo",
+    "privacy": "Política de privacidad"
+  },
+  "learn": {
+    "title": "Aprende a jugar Buul",
+    "tabs": {
+      "history": "Historia",
+      "basics": "Cómo jugar",
+      "race": "Ixi’im Beel",
+      "capture": "Noj Ba’atel"
+    },
+    "history": "<p>El Buul (también escrito <em>bul</em>) es un juego tradicional de los pueblos mayas de Mesoamérica. Relatos de principios del siglo XX lo describen en comunidades mayas mopán del sur de Belice, y todavía se recuerda en comunidades mayas de Belice y Guatemala.</p><h3>Maíz como dados</h3><p>En lugar de dados con números, se lanzaban granos de maíz marcados o quemados por un lado. El número de caras marcadas indicaba cuánto avanzar, y si no salía ninguna marca se contaba cinco. Los cuatro puntos junto a cada botón Lanzar representan esos cuatro granos.</p><h3>Una carrera y una batalla</h3><p>Dos bandos avanzan sus piezas uno hacia el otro a lo largo de un camino. Una pieza que alcanza a un enemigo lo captura, así que cada tirada es una elección entre adelantarse y atacar.</p><h3>Los dos modos de esta app</h3><p><strong>Ixi’im Beel</strong>, más o menos «el camino del maíz», es una carrera para coronar todas tus piezas. <strong>Noj Ba’atel</strong>, más o menos «la gran batalla», es una lucha para capturar a todo el ejército enemigo.</p>",
+    "basics": {
+      "boardTitle": "El tablero",
+      "board": "El tablero tiene 11 columnas, de la A a la K, y 5 filas. Cada jugador tiene cinco piezas, una por fila. El turquesa empieza en la columna A y avanza hacia la derecha; el naranja empieza en la K y avanza hacia la izquierda. Cada pieza se queda siempre en su fila.",
+      "startCaption": "Posición inicial.",
+      "rollTitle": "Lanzar",
+      "roll": "Pulsa <strong>Lanzar</strong> para tirar cuatro dados de dos caras. Cuenta las caras marcadas (rellenas): esas son las columnas que avanzas. Si no hay ninguna marcada, avanzas 5.",
+      "moveTitle": "Mover",
+      "move": "Después de lanzar, haz clic en una de tus piezas resaltadas: un círculo punteado muestra dónde caería. Haz clic en ese círculo (o de nuevo en la pieza) para moverla. Fuera de tu columna inicial solo puedes tener una pieza por columna, así que no puedes entrar en una columna donde ya tienes una. Si ninguna pieza puede moverse, pasas el turno.",
+      "blockedCaption": "Con un 2, la pieza de la C no puede moverse: el turquesa ya tiene una pieza en la columna E.",
+      "captureTitle": "Capturar",
+      "capture": "Si entras en una columna donde hay una pieza enemiga, la capturas, aunque esté en otra fila. Las piezas que esperan en su columna inicial están a salvo.",
+      "captureCaption": "Con un 2, el turquesa pasa de la C a la E y captura la pieza naranja de la columna E."
+    },
+    "race": {
+      "goal": "<strong>Objetivo:</strong> ser el primero en coronar tus cinco piezas. Cada pieza coronada vale un punto y pasa a tu barra de <strong>Piezas coronadas</strong>.",
+      "exactTitle": "Coronar requiere la tirada exacta",
+      "exact": "Una pieza solo se corona cuando cae exactamente en la última columna (la K para el turquesa, la A para el naranja).",
+      "exactCaption": "Desde la columna I, un 2 cae justo en la K y la pieza se corona.",
+      "overTitle": "Pasarse",
+      "over": "Si la tirada lleva la pieza más allá de la última columna, vuelve a su columna inicial.",
+      "overCaption": "Desde la columna I, un 3 se pasaría del final, así que la pieza vuelve a la A.",
+      "capturesTitle": "Capturas",
+      "captures": "Una pieza capturada no se pierde: vuelve a su columna inicial y tiene que recorrer todo el camino otra vez.",
+      "capturesCaption": "El turquesa captura en la columna E y la pieza naranja vuelve a la K."
+    },
+    "capture": {
+      "goal": "<strong>Objetivo:</strong> ser el primero en capturar las cinco piezas enemigas. Cada captura pasa a tu barra de <strong>Piezas capturadas</strong>.",
+      "outTitle": "Las piezas capturadas quedan fuera",
+      "out": "Una pieza capturada sale del juego para siempre, así que cada captura debilita al ejército enemigo.",
+      "outCaption": "El turquesa captura en la columna E y la pieza naranja queda fuera del juego.",
+      "endTitle": "Llegar al final",
+      "end": "En este modo no hay coronas. Una pieza que llega a la última columna, o se pasa, vuelve a su columna inicial y sigue luchando.",
+      "endCaption": "Desde la columna I, un 2 llega a la K, así que la pieza vuelve a la A.",
+      "rescueTitle": "Rescate",
+      "rescue": "Si capturas la pieza enemiga que capturó una de las tuyas en su último turno, rescatas tu pieza: vuelve a tu base, el enemigo pierde el punto por ella y tú ganas un punto por tu captura.",
+      "truceTitle": "Tregua",
+      "truce": "Si la pieza que hizo el rescate es capturada justo en el turno siguiente, hay tregua: todas las piezas que participaron en el intercambio vuelven a su base, las demás se quedan donde están y los marcadores vuelven a como estaban antes del intercambio."
+    }
+  }
+}

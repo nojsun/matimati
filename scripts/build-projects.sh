@@ -7,7 +7,7 @@
 #
 # The argument is the address the whole site is served under (GitHub Pages: the
 # repository name). Needs Rust with the wasm32-unknown-unknown target,
-# wasm-bindgen-cli 0.2.100 and Node.js.
+# wasm-bindgen-cli 0.2.100 and Node.js (for Chinamitl).
 set -euo pipefail
 base="${1:-}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,8 +39,10 @@ done
 (cd "$root/epi-olmec" && cargo run -p epi-olmec-forge --release && cargo run -p epi-olmec-site --release)
 rm -rf "$dist/epi-olmec" && cp -r "$root/epi-olmec/dist" "$dist/epi-olmec"
 
-# Buul and Chinamitl are Vite apps with relative asset paths.
-for p in buul chinamitl; do
-  (cd "$root/$p" && npm ci && npm run build)
-  rm -rf "$dist/$p" && cp -r "$root/$p/dist" "$dist/$p"
-done
+# Buul (Rust and WebAssembly) uses relative links too.
+(cd "$root/buul" && cargo run -p buul-site --release)
+rm -rf "$dist/buul" && cp -r "$root/buul/dist" "$dist/buul"
+
+# Chinamitl is a Vite app with relative asset paths.
+(cd "$root/chinamitl" && npm ci && npm run build)
+rm -rf "$dist/chinamitl" && cp -r "$root/chinamitl/dist" "$dist/chinamitl"

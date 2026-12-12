@@ -37,11 +37,12 @@ jobs:
             .
             coniugatio
             epi-olmec
+            buul
 
       - name: Install wasm-bindgen
         uses: taiki-e/install-action@v2
         with:
-          # Keep in sync with coniugatio/ and epi-olmec/crates/wasm/Cargo.toml
+          # Keep in sync with coniugatio/, epi-olmec/crates/wasm/ and buul/crates/app/Cargo.toml
           tool: wasm-bindgen@0.2.100
 
       - uses: actions/setup-node@v4
