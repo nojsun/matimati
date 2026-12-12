@@ -2,8 +2,8 @@
 
 /* Sticky header: the keyboard and the preview share one screen. */
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.button--light { background: var(--surface); color: var(--mati-cacao-rojo); }
-.button--ghost { background: transparent; color: var(--on-solid); box-shadow: inset 0 0 0 2px currentColor; }
+.button--light { background: var(--boton-bg); color: var(--boton-texto); }
+.button--ghost { background: transparent; color: var(--serie-texto); box-shadow: inset 0 0 0 2px currentColor; }
 .button--soft { background: var(--serie-fondo); color: var(--serie-texto); }
 .hero-sample {
   background: var(--mati-pastel-rosa-crema);
@@ -212,47 +212,18 @@
 }
 .lang-switch { background: transparent; cursor: pointer; }
 
-/* ---------- Purple identity: Mati Mati "Jacaranda" series (§4 C) ----------
-   Berenjena (solid) + Lila Suave (pastel) + Guayaba (accent), and Jacaranda /
-   Glicina for details. Overrides the brand's default terracota hero and
-   cacao footer for this site only. */
-:root {
-  --violet-solid: #4A2F5B;     /* Berenjena — white text 11.4:1 */
-  --violet-mid: #7A63A8;       /* Jacaranda — white text 5.0:1 */
-  --violet-soft: #A898C9;      /* Glicina */
-  --violet-pastel: #E8E4F1;    /* Lila Suave — Tinta 13.1:1 */
-  --violet-pastel-2: #DBD6E5;  /* Lavanda Humo */
-  --footer: var(--violet-solid);
+/* The page takes the palette of the day (theme/mati-theme.js), like every
+   Mati Mati project; these old names follow it. */
+:root, [data-serie] {
+  --violet-solid: var(--serie-solido);
+  --violet-mid: var(--serie-solido);
+  --violet-soft: var(--serie-trazo);
+  --violet-pastel: var(--serie-fondo);
+  --violet-pastel-2: var(--serie-fondo);
 }
-.hero { background: var(--violet-solid); }
-.hero .tag { background: var(--violet-pastel); color: var(--violet-solid); }
-.button--light { color: var(--violet-solid); }
-.hero-sample { background: var(--violet-pastel); }
-.site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--violet-pastel); color: var(--violet-solid); }
-.lang-switch, .theme-toggle { border-color: var(--violet-solid); color: var(--violet-solid); }
-.lang-switch:hover, .lang-switch:focus-visible,
-.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--violet-solid); color: var(--mati-papel); }
-.cta-card { background: var(--violet-pastel-2); }
-.cta-card h2 { color: var(--violet-solid); }
-.donate::before { color: var(--violet-solid); }
-/* P05-style woven diamonds in lila, in place of the terracota greca. */
-.pattern-violet {
-  background-color: var(--violet-pastel);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M0 12 8 4l8 8-8 8zM16 12l8-8 8 8-8 8z' fill='none' stroke='%23A898C9' stroke-width='2.5'/%3E%3Ccircle cx='8' cy='12' r='2' fill='%237A63A8'/%3E%3Ccircle cx='24' cy='12' r='2' fill='%237A63A8'/%3E%3C/svg%3E");
-  background-size: 32px 24px;
-}
-:root[data-theme="dark"] {
-  --footer: #2C1C38;
-  --violet-pastel: #2C2438;
-  --violet-pastel-2: #33293F;
-}
-:root[data-theme="dark"] .hero { background: #3A2548; }
-:root[data-theme="dark"] .hero .tag { background: #E8E4F1; color: #4A2F5B; }
-:root[data-theme="dark"] .button--light { background: #E8E4F1; color: #4A2F5B; }
-:root[data-theme="dark"] .lang-switch,
-:root[data-theme="dark"] .theme-toggle,
-:root[data-theme="dark"] .cta-card h2,
-:root[data-theme="dark"] .site-nav a:hover { color: #C9B3EA; border-color: #C9B3EA; }
+.hero-sample { background: var(--surface); }
+.cta-card { background: var(--serie-fondo); }
+.cta-card h2 { color: var(--serie-titulo); }
 
 /* ---------- Folding sections (details) ---------- */
 .fold > summary {

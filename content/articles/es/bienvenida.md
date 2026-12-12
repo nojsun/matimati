@@ -14,7 +14,7 @@ Hoy abrimos la revista de Mati Mati: un espacio para leer, con calma, sobre las 
 - **Palabras** con su significado, su uso y la lengua y variante de donde vienen.
 - **Historias** de las lenguas, de las comunidades que las hablan y de quienes las enseñan.
 - **Conceptos** para entender mejor cómo funcionan: escritura, sonidos, verbos.
-- **Herramientas** gratuitas para practicar, como nuestro [conjugador](https://nojsun.github.io/matimati/coniugatio/).
+- **Herramientas** gratuitas para practicar, como nuestro [conjugador](https://nojsun.github.io/matimati/conjugator/).
 
 ## Una palabra para empezar
 

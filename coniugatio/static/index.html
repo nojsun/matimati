@@ -4,19 +4,15 @@
   <meta charset="utf-8">
   <base href="{{base}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#2f6b73">
-  <script>
-    // Light or dark theme before the first paint: the saved choice, else light.
-    document.documentElement.dataset.theme = "light";
-    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-  </script>
+    <meta name="theme-color" content="#FFF9F5">
+  <script src="static/theme/mati-theme.js"></script>
   <title>Mati Mati · Conjugador</title>
   <meta name="description" content="Conjuga verbos en lenguas indígenas de América con Mati Mati.">
-  <link rel="icon" href="static/img/mati-logo-petroleo.png" type="image/png">
+  <link rel="icon" href="static/theme/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700;800&family=Noto+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="static/theme/mati-theme.css">
   <link rel="stylesheet" href="static/css/mati.css">
 </head>
 <body>

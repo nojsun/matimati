@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme/mati-theme.js?v={{v}}"></script>
   <script>
-    // Light or dark theme and page language before the first paint.
-    document.documentElement.dataset.theme = "light";
+    // Page language before the first paint (the theme: theme/mati-theme.js).
     try {
-      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
       // ?lang=en or ?lang=es (used by links from the main Mati Mati site) wins and is remembered.
       var urlLang = new URLSearchParams(location.search).get("lang");
       if (urlLang === "en" || urlLang === "es") localStorage.setItem("lang", urlLang);
@@ -16,14 +15,15 @@
   </script>
   <title>Mati Mati · Escritura epi-olmeca</title>
   <meta name="description" content="Escribe con el silabario epi-olmeca en columnas, cambia el color y descarga un PNG sin fondo. Tres tipografías gratuitas de Mati Mati.">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="theme/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700;800&family=Noto+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="theme/mati-theme.css?v={{v}}">
   <link rel="stylesheet" href="css/mati.css?v={{v}}">
   <link rel="stylesheet" href="css/app.css?v={{v}}">
 </head>
-<body data-serie="jacaranda">
+<body>
   <a class="skip-link" href="#teclado" data-i18n="skip">Ir al teclado</a>
   <header class="site-header" data-site-header></header>
 

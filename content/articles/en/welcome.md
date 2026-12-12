@@ -14,7 +14,7 @@ Today we're opening the Mati Mati magazine: a place to read, at your own pace, a
 - **Words**, with their meaning, how they're used, and the language and variety they come from.
 - **Stories** about the languages, the communities that speak them and the people who teach them.
 - **Ideas** to better understand how they work: writing, sounds, verbs.
-- Free **tools** to practice, like our [verb conjugator](https://nojsun.github.io/matimati/coniugatio/en/).
+- Free **tools** to practice, like our [verb conjugator](https://nojsun.github.io/matimati/conjugator/en/).
 
 ## A word to start with
 

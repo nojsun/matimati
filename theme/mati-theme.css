@@ -1,0 +1,154 @@
+/* Mati Mati · shared theme: design tokens for every Mati Mati project.
+   Source: Manual de Identidad Visual v2.0 (octubre de 2026).
+   §04 colours · §05 type · §07 grid (8 px module).
+
+   This file only defines custom properties: it styles no element, so any
+   project can load it first and keep its own components. mati-base.css adds
+   the shared base styles and components (pills, chips, HUD, footer card).
+
+   Theming has two independent switches on <html>, set before the first paint
+   by mati-theme.js:
+     data-serie="mati|mar|milpa|jacaranda|fiesta|anil|barro|noche"
+       the palette of the day (any element can fix its own with data-serie)
+     data-theme="light|dark"
+   Every contrast pair below was checked against WCAG 2.1 AA.
+
+   Roles to use in components:
+     --bg --surface --ink --muted --line --line-soft --panel --shadow --shadow-lg
+     --serie-fondo (pastel) --serie-solido --serie-acento --serie-titulo
+     --serie-texto (small text on bg or pastel) --serie-trazo (pattern lines)
+     --boton-bg / --boton-texto (filled buttons) --panel-bg / --panel-texto
+     --font-titulo --font-cuerpo --r --r-lg --r-tag */
+/* ---------- Brand colours (§04) ---------- */
+:root {
+  --mati-tinta: #2B1D1A;        /* warm black: never #000 */
+  --mati-papel: #FFF9F5;
+  --mati-blanco: #FFFFFF;
+  --mati-hueso: #F0EAE6;
+  --mati-terracota: #C1502E;
+  --mati-cacao-rojo: #7A2E1D;
+  --mati-mostaza: #D9A93F;
+  --mati-turquesa-mar: #44989D;
+  --mati-cafe-tierra: #5A3F33;
+  --mati-rosa-crema: #FFE7E0;
+
+  --font-titulo: "Fredoka", "Noto Sans", system-ui, sans-serif;
+  --font-cuerpo: "Nunito Sans", "Noto Sans", system-ui, sans-serif;
+
+  --r: 28px;            /* cards and panels (Manual: 28 / 44 px) */
+  --r-lg: 44px;
+  --r-tag: 14px;
+}
+html:lang(zh) {
+  --font-titulo: "Fredoka", "Noto Sans SC", system-ui, sans-serif;
+  --font-cuerpo: "Nunito Sans", "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* ---------- Light / dark surfaces ---------- */
+:root {
+  color-scheme: light;
+  --bg: var(--mati-papel);
+  --surface: var(--mati-blanco);
+  --ink: var(--mati-tinta);
+  --muted: var(--mati-cafe-tierra);   /* 9.2:1 on papel */
+  --line: rgba(43, 29, 26, 0.12);    /* hairlines, as in Chinamitl */
+  --line-soft: #EBE3DE;
+  --shadow: 0 10px 30px rgba(43, 29, 26, 0.14);
+  --shadow-lg: 0 24px 60px rgba(43, 29, 26, 0.22);
+  --panel: rgba(255, 249, 245, 0.9);  /* frosted HUD panels */
+}
+/* Dark mode uses only brand colours (§04): Tinta background, Grafito surfaces,
+   Hueso text, Lino secondary text, Piedra lines. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--mati-tinta);
+  --surface: #3A3532;                 /* Grafito */
+  --ink: var(--mati-hueso);           /* 13.6:1 on Tinta */
+  --muted: #B8A890;                   /* Lino, 7.0:1 on Tinta */
+  --line: rgba(240, 234, 230, 0.12);
+  --line-soft: #3A3532;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --panel: rgba(43, 29, 26, 0.88);    /* Tinta, frosted */
+}
+
+/* ---------- The eight series (§04 C), raw values ----------
+   pastel 60 % · solido 30 % · acento 10 % · oscuro = large text on pastel
+   texto = small text on pastel · trazo = pattern line on pastel
+   dfondo / dtrazo = the same roles in dark mode (dark solids of each family);
+   dtexto = small text in dark mode when the pastel falls short (Mar) */
+:root, [data-serie="mati"] {
+  --s-pastel: #FFE7E0; --s-solido: #C1502E; --s-acento: #D9A93F;
+  --s-oscuro: #7A2E1D; --s-texto: #7A2E1D; --s-trazo: #ECBAAB;
+  --s-dfondo: #7A2E1D; --s-dtrazo: #975748; --s-dtexto: initial;
+}
+[data-serie="mar"] {
+  --s-pastel: #CDDFDD; --s-solido: #2F6B73; --s-acento: #3A7A6D;
+  --s-oscuro: #2F6B73; --s-texto: #2B1D1A; --s-trazo: #9EBCBD;
+  --s-dfondo: #2F6B73; --s-dtrazo: #52858A; --s-dtexto: var(--mati-hueso);
+}
+[data-serie="milpa"] {
+  --s-pastel: #D8E6D0; --s-solido: #2F5D4E; --s-acento: #DE7D2A;
+  --s-oscuro: #2F5D4E; --s-texto: #2F5D4E; --s-trazo: #A5BDA9;
+  --s-dfondo: #2F5D4E; --s-dtrazo: #547B6B; --s-dtexto: initial;
+}
+[data-serie="jacaranda"] {
+  --s-pastel: #E8E4F1; --s-solido: #4A2F5B; --s-acento: #E08C8C;
+  --s-oscuro: #4A2F5B; --s-texto: #4A2F5B; --s-trazo: #B9AEC4;
+  --s-dfondo: #4A2F5B; --s-dtrazo: #6D577C; --s-dtexto: initial;
+}
+[data-serie="fiesta"] {
+  --s-pastel: #F4E2C0; --s-solido: #C93A80; --s-acento: #A3AE45;
+  --s-oscuro: #C93A80; --s-texto: #2B1D1A; --s-trazo: #E7B0AD;
+  --s-dfondo: #683547; --s-dtrazo: #875B62; --s-dtexto: initial;
+}
+[data-serie="anil"] {
+  --s-pastel: #CBD5E1; --s-solido: #2E4A7D; --s-acento: #C98A2E;
+  --s-oscuro: #2E4A7D; --s-texto: #2E4A7D; --s-trazo: #9CABC3;
+  --s-dfondo: #1F3552; --s-dtrazo: #455871; --s-dtexto: initial;
+}
+[data-serie="barro"] {
+  --s-pastel: #E4CCB3; --s-solido: #5A3F33; --s-acento: #D9556B;
+  --s-oscuro: #5A3F33; --s-texto: #5A3F33; --s-trazo: #BBA28D;
+  --s-dfondo: #5A3F33; --s-dtrazo: #785E4F; --s-dtexto: initial;
+}
+[data-serie="noche"] {
+  --s-pastel: #E4DFD8; --s-solido: #3A3532; --s-acento: #D9A93F;
+  --s-oscuro: #3A3532; --s-texto: #3A3532; --s-trazo: #B1ACA6;
+  --s-dfondo: #231B2E; --s-dtrazo: #4D4653; --s-dtexto: initial;
+}
+
+/* ---------- Roles used by the components ---------- */
+:root, [data-serie] {
+  --serie-fondo: var(--s-pastel);
+  --serie-solido: var(--s-solido);
+  --serie-acento: var(--s-acento);
+  --serie-titulo: var(--s-oscuro);
+  --serie-texto: var(--s-texto);
+  --serie-trazo: var(--s-trazo);
+  --boton-bg: var(--s-solido);       /* white text ≥ 4.7:1 */
+  --boton-texto: var(--mati-blanco);
+  --panel-bg: var(--s-solido);
+  --panel-texto: var(--mati-blanco);
+}
+:root[data-theme="dark"], :root[data-theme="dark"] [data-serie] {
+  --serie-fondo: var(--s-dfondo);
+  --serie-titulo: var(--s-pastel);   /* large text: ≥ 4.38:1 on dfondo */
+  --serie-texto: var(--s-dtexto, var(--s-pastel)); /* small text: ≥ 5:1 */
+  --serie-trazo: var(--s-dtrazo);
+  --boton-bg: var(--s-pastel);       /* tinta text ≥ 10:1 */
+  --boton-texto: var(--mati-tinta);
+  --panel-bg: var(--s-dfondo);
+  --panel-texto: var(--mati-hueso);
+}
+
+
+/* ---------- Logo ----------
+   The MA/TI monogram in the current text colour: <span class="mati-logo"></span>.
+   The only class in this file, so every project draws the same logo. */
+.mati-logo {
+  display: inline-block; width: 36px; height: 36px; flex: none;
+  background-color: currentColor;
+  -webkit-mask: url("img/mati-logo.svg") center / contain no-repeat;
+  mask: url("img/mati-logo.svg") center / contain no-repeat;
+}

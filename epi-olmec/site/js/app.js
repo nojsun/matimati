@@ -220,13 +220,6 @@ function applyI18n() {
 }
 
 // ---------- Header and footer (Mati Mati) ----------
-const LOGO_SVG = `
-<svg viewBox="0 0 100 100" role="img" aria-label="Mati Mati" fill="currentColor">
-  <path d="M0 46V3h12l11 15 11-15h12v43H35V22L23 36 11 22v24z"/>
-  <path fill-rule="evenodd" d="M54 46V14C54 7 59 3 66 3h22c7 0 12 4 12 11v32H89V33H65v13zm11-23h24v-8c0-1-1-2-2-2H67c-1 0-2 1-2 2z"/>
-  <path d="M0 54h46v11H28.5v35h-11V65H0z"/>
-  <path d="M54 54h46v11H82.5v24H100v11H54V89h17.5V65H54z"/>
-</svg>`;
 const MOON = `<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>`;
 const SUN = `<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>`;
 const DONATE_URL = "https://ko-fi.com/suondilut";
@@ -238,9 +231,9 @@ function renderChrome() {
   const dark = document.documentElement.dataset.theme === "dark";
   document.querySelector("[data-site-header]").innerHTML = `
     <div class="wrap">
-      <a class="brand" href="${mainSite()}" title="${T("mainSite")}">${LOGO_SVG}<span>Mati Mati</span></a>
+      <a class="brand" href="${mainSite()}" title="${T("mainSite")}"><span class="mati-logo" aria-hidden="true"></span><span>Mati Mati</span></a>
       <div class="header-end">
-        <nav class="site-nav" aria-label="Principal"><ul>
+        <nav class="site-nav seg" aria-label="Principal"><ul>
           <li><a href="${mainSite()}"><span aria-hidden="true">← </span>Mati Mati</a></li>
           <li><a href="#teclado">${T("keyboard")}</a></li>
           <li><a href="#tipografias">${T("fonts")}</a></li>
@@ -253,7 +246,7 @@ function renderChrome() {
     </div>`;
   document.querySelector("[data-site-footer]").innerHTML = `
     <div class="wrap">
-      <a class="brand" href="${mainSite()}" title="${T("mainSite")}">${LOGO_SVG}<span>Mati Mati</span></a>
+      <a class="brand" href="${mainSite()}" title="${T("mainSite")}"><span class="mati-logo" aria-hidden="true"></span><span>Mati Mati</span></a>
       <p>${T("footer")}<br>${T("follow")} <a href="https://www.instagram.com/matidemati" rel="noopener">@matidemati</a>.</p>
       <a class="donate donate--footer" href="${DONATE_URL}" target="_blank" rel="noopener">${T("donate")}</a>
     </div>`;
@@ -261,9 +254,8 @@ function renderChrome() {
 
 document.addEventListener("click", (ev) => {
   if (ev.target.closest?.("[data-theme-toggle]")) {
-    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("theme", theme); } catch {}
+    // theme/mati-theme.js remembers the choice for every Mati Mati project.
+    const theme = window.MatiTheme?.toggleTheme() ?? "light";
     renderChrome();
     renderAll();
   }
@@ -491,7 +483,9 @@ function heroSample() {
   const c = $("#hero-canvas");
   if (!c || !DATA) return;
   const toks = JSON.parse(spell(T("sample"), true));
-  const opt = { ...DEFAULTS, style: "juego", size: 120, color: "#4A2F5B", colgap: 18 };
+  // In the colour of the palette of the day.
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--serie-titulo").trim() || "#4A2F5B";
+  const opt = { ...DEFAULTS, style: "juego", size: 120, color, colgap: 18 };
   const lay = layout(toks, opt);
   c.width = lay.width * 2;
   c.height = lay.height * 2;
@@ -609,7 +603,7 @@ function buildCorpus() {
   box.querySelectorAll("canvas.word-signs").forEach((c) => {
     const w = CORPUS.words[Number(c.dataset.i)];
     const toks = JSON.parse(spell(w.in, true));
-    const opt = { ...DEFAULTS, style: state.style, size: 46, color: getComputedStyle(document.body).getPropertyValue("--mati-tinta").trim() || "#2B1D1A", colgap: 6 };
+    const opt = { ...DEFAULTS, style: state.style, size: 46, color: getComputedStyle(document.body).getPropertyValue("--ink").trim() || "#2B1D1A", colgap: 6 };
     const lay = layout(toks, opt);
     c.width = lay.width * 2;
     c.height = lay.height * 2;

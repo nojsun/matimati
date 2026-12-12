@@ -41,6 +41,110 @@ const CONTINENTS = [
 ];
 const label = (names, id) => (names[id] ? t(...names[id]) : id);
 
+// Languages with several variants (dialects) share one card, whose button
+// opens the list of variants. To add a dialect, give its data file the
+// group's id ("group": "nahuatl"); to add a group, add it here too.
+const GROUPS = {
+  nahuatl: {
+    name: ["Náhuatl", "Nahuatl", "纳瓦特尔语"],
+    summary: [
+      "Se habla en muchas variantes en el centro y el sur de México. Elige la de tu comunidad.",
+      "Spoken in many variants across central and southern Mexico. Pick the one of your community.",
+      "在墨西哥中部和南部有许多变体。选择你所在社区的那一种。",
+    ],
+  },
+  quechua: {
+    name: ["Quechua", "Quechua", "克丘亚语"],
+    summary: [
+      "Se habla en los Andes, de Ecuador a la Argentina, en variantes que cambian de un valle a otro. Elige una.",
+      "Spoken in the Andes, from Ecuador to Argentina, in variants that change from one valley to the next. Pick one.",
+      "从厄瓜多尔到阿根廷的安第斯山区都在说，不同山谷各有变体。选择一种。",
+    ],
+  },
+};
+
+// One card for a group of variants: a button opens the list of them.
+function groupCard(id, members) {
+  const g = GROUPS[id] ?? { name: [id, id, id], summary: ["", "", ""] };
+  const first = members[0];
+  const count = members.length;
+  const listId = `variantes-${id}`;
+  // A family or region shown only when every variant has it.
+  const shared = (key, names) => (members.every((m) => m[key] === first[key]) ? label(names, first[key]) : "");
+  const variants = members
+    .map((l) => {
+      const inner = `${langWord(l.endonym, "span", "variant-endonym")}
+          <span class="variant-name">${escapeHtml(l.variant || l.name)}</span>
+          <span class="variant-region">${escapeHtml(l.region)}</span>`;
+      return l.status === "available"
+        ? `<li><a class="variant" data-serie="${l.series}" href="${PREFIX}${l.slug}/">${inner}</a></li>`
+        : `<li><span class="variant" data-serie="${l.series}" aria-disabled="true">${inner}</span></li>`;
+    })
+    .join("");
+  return `<div class="language-card language-card--group" data-serie="${first.series}" data-count="${count}">
+    <span class="tag">${count === 1 ? t("1 variante", "1 variant", "1 种变体") : t(`${count} variantes`, `${count} variants`, `${count} 种变体`)}</span>
+    <span class="endonym lang">${escapeHtml(t(...g.name))}</span>
+    <span class="family">${escapeHtml([shared("family", FAMILIES), shared("area", AREAS)].filter(Boolean).join(" · "))}</span>
+    <p class="summary">${escapeHtml(t(...g.summary))}</p>
+    <div class="variants-menu">
+      <button type="button" class="variants-toggle" data-variants-toggle aria-expanded="false" aria-controls="${listId}">
+        ${t("Elige una variante", "Choose a variant", "选择一种变体")} <span aria-hidden="true">▾</span>
+      </button>
+      <ul class="variants" id="${listId}" hidden>${variants}</ul>
+    </div>
+  </div>`;
+}
+
+// The cards of a list of languages, a group of variants on one card in the
+// place of its first member.
+function cards(languages) {
+  const seen = new Set();
+  const out = [];
+  for (const l of languages) {
+    if (!l.group) {
+      out.push({ html: card(l), members: [l] });
+    } else if (!seen.has(l.group)) {
+      seen.add(l.group);
+      const members = languages.filter((m) => m.group === l.group);
+      out.push({ html: groupCard(l.group, members), members });
+    }
+  }
+  // The filters read these: every family and region of the card's languages.
+  const ids = (members, key) => [...new Set(members.map((m) => m[key]).filter(Boolean))].join(" ");
+  return out
+    .map(({ html, members }) => html.replace(/^<(a|div) /, `<$1 data-family="${ids(members, "family")}" data-area="${ids(members, "area")}" `))
+    .join("");
+}
+
+// Opens and closes the variant lists; Escape or a click elsewhere closes them.
+function closeVariants(except) {
+  for (const b of list.querySelectorAll("[data-variants-toggle][aria-expanded='true']")) {
+    if (b === except) continue;
+    b.setAttribute("aria-expanded", "false");
+    document.getElementById(b.getAttribute("aria-controls")).hidden = true;
+  }
+}
+document.addEventListener("click", (ev) => {
+  const button = ev.target.closest?.("[data-variants-toggle]");
+  if (!button) {
+    if (!ev.target.closest?.(".variants")) closeVariants();
+    return;
+  }
+  const open = button.getAttribute("aria-expanded") !== "true";
+  closeVariants(button);
+  button.setAttribute("aria-expanded", String(open));
+  const menu = document.getElementById(button.getAttribute("aria-controls"));
+  menu.hidden = !open;
+  if (open) menu.querySelector("a")?.focus();
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  const open = list.querySelector("[data-variants-toggle][aria-expanded='true']");
+  if (!open) return;
+  closeVariants();
+  open.focus();
+});
+
 function card(lang) {
   const available = lang.status === "available";
   const body = `
@@ -86,7 +190,7 @@ function render(languages) {
       return `
         <section class="continent" data-continent="${c.id}" aria-labelledby="continente-${c.id}">
           <h3 id="continente-${c.id}">${c.name}</h3>
-          ${own.length ? `<div class="language-grid">${own.map((l) => card(l).replace(/^<(a|div) /, `<$1 data-family="${l.family}" data-area="${l.area}" `)).join("")}</div>` : ""}
+          ${own.length ? `<div class="language-grid">${cards(own)}</div>` : ""}
           ${own.length || !c.soon ? "" : `<p class="caption continent-soon">${c.soon}</p>`}
         </section>`;
     }).join("")}
@@ -104,9 +208,9 @@ function render(languages) {
     for (const sec of list.querySelectorAll(".continent")) {
       let inSection = 0;
       for (const el of sec.querySelectorAll(".language-card")) {
-        const ok = Object.entries(want).every(([k, v]) => !v || el.dataset[k] === v);
+        const ok = Object.entries(want).every(([k, v]) => !v || (el.dataset[k] ?? "").split(" ").includes(v));
         el.hidden = !ok;
-        if (ok) inSection++;
+        if (ok) inSection += Number(el.dataset.count ?? 1);
       }
       shown += inSection;
       // Empty sections are hidden while filtering (but "coming soon" stays otherwise).

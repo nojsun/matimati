@@ -3,26 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#2f6b73" />
+    <meta name="theme-color" content="#FFF9F5" />
     <title>Chinamitl · Explorador de chinampas</title>
     <meta name="description" content="Explora, elemento por elemento, una chinampa en low poly y su lugar en Mexiko-Tenochtitlan. Un proyecto de Mati Mati." />
-    <link rel="icon" type="image/png" href="/mati-logo-petroleo.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/style.css" />
-    <script>
-      // Apply the saved theme before first paint to avoid a flash; light is the default.
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem('chinamitl-theme'); } catch (e) {}
-        if (t !== 'dark') t = 'light';
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
   </head>
   <body data-mode="chinampa">
     <canvas id="scene"></canvas>
@@ -30,8 +20,7 @@
     <header class="topbar">
       <div class="brand">
         <a class="home-logo" href="../" data-main-site data-i18n-title="mainSite" data-i18n-aria="mainSite" title="Volver a Mati Mati" aria-label="Volver a Mati Mati"
-          ><img class="logo logo-light" src="/mati-logo-petroleo.png" alt="" width="44" height="44" /><img class="logo logo-dark" src="/mati-logo-blanco.png" alt="" width="44" height="44"
-        /></a>
+          ><span class="mati-logo logo" aria-hidden="true"></span></a>
         <div>
           <h1>Chinamitl</h1>
           <p><span data-i18n="subtitle">Explorador de chinampas · Mexiko-Tenochtitlan</span> · <span data-i18n="by">por Mati Mati</span></p>
@@ -66,8 +55,7 @@
 
     <dialog class="about" id="about" aria-labelledby="aboutTitle">
       <button class="close" id="aboutClose" data-i18n-aria="close" aria-label="Cerrar">×</button>
-      <img src="/mati-logo-petroleo.png" alt="" width="56" height="56" class="about-logo logo-light" />
-      <img src="/mati-logo-blanco.png" alt="" width="56" height="56" class="about-logo logo-dark" />
+      <span class="mati-logo about-logo" aria-hidden="true"></span>
       <h2 id="aboutTitle" data-i18n="aboutTitle">Acerca de Mati Mati</h2>
       <p data-i18n="aboutText1"></p>
       <p data-i18n="aboutText2"></p>

@@ -1,0 +1,19 @@
+[package]
+name = "buul-app"
+version.workspace = true
+edition.workspace = true
+description = "Buul in the browser: the interface, written with Leptos and compiled to WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+buul-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+leptos = { version = "0.8", features = ["csr"] }
+# Keep in sync with the wasm-bindgen-cli version in the root .github/workflows/pages.yml
+wasm-bindgen = "=0.2.100"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlAudioElement", "HtmlMediaElement", "Storage", "Location", "History", "Navigator", "Clipboard", "Screen", "MediaQueryList", "KeyboardEvent", "ResizeObserver", "ScrollToOptions", "ScrollBehavior", "UrlSearchParams", "ShareData", "CssStyleDeclaration", "DomStringMap"] }

@@ -1,0 +1,8 @@
+[package]
+name = "buul-site"
+version.workspace = true
+edition.workspace = true
+description = "Builds Buul into dist/ (WebAssembly, page, styles and the shared Mati Mati theme) and serves it"
+
+[dependencies]
+tiny_http = "0.12"

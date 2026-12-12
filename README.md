@@ -57,7 +57,8 @@ The home page shows the posts listed in `content/instagram.toml`, added by hand 
 
 ## Look and feel
 
-- **Palette of the day:** each day the site takes one of the manual's eight colour series (mati, mar, milpa, jacaranda, fiesta, anil, barro, noche), the same for everyone on that date. Preview one with `?paleta=milpa`. One colour family per page (Manual §04): an article with its own `serie` uses it on its own page only; in lists it takes the palette of the day.
+- **Palette of the day:** each day the site and every project take one of the manual's eight colour series (mati, mar, milpa, jacaranda, fiesta, anil, barro, noche), the same for everyone on that date. Preview one with `?paleta=milpa`.
+- **One theme for every project:** `theme/` holds the palette of the day, light/dark and the brand tokens, shared by the main site and all the projects below. Start a new project from it: see [theme/README.md](theme/README.md). One colour family per page (Manual §04): an article with its own `serie` uses it on its own page only; in lists it takes the palette of the day.
 - **Light by default.** Dark mode only when chosen with the moon/sun button (remembered). It uses only brand colours: Tinta background, Grafito surfaces, Hueso text and each series' dark solid.
 - **HUD style** (as in Chinamitl and the conjugator): a floating header of frosted pill panels, pill buttons with soft shadows, hairline borders and rounded cards (28 / 44 px).
 - **Pattern:** P11 Estrella de ocho puntas (`static/img/patron-estrella.svg`), recoloured by the palette. Only in small blocks, never under text (§06).
@@ -100,9 +101,9 @@ The site's sister projects now live here too, each in its own folder with its fu
 
 | Folder | Project | Built with |
 |---|---|---|
-| `buul/` | Buul, the board game, with online play (Firebase) | JavaScript (React, Vite) |
+| `buul/` | Buul, the board game, with online play (Firebase) | Rust (rules, bots and interface in WebAssembly with Leptos), a small JavaScript bridge to Firebase |
 | `chinamitl/` | Chinamitl, a 3D chinampa explorer | JavaScript (three.js, Vite) |
 | `coniugatio/` | Coniugatio, learn indigenous languages and conjugate their verbs | Rust (core, WebAssembly, site generator), JavaScript in the page |
 | `epi-olmec/` | Fonts and an online keyboard for the Epi-Olmec script | Rust (font forge, WebAssembly, site), JavaScript in the page |
 
-Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. They are all published with this site, each under its own address: `/matimati/buul/`, `/matimati/chinamitl/`, `/matimati/coniugatio/` and `/matimati/epi-olmec/`. `scripts/build-projects.sh` builds them into `dist/<project>/` after the main site, and `.github/workflows/subprojects.yml` builds and tests them on every pull request.
+Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. They are all published with this site, each under its own address: `/matimati/buul/`, `/matimati/chinamitl/`, `/matimati/conjugator/` (from `coniugatio/`; the old `/matimati/coniugatio/` addresses redirect there) and `/matimati/epi-olmec/`. `scripts/build-projects.sh` builds them into `dist/<project>/` after the main site, and `.github/workflows/subprojects.yml` builds and tests them on every pull request.

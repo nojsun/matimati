@@ -3,20 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {#- Before anything paints: the palette of the day (one of the manual's eight
-      series, the same for everyone on a given date; ?paleta=milpa to preview
-      one) and the theme: light by default, dark only if the person chose it. #}
-  <script>
-    (function () {
-      var d = document.documentElement, s = {{ series | tojson }};
-      var q = new URLSearchParams(location.search).get("paleta");
-      var n = new Date(), day = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
-      d.setAttribute("data-serie", s.indexOf(q) >= 0 ? q : s[day % s.length]);
-      var t = "light";
-      try { if (localStorage.getItem("mati-tema") === "dark") t = "dark"; } catch (e) {}
-      d.setAttribute("data-theme", t);
-    })();
-  </script>
+  {#- Before anything paints: the palette of the day and the light/dark theme,
+      shared with every Mati Mati project (theme/mati-theme.js). #}
+  <script src="{{ base }}static/theme/mati-theme.js"></script>
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ page.abs }}">
@@ -39,6 +28,8 @@
   {#- Manual §05: Fredoka SemiBold/Bold for titles, Nunito Sans Regular/Bold for text.
       Noto Sans covers letters of indigenous orthographies the brand fonts lack. #}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;700&family=Noto+Sans:wght@400;700{% if loc.code == 'zh' %}&family=Noto+Sans+SC:wght@400;700{% endif %}&display=swap">
+  <link rel="stylesheet" href="{{ base }}static/theme/mati-theme.css">
+  <link rel="stylesheet" href="{{ base }}static/theme/mati-base.css">
   <link rel="stylesheet" href="{{ base }}static/css/mati.css">
   <script type="module" src="{{ base }}static/js/site.js"></script>
   {%- if site.ads.enabled and site.ads.client %}

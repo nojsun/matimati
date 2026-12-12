@@ -1,0 +1,230 @@
+{
+  "subtitle": "The Mayan board game",
+  "mainSite": {
+    "label": "Back to Mati Mati",
+    "href": "../en/"
+  },
+  "menu": "Menu",
+  "nav": {
+    "playOnline": "Play online",
+    "joinGame": "Join with a code",
+    "playBots": "Play with bots",
+    "learn": "Learn",
+    "settings": "Settings",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "account": "Account",
+    "aboutUs": "About us"
+  },
+  "close": "Close",
+  "modeBlurbs": {
+    "race": "Maize race: run against your opponent to claim the crown on your troops",
+    "capture": "Capture mode: fight against your enemies and capture their armies"
+  },
+  "player": "Player {0}",
+  "roll": "Roll",
+  "crownedPieces": "Crowned pieces",
+  "capturedPieces": "Captured pieces",
+  "status": {
+    "victory": "Victory!",
+    "defeated": "Defeated",
+    "draw": "It’s a draw!",
+    "waiting": "Waiting for other player",
+    "thinking": "Thinking…",
+    "yourTurn": "Your turn – please roll!",
+    "pick": "You rolled {0}: pick a piece",
+    "confirm": "Click the marked spot to move"
+  },
+  "target": {
+    "move": "Move here",
+    "capture": "Move here and capture",
+    "crown": "Move here and crown this piece",
+    "base": "Goes back to base",
+    "rescue": "Capture and rescue your piece",
+    "truce": "Capture the rescuer: truce, the exchange returns to base"
+  },
+  "event": {
+    "rescue": "Rescue! The captured piece returns to base",
+    "truce": "Truce! The pieces of the exchange return to base"
+  },
+  "wins": "{0} wins!",
+  "result": {
+    "race": "All five pieces crowned",
+    "capture": "All five enemy pieces captured"
+  },
+  "playAgain": "Play again",
+  "viewBoard": "View board",
+  "online": {
+    "createTitle": "Play {0} online",
+    "joinTitle": "Join a friend’s game",
+    "waitingTitle": "Invite your friend",
+    "playingAs": "You’ll play as {0}.",
+    "guestIntro": "Choose a nickname for this game, or sign in to use your account.",
+    "orSignIn": "Sign in with Google instead",
+    "needsNickname": "Create your nickname in Account first.",
+    "openAccount": "Open Account",
+    "create": "Create game",
+    "join": "Join game",
+    "connecting": "Connecting…",
+    "codeLabel": "Game code",
+    "inviteLabel": "Invite link",
+    "share": "Send this code or link to your friend. The game starts as soon as they join.",
+    "shareText": "Play Buul with me!",
+    "copyLink": "Copy invite link",
+    "copied": "Copied!",
+    "shareButton": "Share…",
+    "waiting": "Waiting for your friend to join…",
+    "cancel": "Cancel this game",
+    "trust": "Dice are rolled on each player’s own device, so play with people you trust.",
+    "errors": {
+      "bad-code": "Enter the 6-digit game code.",
+      "not-found": "No game is waiting with that code. Check it with your friend.",
+      "full": "That game has already started with someone else.",
+      "guests-disabled": "Playing as a guest isn’t switched on yet. Sign in with Google instead.",
+      "connection": "Couldn’t connect. Check your internet and try again."
+    },
+    "you": "You",
+    "opponentTurn": "{0} is playing…",
+    "waitingStatus": "Waiting for your friend to join…",
+    "left": "{0} left the game",
+    "backToBots": "Play against a bot",
+    "leave": "Leave game"
+  },
+  "gameId": "Game ID",
+  "moves": "Moves",
+  "noMoves": "No moves yet",
+  "pass": "pass",
+  "personality": {
+    "aggressive": "Aggressive",
+    "defensive": "Defensive",
+    "moderate": "Moderate"
+  },
+  "personalityHint": {
+    "aggressive": "Hunts for captures and charges ahead.",
+    "defensive": "Keeps its pieces out of danger.",
+    "moderate": "Balances attack and safety."
+  },
+  "settingsPanel": {
+    "title": "Settings",
+    "language": "Language",
+    "sound": "Sound",
+    "soundOn": "On",
+    "soundOff": "Off",
+    "color": "Your piece color",
+    "colorHint": "Your friend sees it too in online games. If your opponent has the same color, theirs changes on your screen.",
+    "colors": {
+      "turquoise": "Turquoise",
+      "orange": "Orange",
+      "mayaRed": "Maya red",
+      "mayaYellow": "Maya yellow",
+      "lightGreen": "Light green",
+      "mexicanPink": "Mexican pink",
+      "mayaBlue": "Maya blue",
+      "purple": "Purple",
+      "cacao": "Cacao",
+      "obsidian": "Obsidian"
+    },
+    "opponent": "Bot opponent",
+    "opponentHint": "Used in games against bots. A new choice applies right away.",
+    "random": "Random",
+    "randomHint": "A different opponent each game."
+  },
+  "account": {
+    "title": "Account",
+    "loading": "Loading…",
+    "intro": "Sign in to keep your game statistics on any device. You can always play without an account.",
+    "signIn": "Continue with Google",
+    "ageNote": "Accounts are for ages 13 and up. We only store a nickname and your game statistics.",
+    "privacyLink": "Read our privacy policy",
+    "createTitle": "Create your nickname",
+    "createIntro": "Choose how you want to be called in Buul. Please don’t use your real name.",
+    "create": "Create",
+    "suggest": "Suggest a nickname",
+    "nickname": "Nickname",
+    "nicknameHint": "Shown instead of your real name. 2–20 characters.",
+    "nicknameProblems": {
+      "length": "Use between 2 and 20 characters.",
+      "characters": "Use only letters, numbers, spaces and _ - . (no double spaces).",
+      "offensive": "That nickname isn’t allowed. Please choose a respectful one."
+    },
+    "save": "Save",
+    "saved": "Saved",
+    "stats": "Your statistics (games against bots)",
+    "mode": "Mode",
+    "played": "Played",
+    "won": "Won",
+    "signOut": "Sign out",
+    "deleteAccount": "Delete my account",
+    "deleteConfirm": "This permanently deletes your nickname, your statistics and your account. Google will ask you to confirm it’s you.",
+    "deleteYes": "Yes, delete everything",
+    "cancel": "Cancel",
+    "profileFailed": "You’re signed in, but your profile couldn’t be loaded.",
+    "retry": "Try again",
+    "errors": {
+      "unauthorized-domain": "Sign-in isn’t enabled for this website address yet.",
+      "popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
+      "network": "Couldn’t reach the server. Check your connection and try again.",
+      "other": "Something went wrong. Please try again."
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "body": "<p><em>Last updated: October 2026.</em> Buul is made by <strong>Mati Mati</strong>. Questions or requests: <a href=\"mailto:matimati.info@gmail.com\">matimati.info@gmail.com</a>.</p><h3>Playing without an account</h3><p>We collect no personal data. Your language, sound and bot settings are saved only in your own browser.</p><h3>Signing in</h3><p>Accounts use “Continue with Google” through Firebase Authentication, a Google service. To sign you in, Firebase receives your Google account’s email address, name and picture. We use them only to sign you in: we don’t show your name or picture, and we never email you.</p><h3>What we store</h3><p>The nickname you choose, your game statistics (games played and won against bots in each mode), and the date your account was created. They are stored in Google Cloud Firestore, in data centres in the European Union.</p><h3>Playing online</h3><p>To play online without an account, Firebase gives your browser a random anonymous ID, with no email or name attached. While an online game lasts we store both players’ nicknames, that ID or account ID, and the moves of the game. Your opponent sees your nickname. A game is deleted when both players leave it. A game left unfinished is deleted once it is two days old, the next time one of its players plays online, and starting a new game deletes your old invitations nobody joined. You can ask us to delete any game at any time.</p><h3>What we never do</h3><p>No ads, no analytics, no tracking, and we never sell or share your data.</p><h3>Who can see it</h3><p>Only you, plus your nickname for the opponent of an online game. Security rules stop anyone else from reading or changing your data. The Mati Mati team can access the database only to keep the service running.</p><h3>Where it is processed</h3><p>Firebase is operated by Google, so sign-in data may be processed outside your country, including in the United States, under Google’s data protection terms.</p><h3>Deleting your data</h3><p>Open <strong>Account → Delete my account</strong> to permanently erase your nickname, statistics, online games and account straight away, or email us and we will do it for you.</p><h3>Children</h3><p>Accounts and online play are for ages 13 and up. Younger players can play against the bots, which stores nothing about them.</p><h3>Changes</h3><p>If this policy changes, we will update this page and its date.</p>"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "Welcome! We are <strong>Mati Mati</strong>, a community dedicated to teaching, researching and gathering resources about minority communities around the world.",
+    "buul": "This digital edition of Buul is part of that work: a way to share a traditional Maya game with anyone who would like to learn it and play.",
+    "contact": "We would be delighted to hear from you. You can write to us or follow our work here:",
+    "email": "Email",
+    "privacy": "Privacy policy"
+  },
+  "learn": {
+    "title": "Learn to play Buul",
+    "tabs": {
+      "history": "History",
+      "basics": "How to play",
+      "race": "Ixi’im Beel",
+      "capture": "Noj Ba’atel"
+    },
+    "history": "<p>Buul (also written <em>bul</em>) is a traditional game of the Maya peoples of Mesoamerica. Accounts from the early twentieth century describe it being played by Mopan Maya communities in southern Belize, and it is still remembered in Maya communities of Belize and Guatemala.</p><h3>Maize for dice</h3><p>Instead of numbered dice, players threw grains of maize marked or burnt on one side. The number of marked sides showing told you how far to move, and no marks at all counted as five. The four dots next to each Roll button in this app stand for those four grains.</p><h3>A race and a battle</h3><p>Two sides march their pieces toward each other along a track. A piece that catches an enemy captures it, so every roll is a choice between running ahead and attacking.</p><h3>The two modes in this app</h3><p><strong>Ixi’im Beel</strong>, roughly “the maize road”, is a race to crown all your pieces.<strong> Noj Ba’atel</strong>, roughly “the great battle”, is a fight to capture the whole enemy army.</p>",
+    "basics": {
+      "boardTitle": "The board",
+      "board": "The board has 11 columns, A to K, and 5 rows. Each player has five pieces, one per row. Teal starts in column A and moves right; orange starts in column K and moves left. A piece always stays on its own row.",
+      "startCaption": "Starting position.",
+      "rollTitle": "Rolling",
+      "roll": "Press <strong>Roll</strong> to throw four two-sided dice. Count the marked (filled) faces: that’s how many columns you move. If none are marked, you move 5.",
+      "moveTitle": "Moving",
+      "move": "After rolling, click one of your highlighted pieces: a dashed circle shows where it would land. Click that circle (or the piece again) to move. Outside your starting column, you can only have one piece per column, so a move into a column you already hold isn’t allowed. If no piece can move, your turn passes.",
+      "blockedCaption": "With a 2, the piece on C can’t move: teal already has a piece in column E.",
+      "captureTitle": "Capturing",
+      "capture": "Move into a column that holds an enemy piece and you capture it, even if it’s on a different row. Pieces waiting in their starting column are safe.",
+      "captureCaption": "With a 2, teal moves from C to E and captures the orange piece in column E."
+    },
+    "race": {
+      "goal": "<strong>Goal:</strong> be the first to crown all five of your pieces. Each crowned piece is worth one point and moves to your <strong>Crowned pieces</strong> bar.",
+      "exactTitle": "Crowning needs an exact roll",
+      "exact": "A piece is crowned only when it lands exactly on the last column (K for teal, A for orange).",
+      "exactCaption": "On column I, a 2 lands exactly on K and the piece is crowned.",
+      "overTitle": "Going too far",
+      "over": "If the roll takes the piece past the last column, it goes back to its starting column.",
+      "overCaption": "On column I, a 3 would go past the end, so the piece goes back to A.",
+      "capturesTitle": "Captures",
+      "captures": "A captured piece isn’t lost: it goes back to its starting column and has to run the whole road again.",
+      "capturesCaption": "Teal captures in column E and the orange piece goes back to K."
+    },
+    "capture": {
+      "goal": "<strong>Goal:</strong> be the first to capture all five enemy pieces. Each capture moves to your <strong>Captured pieces</strong> bar.",
+      "outTitle": "Captured pieces are out",
+      "out": "A captured piece leaves the game for good, so every capture weakens the enemy army.",
+      "outCaption": "Teal captures in column E and the orange piece is out of the game.",
+      "endTitle": "Reaching the end",
+      "end": "There are no crowns in this mode. A piece that reaches the last column, or goes past it, goes back to its starting column and keeps fighting.",
+      "endCaption": "On column I, a 2 reaches K, so the piece goes back to A.",
+      "rescueTitle": "Rescue",
+      "rescue": "If you capture the enemy piece that captured one of yours on their last turn, you rescue your piece: it goes back to your base, the enemy loses the point for it, and you gain a point for your capture.",
+      "truceTitle": "Truce",
+      "truce": "If the piece that made the rescue is captured on the very next turn, there is a truce: every piece involved in the exchange goes back to its base, the others stay where they are, and both scores return to what they were before the exchange."
+    }
+  }
+}

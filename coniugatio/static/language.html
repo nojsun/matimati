@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <base href="{{base}}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#2f6b73">
-  <script>
-    // Light or dark theme before the first paint: the saved choice, else light.
-    document.documentElement.dataset.theme = "light";
-    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-  </script>
+    <meta name="theme-color" content="#FFF9F5">
+  <script src="static/theme/mati-theme.js"></script>
   <title>{{title}} · Mati Mati</title>
-  <link rel="icon" href="static/img/mati-logo-petroleo.png" type="image/png">
+  <link rel="icon" href="static/theme/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700;800&family=Noto+Sans:wght@400;700&display=swap">
   <!-- Old Hangeul letters for Jejueo (ㆍ, ᇝ): only these jamo, with the rules that join them into syllables. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&text=%E1%84%80%E1%84%81%E1%84%82%E1%84%83%E1%84%84%E1%84%85%E1%84%86%E1%84%87%E1%84%88%E1%84%89%E1%84%8A%E1%84%8B%E1%84%8C%E1%84%8D%E1%84%8E%E1%84%8F%E1%84%90%E1%84%91%E1%84%92%E1%85%A1%E1%85%A2%E1%85%A3%E1%85%A4%E1%85%A5%E1%85%A6%E1%85%A7%E1%85%A8%E1%85%A9%E1%85%AA%E1%85%AB%E1%85%AC%E1%85%AD%E1%85%AE%E1%85%AF%E1%85%B0%E1%85%B1%E1%85%B2%E1%85%B3%E1%85%B4%E1%85%B5%E1%86%9E%E1%86%A8%E1%86%A9%E1%86%AA%E1%86%AB%E1%86%AC%E1%86%AD%E1%86%AE%E1%86%AF%E1%86%B0%E1%86%B1%E1%86%B2%E1%86%B3%E1%86%B4%E1%86%B5%E1%86%B6%E1%86%B7%E1%86%B8%E1%86%B9%E1%86%BA%E1%86%BB%E1%86%BC%E1%86%BD%E1%86%BE%E1%86%BF%E1%87%80%E1%87%81%E1%87%82%E1%87%9D">
+  <link rel="stylesheet" href="static/theme/mati-theme.css">
   <link rel="stylesheet" href="static/css/mati.css">
 </head>
 <body>

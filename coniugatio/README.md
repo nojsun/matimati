@@ -2,7 +2,7 @@
 
 A website where people can learn about indigenous languages and conjugate their verbs, built with the Mati Mati brand.
 
-Live site: https://nojsun.github.io/matimati/coniugatio/ (in English: https://nojsun.github.io/matimati/coniugatio/en/)
+Live site: https://nojsun.github.io/matimati/conjugator/ (in English: https://nojsun.github.io/matimati/conjugator/en/)
 
 ## How it works
 
@@ -37,11 +37,11 @@ cargo test --workspace --exclude coniugatio-wasm
 
 ## Publishing
 
-It is published with the Mati Mati site: every push to `main` builds it into `/matimati/coniugatio/` (`scripts/build-projects.sh`, run by the root `.github/workflows/pages.yml`).
+It is published with the Mati Mati site: every push to `main` builds it into `/matimati/conjugator/` with `scripts/build-projects.sh`, run by the root `.github/workflows/pages.yml`. The old `/matimati/coniugatio/` addresses redirect there.
 
 ## English pages
 
-Every page also exists in English under `/en/` (`/coniugatio/en/otomi/`…), with a button at the top right to switch between the two.
+Every page also exists in English under `/en/` (`/conjugator/en/otomi/`…), with a button at the top right to switch between the two.
 
 - **Text:** `data/languages/en/<slug>.json` holds only the translated text and is merged over the Spanish file at build time. Objects merge key by key, lists of tenses, persons and verbs merge by `id` or `entry`, and other lists merge by position, so keep the same order.
 - **Equivalents:** on English pages each tense's `es` spec and each verb's `es` meaning are given in English, and `crates/core/src/english.rs` conjugates them ("I was singing"). Constructions use English auxiliaries: `{ "tense": "present", "aux": "need", "link": "to" }`.

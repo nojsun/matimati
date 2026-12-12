@@ -17,8 +17,8 @@
 //! Usage:
 //!   cargo run -p coniugatio-site                 build with base "/"
 //!   cargo run -p coniugatio-site -- --serve      build and serve on :3000
-//!   cargo run -p coniugatio-site -- --base coniugatio --serve
-//!       build as on GitHub Pages (site under /coniugatio/). Write the base
+//!   cargo run -p coniugatio-site -- --base conjugator --serve
+//!       build as on GitHub Pages (site under /conjugator/). Write the base
 //!       without a leading slash: Git Bash on Windows rewrites "/x" into a
 //!       Windows path.
 
@@ -51,7 +51,7 @@ fn parse_args(root: &Path) -> Options {
             "--base" => {
                 let mut base = args
                     .next()
-                    .expect("--base needs a value, e.g. /coniugatio/");
+                    .expect("--base needs a value, e.g. /conjugator/");
                 if !base.starts_with('/') {
                     base.insert(0, '/');
                 }
@@ -260,7 +260,7 @@ fn render(template: &str, vars: &[(&str, &str)]) -> String {
 
 /// A short hash of the site's scripts and styles. Added to their links
 /// (mati.css?v=…) so browsers never mix a new page with an old cached script.
-fn asset_version(static_dir: &Path) -> String {
+fn asset_version(dirs: &[PathBuf]) -> String {
     use std::hash::{Hash, Hasher};
     fn walk(dir: &Path, h: &mut std::collections::hash_map::DefaultHasher) {
         let Ok(rd) = fs::read_dir(dir) else { return };
@@ -275,8 +275,9 @@ fn asset_version(static_dir: &Path) -> String {
         }
     }
     let mut h = std::collections::hash_map::DefaultHasher::new();
-    walk(&static_dir.join("js"), &mut h);
-    walk(&static_dir.join("css"), &mut h);
+    for dir in dirs {
+        walk(dir, &mut h);
+    }
     format!("{:08x}", h.finish() as u32)
 }
 
@@ -320,11 +321,15 @@ fn build(root: &Path, opts: &Options) -> Result<(), String> {
 
     let templates = root.join("static");
     copy_assets(&templates, &out.join("static"))?;
+    // The theme shared by every Mati Mati project (../theme/): palette of the
+    // day, light/dark and the brand tokens.
+    let theme = root.join("../theme");
+    copy_assets(&theme, &out.join("static/theme"))?;
 
     let read =
         |name: &str| fs::read_to_string(templates.join(name)).map_err(|e| format!("{name}: {e}"));
     let base = opts.base.as_str();
-    let version = asset_version(&templates);
+    let version = asset_version(&[templates.join("js"), templates.join("css"), theme.clone()]);
     let render = |t: &str, vars: &[(&str, &str)]| version_assets(render(t, vars), &version);
     write(
         &out.join("index.html"),

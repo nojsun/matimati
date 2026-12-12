@@ -51,6 +51,9 @@ fn build(root: &Path, out: &Path, wasm: bool) -> Result<(), String> {
     fs::create_dir_all(out).map_err(|e| e.to_string())?;
     copy_dir(&root.join("site"), out)?;
     copy_dir(&root.join("fonts"), &out.join("fonts"))?;
+    // The theme shared by every Mati Mati project (../theme/): palette of the
+    // day, light/dark and the brand tokens.
+    copy_dir(&root.join("../theme"), &out.join("theme"))?;
     if wasm {
         build_wasm(root, out)?;
     }

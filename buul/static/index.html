@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buul – The Mayan Board Game</title>
+    <meta name="description" content="Buul, the traditional Maya board game, by Mati Mati. Play against bots or a friend online." />
+    <meta name="author" content="Mati Mati" />
+    <meta name="theme-color" content="#FFF9F5" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- Palette of the day and light/dark, shared by every Mati Mati project (../theme/). -->
+    <script src="theme/mati-theme.js?v={{v}}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="theme/mati-theme.css?v={{v}}" />
+    <link rel="stylesheet" href="styles.css?v={{v}}" />
+    <link rel="modulepreload" href="pkg/buul_app.js?v={{v}}" />
+  </head>
+  <body>
+    <script type="module">
+      import init from './pkg/buul_app.js?v={{v}}';
+      init({ module_or_path: './pkg/buul_app_bg.wasm?v={{v}}' });
+    </script>
+  </body>
+</html>

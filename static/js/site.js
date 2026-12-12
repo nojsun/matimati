@@ -1,14 +1,12 @@
 // Mati Mati · enhancements. Every page works without JavaScript; this adds
 // the theme switch, the carousel controls, the magazine filter and sharing.
-// The palette of the day and the saved theme are applied earlier, by the
-// inline script in <head> (templates/base.html), so nothing flashes.
+// The palette of the day and the saved theme are applied earlier, by
+// theme/mati-theme.js in <head>, so nothing flashes.
 
 const root = document.documentElement;
 
 // ---------- Light / dark ----------
-const STORE = "mati-tema";
 const toggle = document.querySelector("[data-theme-toggle]");
-const metaTheme = document.querySelector('meta[name="theme-color"]');
 function showTheme() {
   const dark = root.dataset.theme === "dark";
   if (toggle) {
@@ -16,15 +14,10 @@ function showTheme() {
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
   }
-  metaTheme?.setAttribute("content", dark ? "#2B1D1A" : "#FFF9F5");
 }
+// theme/mati-theme.js remembers the choice for every Mati Mati project.
 toggle?.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  try {
-    localStorage.setItem(STORE, root.dataset.theme);
-  } catch {
-    /* private mode: the choice lasts for this page only */
-  }
+  window.MatiTheme?.toggleTheme();
   showTheme();
 });
 // Light is the default; dark only when chosen with the button.

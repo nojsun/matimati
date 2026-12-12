@@ -1,56 +1,39 @@
 /* Mati Mati identity (Manual v2.0): Fredoka + Nunito Sans, serie «Mar» with Jacaranda accents. */
+/* Tokens, the palette of the day and light/dark come from the shared theme
+   (theme/mati-theme.css, imported in main.js). These names map onto it, so the
+   interface takes the day's series like every Mati Mati project; the lake,
+   the sky and the 3D scene keep their own natural colours. */
 :root {
-  --tinta: #2b1d1a;
-  --papel: #fff9f5;
-  --hueso: #f0eae6;
-  --piedra: #7a6b62;
-  --petroleo: #2f6b73;
-  --turquesa: #44989d;
-  --jade: #3a7a6d;
-  --espuma: #cddfdd;
-  --berenjena: #4a2f5b;
-  --jacaranda: #7a63a8;
-  --glicina: #a898c9;
-  --lila: #e8e4f1;
-  --line: rgba(43, 29, 26, 0.12);
-  --shadow: 0 10px 30px rgba(43, 29, 26, 0.16);
+  --tinta: var(--ink);
+  --papel: var(--bg);
+  --hueso: var(--surface);
+  --piedra: var(--muted);
+  --petroleo: var(--serie-solido);
+  --turquesa: var(--mati-turquesa-mar);
+  --jade: var(--serie-acento);
+  --espuma: var(--serie-fondo);
+  --berenjena: var(--serie-solido);
+  --jacaranda: var(--serie-solido);
+  --glicina: var(--mati-turquesa-mar);
+  --lila: var(--serie-fondo);
   --r-tag: 14px;
-  --r-card: 28px;
+  --r-card: var(--r);
   --sky: linear-gradient(180deg, #bcd6dc 0%, #e4e0d4 52%, #ecd2b4 100%);
-  --sky-axo: linear-gradient(180deg, #fff9f5 0%, #e8e4f1 100%);
+  --sky-axo: linear-gradient(180deg, var(--bg) 0%, var(--serie-fondo) 100%);
   --sky-city: linear-gradient(180deg, #a9c9d6 0%, #e3dccb 55%, #e8c9a2 100%);
-  --font-title: Fredoka, 'Nunito Sans', system-ui, sans-serif;
-  --font-body: 'Nunito Sans', system-ui, sans-serif;
-  /* Semantic tokens (text accents and translucent panels) so the dark theme can swap them. */
-  --c-teal: var(--petroleo);
-  --c-plum: var(--berenjena);
-  --c-violet: var(--jacaranda);
-  --c-foam: #cddfdd;
-  --panel: rgba(255, 249, 245, 0.92);
-  --hint-bg: rgba(232, 228, 241, 0.92);
-  color-scheme: light;
+  --font-title: var(--font-titulo);
+  --font-body: var(--font-cuerpo);
+  --c-teal: var(--serie-titulo);
+  --c-plum: var(--serie-titulo);
+  --c-violet: var(--serie-texto);
+  --c-foam: var(--serie-fondo);
+  --hint-bg: var(--panel);
 }
 
-/* Dark theme: a night on the lake. Backgrounds become deep Berenjena/Petróleo, accents lighten. */
+/* Dark theme: a night on the lake. */
 :root[data-theme='dark'] {
-  --tinta: #f3ece6;
-  --papel: #1f1a26;
-  --hueso: #2a2431;
-  --piedra: #b3a69e;
-  --espuma: #213f45;
-  --lila: #352b47;
-  --glicina: #5d4c80;
-  --line: rgba(255, 249, 245, 0.12);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --c-teal: #7cc8c9;
-  --c-plum: #cdbfe8;
-  --c-violet: #b7a6e0;
-  --panel: rgba(31, 26, 38, 0.9);
-  --hint-bg: rgba(53, 43, 71, 0.92);
   --sky: linear-gradient(180deg, #0d1b2a 0%, #1d2c40 52%, #3a3350 100%);
-  --sky-axo: linear-gradient(180deg, #1f1a26 0%, #2c2340 100%);
   --sky-city: linear-gradient(180deg, #0b1724 0%, #1a2a3c 55%, #36304a 100%);
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -80,8 +63,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
 }
 .topbar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand .logo { width: 44px; height: 44px; display: block; }
-.brand h1 { font-family: var(--font-title); font-weight: 700; font-size: 28px; margin: 0; line-height: 1; color: var(--c-teal); }
+.brand .logo { width: 40px; height: 40px; display: block; color: var(--ink); }
+/* The brand as a frosted pill, like the main site's HUD. */
+.brand {
+  padding: 6px 18px 6px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.brand h1 { font-family: var(--font-title); font-weight: 700; font-size: 22px; margin: 0; line-height: 1; color: var(--ink); }
 .brand p { margin: 4px 0 0; font-size: 13px; color: var(--piedra); }
 .top-right { display: flex; align-items: center; gap: 10px; }
 .modes, .langs {
@@ -93,10 +81,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
   font-family: var(--font-title); font-weight: 600; font-size: 14px; color: var(--c-teal);
 }
 .modes button:hover, .langs button:hover { background: var(--espuma); }
-.modes button[aria-selected='true'] { background: var(--petroleo); color: #fff; }
+.modes button[aria-selected='true'] { background: var(--boton-bg); color: var(--boton-texto); }
 .langs button { padding: 8px 11px; color: var(--c-plum); }
 .langs button:hover { background: var(--lila); }
-.langs button[aria-pressed='true'] { background: var(--jacaranda); color: #fff; }
+.langs button[aria-pressed='true'] { background: var(--boton-bg); color: var(--boton-texto); }
 
 /* ── Donate & about ── */
 .links { display: flex; gap: 8px; }
@@ -105,8 +93,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
   border-radius: 999px; padding: 9px 14px; box-shadow: var(--shadow);
   font-family: var(--font-title); font-weight: 600; font-size: 14px;
 }
-.pill.donate { background: var(--jacaranda); color: #fff; }
-.pill.donate:hover { background: var(--berenjena); }
+.pill.donate { background: var(--mati-mostaza); color: var(--mati-tinta); }
+.pill.donate > span:first-child, .donate-big > span:first-child { color: var(--mati-cacao-rojo); }
+.pill.donate:hover { filter: brightness(0.95); }
 .pill.about-btn { background: var(--panel); color: var(--c-teal); border: 1px solid var(--line); }
 /* Back to the main Mati Mati site. */
 .pill.home-link { background: var(--panel); color: var(--c-teal); border: 1px solid var(--line); text-decoration: none; white-space: nowrap; }
@@ -114,14 +103,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
 .home-logo { display: block; }
 .pill.about-btn:hover { background: var(--espuma); }
 .pill.theme-btn { background: var(--panel); color: var(--c-plum); border: 1px solid var(--line); padding: 8px 10px; }
-:root[data-theme='dark'] .pill.theme-btn { color: #f2c66d; }
+:root[data-theme='dark'] .pill.theme-btn { color: var(--mati-mostaza); }
 .pill.theme-btn:hover { background: var(--lila); }
 .theme-btn .moon, :root[data-theme='dark'] .theme-btn .sun { display: block; }
 .theme-btn .sun, :root[data-theme='dark'] .theme-btn .moon { display: none; }
 .logo-dark, :root[data-theme='dark'] .logo-light { display: none !important; }
 :root[data-theme='dark'] .logo-dark { display: block !important; }.pill.about-btn > span:first-child {
   display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--petroleo); color: #fff; font-size: 12px; font-weight: 700;
+  background: var(--boton-bg); color: var(--boton-texto); font-size: 12px; font-weight: 700;
 }
 
 .about {
@@ -134,7 +123,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
   position: absolute; top: 16px; right: 16px; border: 0; background: var(--lila); color: var(--c-plum);
   width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 1;
 }
-.about-logo { display: block; margin-bottom: 10px; }
+.about-logo { display: block; width: 56px; height: 56px; margin-bottom: 10px; color: var(--ink); }
 .about h2 { font-family: var(--font-title); font-weight: 700; font-size: 26px; margin: 0 0 10px; color: var(--c-teal); }
 .about h3 { font-family: var(--font-title); font-weight: 600; font-size: 16px; margin: 20px 0 4px; color: var(--c-violet); }
 .about p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
@@ -150,9 +139,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
 }
 .donate-big {
   display: block; text-align: center; margin-top: 10px; padding: 13px; border-radius: 999px; text-decoration: none;
-  background: var(--jacaranda); color: #fff; font-family: var(--font-title); font-weight: 600; font-size: 16px;
+  background: var(--mati-mostaza); color: var(--mati-tinta); font-family: var(--font-title); font-weight: 600; font-size: 16px;
 }
-.donate-big:hover { background: var(--berenjena); }
+.donate-big:hover { filter: brightness(0.95); }
 
 /* ── Legend ── */
 .legend {
@@ -177,7 +166,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
   border: 0; background: transparent; padding: 6px 10px; border-radius: var(--r-tag);
 }
 .legend-item:hover { background: var(--espuma); }
-.legend-item.active { background: var(--petroleo); color: #fff; }
+.legend-item.active { background: var(--boton-bg); color: var(--boton-texto); }
 .legend-item .n { font-size: 14px; font-weight: 700; }
 .legend-item .nah { font-family: var(--font-title); font-weight: 600; font-size: 13px; color: var(--c-teal); }
 .legend-item.active .nah { color: var(--c-foam); }
@@ -216,7 +205,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
 .info li::marker { color: var(--turquesa); }
 .info .action {
   margin-top: 18px; width: 100%; border: 0; border-radius: 999px; padding: 12px;
-  font-family: var(--font-title); font-weight: 600; font-size: 15px; background: var(--berenjena); color: #fff;
+  font-family: var(--font-title); font-weight: 600; font-size: 15px; background: var(--boton-bg); color: var(--boton-texto);
 }
 .info .action:hover { background: var(--jacaranda); }
 .info .community {
@@ -232,7 +221,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--glicina); o
   font-size: 14px; max-width: calc(100vw - 32px);
 }
 .toolbar button {
-  border: 0; background: var(--petroleo); color: #fff; border-radius: 999px; padding: 6px 14px;
+  border: 0; background: var(--boton-bg); color: var(--boton-texto); border-radius: 999px; padding: 6px 14px;
   font-family: var(--font-title); font-weight: 600; font-size: 14px;
 }
 .toolbar button:hover { background: var(--jade); }
@@ -265,7 +254,7 @@ body[data-mode='buildings'] .toggle:has(#autoRotate) { display: none; }
   border: 6px solid transparent; border-bottom: 0; border-top-color: var(--panel);
 }
 .map-label i { font-style: normal; color: var(--c-teal); margin-left: 6px; font-size: 12px; }
-.map-label:hover, .map-label.active { background: var(--berenjena); color: #fff; }
+.map-label:hover, .map-label.active { background: var(--boton-bg); color: var(--boton-texto); }
 .map-label:hover i, .map-label.active i { color: var(--c-foam); }
 .map-label:hover::after, .map-label.active::after { border-top-color: var(--berenjena); }
 .map-label.hidden { opacity: 0; pointer-events: none; }
@@ -305,7 +294,7 @@ body[data-mode='axo'] .toggle:has(#autoRotate) { display: none; }
 .axo-label .txt b { color: var(--c-violet); margin-right: 6px; }
 .axo-label .txt i { font-style: normal; color: var(--c-teal); margin-left: 8px; }
 .axo-label:hover .txt { background: var(--lila); }
-.axo-label.current .txt { background: var(--berenjena); color: #fff; }
+.axo-label.current .txt { background: var(--boton-bg); color: var(--boton-texto); }
 .axo-label.current .txt b { color: var(--glicina); }
 .axo-label.current .txt i { color: var(--c-foam); }
 

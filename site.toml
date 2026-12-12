@@ -64,7 +64,7 @@ button = "阅读杂志"
 [[projects]]
 id = "conjugador"
 image = "img/proyectos/conjugador.svg"
-url = "https://nojsun.github.io/matimati/coniugatio/"
+url = "https://nojsun.github.io/matimati/conjugator/"
 tool = true
 
 [projects.text.es]
@@ -78,14 +78,14 @@ name = "Verb conjugator"
 tag = "Tool"
 description = "Pick a language, type a verb and see how it changes with each person and tense."
 button = "Open the conjugator"
-url = "https://nojsun.github.io/matimati/coniugatio/en/"
+url = "https://nojsun.github.io/matimati/conjugator/en/"
 
 [projects.text.zh]
 name = "动词变位工具"
 tag = "工具"
 description = "选择一种语言，输入一个动词，看看它如何随人称和时态变化。"
 button = "打开变位工具"
-url = "https://nojsun.github.io/matimati/coniugatio/zh/"
+url = "https://nojsun.github.io/matimati/conjugator/zh/"
 
 [[projects]]
 id = "buul"

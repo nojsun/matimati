@@ -227,7 +227,7 @@ const LOCALES: [&str; 3] = ["es", "en", "zh"];
 const PAGES: [&str; 5] = ["magazine", "tools", "about", "support", "contact"];
 
 /// Colour series of the manual (§4 C). The site shows one per day, in this
-/// order (static/js/theme.js has the same list).
+/// order (theme/mati-theme.js has the same list).
 const SERIES: [&str; 8] = [
     "mati", "mar", "milpa", "jacaranda", "fiesta", "anil", "barro", "noche",
 ];
@@ -373,6 +373,8 @@ fn build(root: &Path, opts: &Options) -> Result<usize, String> {
         fs::remove_dir_all(&opts.out).map_err(|e| format!("cleaning {}: {e}", opts.out.display()))?;
     }
     copy_dir(&root.join("static"), &opts.out.join("static"))?;
+    // The theme shared by every Mati Mati project (palette of the day, tokens).
+    copy_dir(&root.join("theme"), &opts.out.join("static/theme"))?;
     let instagram = instagram::load(root, INSTAGRAM_POSTS)?;
 
     let mut site = Site {
@@ -751,7 +753,6 @@ impl Site<'_> {
                 abs => self.abs(path),
             },
             topics => self.topics(li),
-            series => SERIES,
             logo_abs => self.abs("static/img/mati-logo-textil.png"),
             year => self.articles[li].first().map(|a| &a.date[..4]).unwrap_or("2026"),
         }
@@ -1028,6 +1029,18 @@ fn percent_decode(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The shared theme script picks the palette of the day from the same list.
+    #[test]
+    fn theme_series_match() {
+        let js = include_str!("../theme/mati-theme.js");
+        let list = SERIES.map(|s| format!("\"{s}\"")).join(", ");
+        assert!(js.contains(&format!("var SERIES = [{list}];")), "theme/mati-theme.js: SERIES differs");
+        let css = include_str!("../theme/mati-theme.css");
+        for s in SERIES {
+            assert!(css.contains(&format!("[data-serie=\"{s}\"]")), "theme/mati-theme.css lacks {s}");
+        }
+    }
 
     #[test]
     fn rss_dates() {

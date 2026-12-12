@@ -192,4 +192,9 @@ pub struct Summary {
     /// Mati Mati colour series used for the language card and page.
     pub series: String,
     pub summary: String,
+    /// Languages that are variants (dialects) of one language share a group
+    /// id ("nahuatl", "quechua"): the home page shows them on one card whose
+    /// button opens the list of variants. Empty = a card of its own.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub group: String,
 }

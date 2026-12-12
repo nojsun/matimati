@@ -1,3 +1,5 @@
+import '../../theme/mati-theme.css';
+import './style.css';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ELEMENTS, LAYERS, BUILDINGS } from './data.js';
@@ -822,12 +824,12 @@ window.addEventListener('keydown', (e) => {
 const THEMES = {
   light: {
     hemi: ['#fff1d6', '#3d5d4f', 1.25], sun: ['#ffe2b8', 2.3], exposure: 1.05,
-    fog: { chinampa: '#e3dccb', city: '#e6dbc8' }, meta: '#2f6b73',
+    fog: { chinampa: '#e3dccb', city: '#e6dbc8' }, meta: '#FFF9F5',
     foamGlow: 0.35,
   },
   dark: {
     hemi: ['#9fb4dc', '#1b2a2f', 0.85], sun: ['#c8d6ff', 1.35], exposure: 0.95,
-    fog: { chinampa: '#2a2f45', city: '#262c42' }, meta: '#1f1a26',
+    fog: { chinampa: '#2a2f45', city: '#262c42' }, meta: '#2B1D1A',
     foamGlow: 0.06,
   },
 };
@@ -854,13 +856,8 @@ function applyTheme(theme) {
   themeBtn.setAttribute('aria-label', T()[key]);
 }
 themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  try {
-    localStorage.setItem('chinamitl-theme', next);
-  } catch {
-    /* storage unavailable: theme just won't persist */
-  }
-  applyTheme(next);
+  // theme/mati-theme.js remembers the choice for every Mati Mati project.
+  applyTheme(window.MatiTheme?.toggleTheme() ?? 'light');
 });
 
 /* ───────────────────────── Language ───────────────────────── */

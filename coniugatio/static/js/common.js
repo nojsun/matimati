@@ -1,17 +1,14 @@
 // Shared pieces for every Mati Mati page: logo, header, footer and helpers.
 
-// The Mati Mati logo, as in chinamitl: Petróleo on light pages, white on
-// dark ones (and always white on the Berenjena footer).
-const LOGO = (size = 44, alt = "Mati Mati") => `
-  <img class="logo logo-light" src="static/img/mati-logo-petroleo.png" alt="${alt}" width="${size}" height="${size}">
-  <img class="logo logo-dark" src="static/img/mati-logo-blanco.png" alt="${alt}" width="${size}" height="${size}">`;
-const LOGO_WHITE = (size = 44) =>
-  `<img class="logo" src="static/img/mati-logo-blanco.png" alt="Mati Mati" width="${size}" height="${size}">`;
+// The Mati Mati monogram (theme/img/mati-logo.svg) in the text colour, as on
+// the main site.
+const LOGO = (size = 36, alt = "Mati Mati") =>
+  `<span class="mati-logo logo" style="width:${size}px;height:${size}px"${alt ? ` role="img" aria-label="${alt}"` : ' aria-hidden="true"'}></span>`;
 const EMAIL = "matimati.info@gmail.com";
 
 // ---------- Language of the page ----------
-// Spanish pages live at /coniugatio/…, English ones at /coniugatio/en/…,
-// Chinese ones at /coniugatio/zh/….
+// Spanish pages live at /conjugator/…, English ones at /conjugator/en/…,
+// Chinese ones at /conjugator/zh/….
 const docLang = document.documentElement.lang.split("-")[0]; // zh-Hans → zh
 export const LANG = ["en", "zh"].includes(docLang) ? docLang : "es";
 export const EN = LANG === "en";
@@ -21,7 +18,7 @@ export const t = (es, en, zh) => (LANG === "zh" ? zh ?? en : EN ? en : es);
 export const PREFIX = LANG === "es" ? "" : `${LANG}/`;
 // Home page of the current language, relative to <base href>.
 export const HOME = PREFIX || "./";
-// The main Mati Mati site, one level up from /matimati/coniugatio/.
+// The main Mati Mati site, one level up from /matimati/conjugator/.
 export const MAIN_SITE = `../${PREFIX}`;
 
 // Donations, on Ko-fi.
@@ -46,7 +43,7 @@ function languageHref(target) {
   return (path || "./") + search + location.hash;
 }
 
-// Pages use <base href> so the site works under /coniugatio/ on GitHub Pages.
+// Pages use <base href> so the site works under /conjugator/ on GitHub Pages.
 // With a base, "#section" links would point at the home page, so in-page
 // links are handled here instead.
 document.addEventListener("click", (ev) => {
@@ -98,19 +95,14 @@ export function langWord(text, tag = "span", extra = "") {
 const MOON_SVG = `<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>`;
 const SUN_SVG = `<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>`;
 const isDark = () => document.documentElement.dataset.theme === "dark";
-function setTheme(theme, save) {
-  document.documentElement.dataset.theme = theme;
-  document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(theme === "dark")));
-  if (save) {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {}
-  }
-}
+// theme/mati-theme.js sets the theme before the first paint and remembers the
+// choice for every Mati Mati project.
 document.addEventListener("click", (ev) => {
-  if (ev.target.closest?.("[data-theme-toggle]")) setTheme(isDark() ? "light" : "dark", true);
+  const button = ev.target.closest?.("[data-theme-toggle]");
+  if (!button) return;
+  window.MatiTheme?.toggleTheme();
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(isDark())));
 });
-if (!document.documentElement.dataset.theme) setTheme("light", false);
 
 export function renderHeader(current) {
   const el = document.querySelector("[data-site-header]");
@@ -121,7 +113,7 @@ export function renderHeader(current) {
   const aboutLabel = t("Acerca de · Contacto", "About us · Contact us", "关于我们 · 联系我们");
   el.innerHTML = `
     <div class="wrap">
-      <a class="brand" href="${HOME}">${LOGO()}<span class="brand-text"><strong>Mati Mati</strong><small>${t("Conjugador de lenguas indígenas", "Indigenous language conjugator", "原住民语言动词变位")}</small></span></a>
+      <a class="brand" href="${HOME}">${LOGO(36, "")}<span class="brand-text"><strong>Mati Mati</strong><small>${t("Conjugador de lenguas indígenas", "Indigenous language conjugator", "原住民语言动词变位")}</small></span></a>
       <div class="header-end">
         <nav class="site-nav seg" aria-label="${t("Principal", "Main", "主导航")}">
           <ul>
@@ -218,7 +210,7 @@ export function renderFooter() {
   if (!el) return;
   el.innerHTML = `
     <div class="wrap">
-      <a class="brand" href="${MAIN_SITE}" title="${t("Volver a Mati Mati", "Back to Mati Mati", "返回 Mati Mati")}">${LOGO_WHITE()}<span class="brand-text"><strong>Mati Mati</strong></span></a>
+      <a class="brand" href="${MAIN_SITE}" title="${t("Volver a Mati Mati", "Back to Mati Mati", "返回 Mati Mati")}">${LOGO(36, "")}<span class="brand-text"><strong>Mati Mati</strong></span></a>
       <p>${t("Aprende, preserva y comparte lenguas indígenas.", "Learn, preserve and share Indigenous languages.", "学习、保护和分享原住民语言。")}<br>
         ${t("Síguenos en", "Follow us at", "关注我们：")} <a href="https://www.instagram.com/matidemati" rel="noopener">@matidemati</a>.</p>
       ${donateLink("pill donate donate--footer")}

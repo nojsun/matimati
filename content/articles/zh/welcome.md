@@ -14,7 +14,7 @@ serie = "mati"
 - **词汇**：它们的意思、用法，以及来自哪种语言和变体。
 - **故事**：关于语言、说这些语言的社区，以及教授它们的人。
 - **概念**：帮助你理解语言如何运作，比如文字、发音和动词。
-- **工具**：免费的练习工具，比如我们的[动词变位工具](https://nojsun.github.io/matimati/coniugatio/zh/)。
+- **工具**：免费的练习工具，比如我们的[动词变位工具](https://nojsun.github.io/matimati/conjugator/zh/)。
 
 ## 从一个词开始
 
