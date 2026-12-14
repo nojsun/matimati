@@ -1,0 +1,536 @@
+{
+  "name": "格雷罗纳瓦特尔语",
+  "variant": "格雷罗纳瓦特尔语（下山区）",
+  "region": "墨西哥格雷罗州下山区",
+  "summary": "格雷罗州下山区的纳瓦特尔语，是与我们课上所教变体最接近的一种。说这种语言的人称它为 nauatl 或 maseualtlajtoli。它的第三人称反身前缀是 no-：notlaloua「他跑」。",
+  "conjugator": {
+    "label": "动词",
+    "hint": "按词典的写法输入动词，连同它的宾语：tlachiua「做」，kipiya「有它」，kochi「睡觉」，notlaloua「跑」。如果输入 ki-（kikua，kijtoa），就会带上「它」来变位。",
+    "own": {
+      "hint": "输入任意动词的词根、它的中文意思，以及它是否带宾语。我们会用格雷罗纳瓦特尔语的规则为它变位。",
+      "label": "动词词根",
+      "es_placeholder": "工作",
+      "types_help": "如果它带 ki-，意思里要写上宾语，比如「看它」。过去时的类别根据词根的形状推断。"
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "无宾语：kochi，tekiti"
+      },
+      {
+        "id": "ki",
+        "label": "带 ki-「它」：kipiya"
+      },
+      {
+        "id": "tla",
+        "label": "带 tla-「某物」：tlakua"
+      },
+      {
+        "id": "mo",
+        "label": "反身 no-：notlaloua"
+      }
+    ]
+  },
+  "source": {
+    "short": "《Nijpoua iuan nitlajkuiloua nauatl：我用纳瓦特尔语读和写（下山区）》（SEG 和 UNICEF，2024）",
+    "full": "Laura García Salgado 和 Ma. de los Ángeles Tlacotempa Teopanzin（纳瓦特尔语作者），Nijpoua iuan nitlajkuiloua nauatl. Leo y escribo en náhuatl (variante montaña baja)（格雷罗州教育厅、联合国儿童基金会和克雷塔罗自治大学，2024）。拼写：Tlajkuilolpamitl（SEP）。"
+  },
+  "about": [
+    "格雷罗纳瓦特尔语分布在该州的山区和中部。本页依据下山区变体，也就是《Nijpoua iuan nitlajkuiloua nauatl》（2024）一书中读物所用的变体。",
+    "它是与 Mati Mati 课程所教变体最接近的一种，我们的许多读物也来自它。",
+    "它的动词和中部的很像：过去时加 o-，分为四类（okitak「他看见了它」，okis「他出去了」，onotlaloj「他跑了」，otlakuaj「他吃了」）。变化最大的是反身前缀：nimo-、timo-、tito-，但第三人称用 no-。"
+  ],
+  "orthography": {
+    "intro": "我们使用 Tlajkuilolpamitl，即 SEP 的拼写：4 个元音和 14 个辅音。j 是喉塞音，u 读作 w。我们不用抑扬符。",
+    "letters": [
+      {
+        "letter": "a",
+        "meaning": "纸"
+      },
+      {
+        "letter": "ch",
+        "meaning": "狗"
+      },
+      {
+        "letter": "e",
+        "meaning": "山"
+      },
+      {
+        "letter": "i",
+        "meaning": "羊"
+      },
+      {
+        "letter": "j",
+        "meaning": "路"
+      },
+      {
+        "letter": "k",
+        "meaning": "好"
+      },
+      {
+        "letter": "l",
+        "meaning": "日子"
+      },
+      {
+        "letter": "m",
+        "meaning": "鱼"
+      },
+      {
+        "letter": "n",
+        "meaning": "走动"
+      },
+      {
+        "letter": "o",
+        "meaning": "路"
+      },
+      {
+        "letter": "p",
+        "meaning": "快乐"
+      },
+      {
+        "letter": "s",
+        "meaning": "一"
+      },
+      {
+        "letter": "t",
+        "meaning": "小鸟"
+      },
+      {
+        "letter": "tl",
+        "meaning": "话"
+      },
+      {
+        "letter": "ts",
+        "meaning": "喊叫"
+      },
+      {
+        "letter": "u",
+        "meaning": "牛"
+      },
+      {
+        "letter": "x",
+        "meaning": "花"
+      },
+      {
+        "letter": "y",
+        "meaning": "三"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "元音"
+      }
+    ],
+    "notes": [
+      "词尾 -oa 也写作 -oua：kijtoa，notlaloua。两种写法读音相同。",
+      "Ki- 在辅音前常读作 j：nikpiya 听起来像 nijpiya，有时也这样写，比如书名（Nijpoua）。",
+      "两个 k 连在一起写作 jk：ti + k + kua → tijkua「你吃它」。书中写作 kk（xikkita）。",
+      "有些词末的 i 听起来像 e：amoxtli 和 amoxtle，kuajli 和 kuajle。",
+      "发音用国际音标（IPA）写在方括号里。"
+    ]
+  },
+  "grammar": {
+    "intro": "纳瓦特尔语动词由词根加前缀和后缀构成：谁做、对谁做、什么时候做、有多少人做。",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          {
+            "slot": "过去",
+            "description": "o- 表示过去时。",
+            "example": "o-"
+          },
+          {
+            "slot": "主语",
+            "description": "ni- 我，ti- 你或我们，an- 你们。",
+            "example": "ni-"
+          },
+          {
+            "slot": "宾语",
+            "description": "ki-「它」，tla-「某物」，nimo-/no- 反身。",
+            "example": "k-"
+          },
+          {
+            "slot": "动词",
+            "description": "词根。",
+            "example": "ita"
+          },
+          {
+            "slot": "时态和复数",
+            "description": "-k 过去时，-s 将来时，-ya 未完成过去时，-j / -kej 复数。",
+            "example": "-k"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "主语、宾语和反身前缀",
+        "description": "第三人称没有主语前缀。第三人称的反身前缀是 no-。",
+        "columns": [
+          "人称",
+          "主语",
+          "宾语",
+          "反身"
+        ],
+        "rows": [
+          {
+            "label": "我",
+            "cells": [
+              "ni-",
+              "nech-",
+              "nimo-"
+            ]
+          },
+          {
+            "label": "你",
+            "cells": [
+              "ti-",
+              "mits-",
+              "timo-"
+            ]
+          },
+          {
+            "label": "他，她",
+            "cells": [
+              "—",
+              "ki-",
+              "no-"
+            ]
+          },
+          {
+            "label": "我们",
+            "cells": [
+              "ti- … -j",
+              "tech-",
+              "tito-"
+            ]
+          },
+          {
+            "label": "你们",
+            "cells": [
+              "an- … -j",
+              "—",
+              "anmo-"
+            ]
+          },
+          {
+            "label": "他们",
+            "cells": [
+              "— … -j",
+              "kin-",
+              "no-"
+            ]
+          }
+        ],
+        "note": "Ki- 在元音后或元音前变成 k-：nikpiya，kita。有些人用 in- 代替 an-：inkinekij「你们想要它」。"
+      },
+      {
+        "type": "cards",
+        "title": "过去时的四类动词",
+        "description": "每个动词用四种方式之一构成过去时。都加 o-。",
+        "items": [
+          {
+            "tag": "第一类",
+            "name": "加 -k",
+            "description": "最后一个元音前有两个辅音的动词，以及一些短动词。",
+            "examples": [
+              {
+                "meaning": "他笑了"
+              },
+              {
+                "meaning": "他看见了它"
+              }
+            ]
+          },
+          {
+            "tag": "第二类",
+            "name": "去掉末尾元音",
+            "description": "最常见的一类。",
+            "examples": [
+              {
+                "meaning": "他出去了"
+              },
+              {
+                "meaning": "他回来了"
+              }
+            ]
+          },
+          {
+            "tag": "第三类",
+            "name": "-ia、-oa → -j",
+            "description": "去掉末尾的 a，加 -j。",
+            "examples": [
+              {
+                "meaning": "他跑了"
+              }
+            ]
+          },
+          {
+            "tag": "第四类",
+            "name": "加 -j",
+            "description": "少数动词，比如 kua「吃」。",
+            "examples": [
+              {
+                "meaning": "他吃了"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "语气",
+        "description": "xi- 下命令；maka + 将来时表示禁止；ma 用于其他人的请求。",
+        "items": [
+          {
+            "translation": "写吧！"
+          },
+          {
+            "translation": "帮帮我们！"
+          },
+          {
+            "translation": "别写"
+          },
+          {
+            "translation": "让他看看"
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "读物中的句子",
+        "items": [
+          {
+            "translation": "我不害怕！"
+          },
+          {
+            "translation": "他们跑啊跑，到了路的尽头。"
+          },
+          {
+            "translation": "狗笑了。"
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "persons": [
+      {
+        "id": "1",
+        "label": "第一人称"
+      },
+      {
+        "id": "2",
+        "label": "第二人称"
+      },
+      {
+        "id": "3",
+        "label": "第三人称"
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "直陈式",
+        "name": "现在时",
+        "description": "现在或总是发生的事。复数加 -j。"
+      },
+      {
+        "id": "imperfect",
+        "group": "直陈式",
+        "name": "未完成过去时",
+        "description": "过去常发生的事（-ya；复数 -yaj）。"
+      },
+      {
+        "id": "preterite",
+        "group": "直陈式",
+        "name": "过去时",
+        "description": "已经发生的事（o-；复数 -kej）。"
+      },
+      {
+        "id": "future",
+        "group": "直陈式",
+        "name": "将来时",
+        "description": "将要发生的事（-s；复数 -skej）。"
+      },
+      {
+        "id": "conditional",
+        "group": "语气",
+        "name": "条件式",
+        "description": "可能会发生的事（-skiya；复数 -skiyaj）。"
+      },
+      {
+        "id": "optative",
+        "group": "语气",
+        "name": "命令式和祈愿式",
+        "description": "对你和你们用 xi- 下命令（复数 -kan）；对其他人用 ma 表达愿望。"
+      },
+      {
+        "id": "prohibitive",
+        "group": "语气",
+        "name": "禁止式",
+        "description": "「别做」：maka + 将来时（maka titlajkuilos）。"
+      },
+      {
+        "id": "neg-present",
+        "group": "否定",
+        "name": "现在时",
+        "description": "amo + 现在时：amo nikmakasi「我不害怕」。"
+      },
+      {
+        "id": "neg-preterite",
+        "group": "否定",
+        "name": "过去时",
+        "description": "amo + 过去时。"
+      },
+      {
+        "id": "neg-future",
+        "group": "否定",
+        "name": "将来时",
+        "description": "amo + 将来时。"
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "kipiya",
+        "meaning": "有它",
+        "es": "有它"
+      },
+      {
+        "entry": "tlachiua",
+        "meaning": "做",
+        "es": "做"
+      },
+      {
+        "entry": "kita",
+        "meaning": "看见它",
+        "es": "看见它"
+      },
+      {
+        "entry": "tlajtoa",
+        "meaning": "说话",
+        "es": "说话"
+      },
+      {
+        "entry": "kijtoa",
+        "meaning": "说它",
+        "es": "说它"
+      },
+      {
+        "entry": "tlakua",
+        "meaning": "吃东西",
+        "es": "吃东西"
+      },
+      {
+        "entry": "tlajkuiloua",
+        "meaning": "写字",
+        "es": "写字"
+      },
+      {
+        "entry": "kipoua",
+        "meaning": "读它",
+        "es": "读它"
+      },
+      {
+        "entry": "kimati",
+        "meaning": "知道它",
+        "es": "知道它"
+      },
+      {
+        "entry": "kineki",
+        "meaning": "想要它",
+        "es": "想要它"
+      },
+      {
+        "entry": "kimaka",
+        "meaning": "给它",
+        "es": "给它"
+      },
+      {
+        "entry": "kipaleuia",
+        "meaning": "帮助他",
+        "es": "帮助他"
+      },
+      {
+        "entry": "kinextia",
+        "meaning": "展示它",
+        "es": "展示它"
+      },
+      {
+        "entry": "kimakasi",
+        "meaning": "害怕它",
+        "es": "害怕它"
+      },
+      {
+        "entry": "notlaloua",
+        "meaning": "跑",
+        "es": "跑"
+      },
+      {
+        "entry": "nokuepa",
+        "meaning": "回来",
+        "es": "回来"
+      },
+      {
+        "entry": "noseuia",
+        "meaning": "休息",
+        "es": "休息"
+      },
+      {
+        "entry": "kochi",
+        "meaning": "睡觉",
+        "es": "睡觉"
+      },
+      {
+        "entry": "nemi",
+        "meaning": "走动",
+        "es": "走动"
+      },
+      {
+        "entry": "ajsi",
+        "meaning": "到达",
+        "es": "到达"
+      },
+      {
+        "entry": "paki",
+        "meaning": "高兴",
+        "es": "高兴"
+      },
+      {
+        "entry": "kuika",
+        "meaning": "唱歌",
+        "es": "唱歌"
+      },
+      {
+        "entry": "tsajtsi",
+        "meaning": "喊叫",
+        "es": "喊叫"
+      },
+      {
+        "entry": "uetska",
+        "meaning": "笑",
+        "es": "笑"
+      },
+      {
+        "entry": "uetsi",
+        "meaning": "掉下",
+        "es": "掉下"
+      },
+      {
+        "entry": "kisa",
+        "meaning": "出去",
+        "es": "出去"
+      },
+      {
+        "entry": "kalaki",
+        "meaning": "进去",
+        "es": "进去"
+      },
+      {
+        "entry": "tekiti",
+        "meaning": "工作",
+        "es": "工作"
+      }
+    ]
+  }
+}

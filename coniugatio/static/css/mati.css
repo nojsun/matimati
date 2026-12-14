@@ -144,6 +144,12 @@
   --s-oscuro: #2F6B73; --s-texto: #2F6B73; --s-trazo: #9EBCBD;
   --s-dfondo: #172A2C; --s-dtrazo: #22474B; --s-dtexto: #9FD8D4;
 }
+/* Tepetl: the red earth and green hills of the Montaña of Guerrero (Guerrero Nahuatl). */
+[data-serie="tepetl"] {
+  --s-pastel: #F3E6D3; --s-solido: #A3402A; --s-acento: #2F5D4E;
+  --s-oscuro: #7A2E1D; --s-texto: #7A2E1D; --s-trazo: #DBB4A0;
+  --s-dfondo: #3A2420; --s-dtrazo: #693424; --s-dtexto: #F2B48E;
+}
 /* Mikkang: Jeju's tangerines against its black basalt walls (Jejueo). */
 [data-serie="mikkang"] {
   --s-pastel: #F0EAE6; --s-solido: #5A3F33; --s-acento: #DE7D2A;
@@ -437,7 +443,7 @@ a.language-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-so
 .variants-toggle[aria-expanded="true"] span { transform: rotate(180deg); }
 .variants {
   position: absolute; left: 0; top: calc(100% + 8px); z-index: 5;
-  width: max(100%, 280px); max-height: 360px; overflow-y: auto;
+  width: max(100%, 280px); max-height: min(70vh, 560px); overflow-y: auto;
   list-style: none; margin: 0; padding: 6px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg);
 }
