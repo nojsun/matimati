@@ -315,6 +315,127 @@
             "translation": "Nobody spoke."
           }
         ]
+      },
+      {
+        "title": "Every affix of the verb",
+        "description": "Every piece a verb can take: prefixes, suffixes and particles.",
+        "items": [
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: I, you, he/she",
+            "translation": "I sleep"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: we without you (ni-), we with you (ti-), you all, they",
+            "translation": "we sleep (you and I)"
+          },
+          {
+            "kind": "prefix",
+            "meaning": "Order to you or you all",
+            "translation": "sleep!"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Object: me, you, him/her/it, us",
+            "translation": "I see it"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Indefinite object: «something»",
+            "translation": "I do (something)"
+          },
+          {
+            "kind": "reflexive prefix",
+            "meaning": "Reflexive, for every person",
+            "translation": "I sit down"
+          },
+          {
+            "kind": "prefix",
+            "meaning": "Negation of the indicative",
+            "translation": "he doesn't sleep"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Negation for you all",
+            "translation": "you all don't sleep"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Wish or order, written apart",
+            "translation": "may he see it"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Negation of the imperative",
+            "translation": "don't sleep!"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Future (-j in conjugations 3 to 5)",
+            "translation": "I will sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Imperfect",
+            "translation": "I used to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Perfect preterite (no o-)",
+            "translation": "I slept"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Transitory past: it happened and no longer holds",
+            "translation": "I slept (no longer)"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Goes to do it",
+            "translation": "I go to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Went to do it and is still there",
+            "translation": "I went to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Went to do it and came back",
+            "translation": "I went to sleep (and came back)"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Comes to do it",
+            "translation": "I come to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Came to do it and is still here",
+            "translation": "I came to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Came to do it and left",
+            "translation": "I came to sleep (and left)"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the imperative-subjunctive",
+            "translation": "sleep, you all!"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Desiderative: want to do it (future + neki)",
+            "translation": "I want to sleep"
+          }
+        ]
       }
     ]
   },

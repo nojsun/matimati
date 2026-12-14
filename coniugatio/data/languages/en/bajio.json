@@ -288,6 +288,87 @@
             "translation": "let us love"
           }
         ]
+      },
+      {
+        "title": "Every affix of the verb",
+        "description": "Every piece a verb can take: prefixes, suffixes and particles.",
+        "items": [
+          {
+            "kind": "prefix",
+            "meaning": "Past: preterite and pluperfect",
+            "translation": "I slept"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: I, you, he/she",
+            "translation": "I sleep"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: we, you all, they",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "prefix",
+            "meaning": "Order to you or you all",
+            "translation": "sleep!"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Object: me, you, him/her/it, us, you all, them",
+            "translation": "I make it"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Indefinite object: «something»",
+            "translation": "I do (something)"
+          },
+          {
+            "kind": "reflexive prefix",
+            "meaning": "Reflexive",
+            "translation": "I run"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Wish (present subjunctive)",
+            "translation": "may I sleep"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Negation",
+            "translation": "I don't sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Imperfect and pluperfect",
+            "translation": "I used to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the preterite",
+            "translation": "we slept"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Future",
+            "translation": "I will sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Past subjunctive: «were to», «would»",
+            "translation": "I would sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the imperative and the subjunctive",
+            "translation": "sleep, you all!"
+          }
+        ]
       }
     ]
   },

@@ -374,6 +374,118 @@
             "translation": "que amemos"
           }
         ]
+      },
+      {
+        "type": "affixes",
+        "title": "Todos los afijos del verbo",
+        "description": "Cada pieza que un verbo puede llevar: prefijos, sufijos y partículas.",
+        "items": [
+          {
+            "affix": "o-",
+            "kind": "prefijo",
+            "meaning": "Pasado: pretérito y antecopretérito",
+            "example": "onikochi",
+            "translation": "dormí"
+          },
+          {
+            "affix": "ni-, ti-, —",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: yo, tú, él/ella",
+            "example": "nikochia",
+            "translation": "duermo"
+          },
+          {
+            "affix": "ti-, an-, — (+ -lo)",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: nosotros, ustedes, ellos",
+            "example": "tikochilo",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "xi-, xian-",
+            "kind": "prefijo",
+            "meaning": "Orden a tú o ustedes",
+            "example": "xikochi",
+            "translation": "¡duerme!"
+          },
+          {
+            "affix": "nex-, mix-, ki-, tex-, anmix-, kin-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto: me, te, lo, nos, los (ustedes), los",
+            "example": "nikchiua",
+            "translation": "lo hago"
+          },
+          {
+            "affix": "ła-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto indefinido: «algo»",
+            "example": "niłachiua",
+            "translation": "hago (algo)"
+          },
+          {
+            "affix": "mo-",
+            "kind": "prefijo reflexivo",
+            "meaning": "Reflexivo",
+            "example": "nimotaloua",
+            "translation": "corro"
+          },
+          {
+            "affix": "ma",
+            "kind": "partícula",
+            "meaning": "Deseo (presente de subjuntivo)",
+            "example": "ma nikochia",
+            "translation": "que yo duerma"
+          },
+          {
+            "affix": "amo",
+            "kind": "partícula",
+            "meaning": "Negación",
+            "example": "amo nikochia",
+            "translation": "no duermo"
+          },
+          {
+            "affix": "-lo",
+            "kind": "sufijo",
+            "meaning": "Plural",
+            "example": "tikochilo",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-yaya, -loyaya",
+            "kind": "sufijo",
+            "meaning": "Copretérito y antecopretérito",
+            "example": "nikochiayaya",
+            "translation": "dormía"
+          },
+          {
+            "affix": "-jke",
+            "kind": "sufijo",
+            "meaning": "Plural del pretérito",
+            "example": "otikochijke",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-s, -ske",
+            "kind": "sufijo",
+            "meaning": "Futuro",
+            "example": "nikochis",
+            "translation": "dormiré"
+          },
+          {
+            "affix": "-skiyaya, -loskiyaya",
+            "kind": "sufijo",
+            "meaning": "Pretérito de subjuntivo: amara, amaría",
+            "example": "nikochiskiyaya",
+            "translation": "durmiera"
+          },
+          {
+            "affix": "-ka, -kan",
+            "kind": "sufijo",
+            "meaning": "Plural del imperativo y del subjuntivo",
+            "example": "xikochika",
+            "translation": "¡duerman!"
+          }
+        ]
       }
     ]
   },

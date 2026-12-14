@@ -315,6 +315,127 @@
             "translation": "谁也没说话。"
           }
         ]
+      },
+      {
+        "title": "动词的所有词缀",
+        "description": "动词可以带的每个部分：前缀、后缀和小品词。",
+        "items": [
+          {
+            "kind": "主语前缀",
+            "meaning": "主语：我、你、他/她",
+            "translation": "我睡觉"
+          },
+          {
+            "kind": "主语前缀",
+            "meaning": "主语：不含你的我们（ni-）、含你的我们（ti-）、你们、他们",
+            "translation": "我们（你和我）睡觉"
+          },
+          {
+            "kind": "前缀",
+            "meaning": "对你或你们的命令",
+            "translation": "睡吧！"
+          },
+          {
+            "kind": "宾语前缀",
+            "meaning": "宾语：我、你、他/她/它、我们",
+            "translation": "我看见它"
+          },
+          {
+            "kind": "宾语前缀",
+            "meaning": "不定宾语：「某物」",
+            "translation": "我做（事）"
+          },
+          {
+            "kind": "反身前缀",
+            "meaning": "反身，用于所有人称",
+            "translation": "我坐下"
+          },
+          {
+            "kind": "前缀",
+            "meaning": "直陈式的否定",
+            "translation": "他不睡"
+          },
+          {
+            "kind": "小品词",
+            "meaning": "你们的否定",
+            "translation": "你们不睡"
+          },
+          {
+            "kind": "小品词",
+            "meaning": "愿望或命令，分开写",
+            "translation": "让他看看"
+          },
+          {
+            "kind": "小品词",
+            "meaning": "命令式的否定",
+            "translation": "别睡！"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "复数",
+            "translation": "我们睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "将来时（第 3 到 5 变位用 -j）",
+            "translation": "我将睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "未完成过去时",
+            "translation": "我那时在睡"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "完成过去时（不加 o-）",
+            "translation": "我睡了"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "暂时过去时：发生过但已不再如此",
+            "translation": "我睡过（已不再）"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "去做",
+            "translation": "我去睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "去做了，还在那里",
+            "translation": "我去睡了"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "去做了，已经回来",
+            "translation": "我去睡了（又回来了）"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "来做",
+            "translation": "我来睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "来做了，还在这里",
+            "translation": "我来睡了"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "来做了，已经走了",
+            "translation": "我来睡了（又走了）"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "命令-虚拟式的复数",
+            "translation": "你们睡吧！"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "愿望式：想做（将来时 + neki）",
+            "translation": "我想睡觉"
+          }
+        ]
       }
     ]
   },

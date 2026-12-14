@@ -396,6 +396,125 @@
             "translation": "El perro se rió."
           }
         ]
+      },
+      {
+        "type": "affixes",
+        "title": "Todos los afijos del verbo",
+        "description": "Cada pieza que un verbo puede llevar: prefijos, sufijos y partículas.",
+        "items": [
+          {
+            "affix": "o-",
+            "kind": "prefijo",
+            "meaning": "Pasado: pretérito",
+            "example": "onikoch",
+            "translation": "dormí"
+          },
+          {
+            "affix": "ni-, ti-, —",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: yo, tú, él/ella",
+            "example": "nikochi",
+            "translation": "duermo"
+          },
+          {
+            "affix": "ti-, an-, — (+ -j)",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: nosotros, ustedes, ellos",
+            "example": "tikochij",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "xi-",
+            "kind": "prefijo",
+            "meaning": "Orden a tú o ustedes (optativo)",
+            "example": "xikochi",
+            "translation": "¡duerme!"
+          },
+          {
+            "affix": "nech-, mits-, ki-, tech-, kin-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto: me, te, lo, nos, los",
+            "example": "nikpiya",
+            "translation": "lo tengo"
+          },
+          {
+            "affix": "tla-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto indefinido: «algo»",
+            "example": "nitlakua",
+            "translation": "como (algo)"
+          },
+          {
+            "affix": "mo-, to-, no-",
+            "kind": "prefijo reflexivo",
+            "meaning": "Reflexivo: nimo-, timo-, tito-, anmo-; no- en la 3.ª persona",
+            "example": "notlaloua",
+            "translation": "corre"
+          },
+          {
+            "affix": "ma",
+            "kind": "partícula",
+            "meaning": "Deseo u orden (optativo)",
+            "example": "ma nikochi",
+            "translation": "que yo duerma"
+          },
+          {
+            "affix": "maka",
+            "kind": "partícula",
+            "meaning": "Prohibición: maka + futuro",
+            "example": "maka tikochis",
+            "translation": "¡no duermas!"
+          },
+          {
+            "affix": "amo",
+            "kind": "partícula",
+            "meaning": "Negación",
+            "example": "amo nikochi",
+            "translation": "no duermo"
+          },
+          {
+            "affix": "-j",
+            "kind": "sufijo",
+            "meaning": "Plural del presente",
+            "example": "tikochij",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-ya, -yaj",
+            "kind": "sufijo",
+            "meaning": "Copretérito",
+            "example": "nikochiya",
+            "translation": "dormía"
+          },
+          {
+            "affix": "-k, -kej · Ø, -kej · -j, -jkej",
+            "kind": "sufijo",
+            "meaning": "Pretérito, según la clase del verbo",
+            "example": "okitak",
+            "translation": "lo vio"
+          },
+          {
+            "affix": "-s, -skej",
+            "kind": "sufijo",
+            "meaning": "Futuro",
+            "example": "nikochis",
+            "translation": "dormiré"
+          },
+          {
+            "affix": "-skiya, -skiyaj",
+            "kind": "sufijo",
+            "meaning": "Condicional",
+            "example": "nikochiskiya",
+            "translation": "dormiría"
+          },
+          {
+            "affix": "-kan",
+            "kind": "sufijo",
+            "meaning": "Plural del optativo",
+            "example": "xikochikan",
+            "translation": "¡duerman!"
+          }
+        ]
       }
     ]
   },

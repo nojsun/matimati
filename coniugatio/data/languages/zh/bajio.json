@@ -288,6 +288,87 @@
             "translation": "让我们爱吧"
           }
         ]
+      },
+      {
+        "title": "动词的所有词缀",
+        "description": "动词可以带的每个部分：前缀、后缀和小品词。",
+        "items": [
+          {
+            "kind": "前缀",
+            "meaning": "过去：过去时和过去完成时",
+            "translation": "我睡了"
+          },
+          {
+            "kind": "主语前缀",
+            "meaning": "主语：我、你、他/她",
+            "translation": "我睡觉"
+          },
+          {
+            "kind": "主语前缀",
+            "meaning": "主语：我们、你们、他们",
+            "translation": "我们睡觉"
+          },
+          {
+            "kind": "前缀",
+            "meaning": "对你或你们的命令",
+            "translation": "睡吧！"
+          },
+          {
+            "kind": "宾语前缀",
+            "meaning": "宾语：我、你、他/她/它、我们、你们、他们",
+            "translation": "我做这件事"
+          },
+          {
+            "kind": "宾语前缀",
+            "meaning": "不定宾语：「某物」",
+            "translation": "我做（事）"
+          },
+          {
+            "kind": "反身前缀",
+            "meaning": "反身",
+            "translation": "我跑"
+          },
+          {
+            "kind": "小品词",
+            "meaning": "愿望（现在虚拟式）",
+            "translation": "让我睡吧"
+          },
+          {
+            "kind": "小品词",
+            "meaning": "否定",
+            "translation": "我不睡"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "复数",
+            "translation": "我们睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "未完成过去时和过去完成时",
+            "translation": "我那时在睡"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "过去时的复数",
+            "translation": "我们睡了"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "将来时",
+            "translation": "我将睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "过去虚拟式",
+            "translation": "我会睡觉"
+          },
+          {
+            "kind": "后缀",
+            "meaning": "命令式和虚拟式的复数",
+            "translation": "你们睡吧！"
+          }
+        ]
       }
     ]
   },

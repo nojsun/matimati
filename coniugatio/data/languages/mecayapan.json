@@ -455,6 +455,174 @@
             "translation": "No habló nadie."
           }
         ]
+      },
+      {
+        "type": "affixes",
+        "title": "Todos los afijos del verbo",
+        "description": "Cada pieza que un verbo puede llevar: prefijos, sufijos y partículas.",
+        "items": [
+          {
+            "affix": "ni-, ti-, —",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: yo, tú, él/ella",
+            "example": "nikochi",
+            "translation": "duermo"
+          },
+          {
+            "affix": "ni-, ti-, an-, — (+ -j)",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: nosotros sin ti (ni-), nosotros contigo (ti-), ustedes, ellos",
+            "example": "tikochij",
+            "translation": "dormimos (tú y yo)"
+          },
+          {
+            "affix": "xi-",
+            "kind": "prefijo",
+            "meaning": "Orden a tú o ustedes",
+            "example": "xikochi",
+            "translation": "¡duerme!"
+          },
+          {
+            "affix": "ne-, mits-, ki-, te-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto: me, te, lo, nos",
+            "example": "nikita",
+            "translation": "lo veo"
+          },
+          {
+            "affix": "ta-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto indefinido: «algo»",
+            "example": "nitachiua",
+            "translation": "hago (algo)"
+          },
+          {
+            "affix": "mo-",
+            "kind": "prefijo reflexivo",
+            "meaning": "Reflexivo, para todas las personas",
+            "example": "nimotalia",
+            "translation": "me siento"
+          },
+          {
+            "affix": "a-",
+            "kind": "prefijo",
+            "meaning": "Negación del indicativo",
+            "example": "akochi",
+            "translation": "no duerme"
+          },
+          {
+            "affix": "ayaj",
+            "kind": "partícula",
+            "meaning": "Negación para ustedes",
+            "example": "ayaj ankochij",
+            "translation": "no duermen ustedes"
+          },
+          {
+            "affix": "ma",
+            "kind": "partícula",
+            "meaning": "Deseo u orden, escrita aparte",
+            "example": "ma kita",
+            "translation": "que lo vea"
+          },
+          {
+            "affix": "amo",
+            "kind": "partícula",
+            "meaning": "Negación del imperativo",
+            "example": "amo xikochi",
+            "translation": "¡no duermas!"
+          },
+          {
+            "affix": "-j",
+            "kind": "sufijo",
+            "meaning": "Plural",
+            "example": "tikochij",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-s, -skej · -j",
+            "kind": "sufijo",
+            "meaning": "Futuro (-j en las conjugaciones 3 a 5)",
+            "example": "nikochis",
+            "translation": "dormiré"
+          },
+          {
+            "affix": "-ya, -aya",
+            "kind": "sufijo",
+            "meaning": "Pretérito imperfecto",
+            "example": "nikochiaya",
+            "translation": "dormía"
+          },
+          {
+            "affix": "-j, -kej · -jkej",
+            "kind": "sufijo",
+            "meaning": "Pretérito perfecto (sin o-)",
+            "example": "nikochij",
+            "translation": "dormí"
+          },
+          {
+            "affix": "-ka, -jka",
+            "kind": "sufijo",
+            "meaning": "Pretérito transitorio: pasó y ya no sigue así",
+            "example": "nikochika",
+            "translation": "dormí (y ya no)"
+          },
+          {
+            "affix": "-ti, -tij",
+            "kind": "sufijo",
+            "meaning": "Va a hacerlo",
+            "example": "nikochiti",
+            "translation": "voy a dormir"
+          },
+          {
+            "affix": "-to, -toj",
+            "kind": "sufijo",
+            "meaning": "Fue a hacerlo y sigue allá",
+            "example": "nikochito",
+            "translation": "fui a dormir"
+          },
+          {
+            "affix": "-toya, -toyaj",
+            "kind": "sufijo",
+            "meaning": "Fue a hacerlo y ya regresó",
+            "example": "nikochitoya",
+            "translation": "fui a dormir (y volví)"
+          },
+          {
+            "affix": "-ki, -kij",
+            "kind": "sufijo",
+            "meaning": "Viene a hacerlo",
+            "example": "nikochiki",
+            "translation": "vengo a dormir"
+          },
+          {
+            "affix": "-ko, -koj",
+            "kind": "sufijo",
+            "meaning": "Vino a hacerlo y sigue aquí",
+            "example": "nikochiko",
+            "translation": "vine a dormir"
+          },
+          {
+            "affix": "-koya, -koyaj",
+            "kind": "sufijo",
+            "meaning": "Vino a hacerlo y ya se fue",
+            "example": "nikochikoya",
+            "translation": "vine a dormir (y me fui)"
+          },
+          {
+            "affix": "-kan",
+            "kind": "sufijo",
+            "meaning": "Plural del imperativo-subjuntivo",
+            "example": "xikochikan",
+            "translation": "¡duerman!"
+          },
+          {
+            "affix": "-sneki",
+            "kind": "sufijo",
+            "meaning": "Desiderativo: querer hacerlo (futuro + neki)",
+            "example": "nikochisneki",
+            "translation": "quiero dormir"
+          }
+        ]
       }
     ]
   },
