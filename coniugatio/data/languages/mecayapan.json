@@ -15,8 +15,8 @@
   "lang_code": "nhx",
   "conjugator": {
     "label": "Verbo",
-    "hint": "Escribe el verbo como en el diccionario, con su objeto: tajtoua «hablar», takua «comer», kochi «dormir», kita «verlo». Si escribes ki- (kijtoua, kikua), se conjuga con «lo». También puedes escribirlo como en la gramática del ILV: tajtohua, quita, tacua.",
-    "placeholder": "tajtoua",
+    "hint": "Escribe el verbo como en el diccionario: los que llevan objeto van con ta-, como taita «ver», tachiua «hacer» o takua «comer»; los demás solos, como kochi «dormir». Si escribes ki- (kita, kikua), se conjuga con «lo». También puedes escribirlo como en la gramática del ILV: tajtohua, quita, tacua.",
+    "placeholder": "taita",
     "keyboard": [],
     "own": {
       "hint": "Escribe la raíz de cualquier verbo, su significado en español y si lleva objeto. Lo conjugamos con las reglas del náhuatl de Mecayapan.",
@@ -32,7 +32,7 @@
       },
       {
         "id": "ki",
-        "label": "Con ki- «lo»: kita"
+        "label": "Con ki- «lo»: kita (de taita)"
       },
       {
         "id": "ta",
@@ -51,11 +51,11 @@
   "about": [
     "El náhuatl de Mecayapan y Tatahuicapan (NHX) se habla en el sur de Veracruz, en las faldas de la sierra de Santa Marta. Es una de las variantes del náhuatl del istmo.",
     "Melajtajtol quiere decir «la palabra derecha, la verdadera»; tajtol es «palabra».",
-    "Comparado con el náhuatl del centro, dice t donde aquel dice tl (tajtoua, no tlajtoa), su pasado no lleva o- y sus verbos se reparten en cinco conjugaciones según cómo terminan.",
+    "Comparado con el náhuatl del centro, dice t donde aquel dice tl (tajtoua, no tlajtoa), su pasado no lleva o-, los verbos con objeto se citan con ta- (taita «ver») y se reparten en cinco conjugaciones según cómo terminan.",
     "Lo escribimos con la escritura de la SEP, la misma de nuestras otras páginas de náhuatl: así una sola forma de escribir sirve para todas las variantes. La comunidad y el ILV usan otra (quijtohua, tacua¬); el conjugador entiende las dos."
   ],
   "orthography": {
-    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: k en lugar de c y qu, u en lugar de hu, ts en lugar de tz. La j escribe dos sonidos: la aspiración y el saltillo (el cierre de la garganta que el ILV escribe ¬).",
+    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: k en lugar de c y qu, u en lugar de hu, ts en lugar de tz. La j escribe dos sonidos: la aspiración y el saltillo (el cierre de la garganta que el ILV escribe ¬). Entre vocales, algunas consonantes se suavizan: la k suena g, la t suena d y la u suena b, pero se escriben k, t y u.",
     "letters": [
       {
         "letter": "a",
@@ -76,12 +76,6 @@
         "meaning": "elote tierno"
       },
       {
-        "letter": "g",
-        "ipa": "ɡ",
-        "word": "gakti",
-        "meaning": "huarache"
-      },
-      {
         "letter": "i",
         "ipa": "i",
         "word": "ikpal",
@@ -95,7 +89,7 @@
       },
       {
         "letter": "k",
-        "ipa": "k",
+        "ipa": "k, ɡ",
         "word": "komati",
         "meaning": "bastante"
       },
@@ -137,8 +131,8 @@
       },
       {
         "letter": "t",
-        "ipa": "t",
-        "word": "tajtagaj",
+        "ipa": "t, d",
+        "word": "tajtakaj",
         "meaning": "hombres"
       },
       {
@@ -149,7 +143,7 @@
       },
       {
         "letter": "u",
-        "ipa": "w",
+        "ipa": "w, b",
         "word": "uopa",
         "meaning": "ruge"
       },
@@ -162,7 +156,7 @@
       {
         "letter": "y",
         "ipa": "j",
-        "word": "yegin",
+        "word": "yekin",
         "meaning": "hace un rato"
       }
     ],
@@ -192,8 +186,9 @@
     "notes": [
       "La j es a la vez la aspiración (notaj «mi padre») y el saltillo (tej «piedra», aj «agua»). Por eso algunas formas se escriben igual: kisaj es «salen» y también «salió».",
       "Las vocales largas y el acento no se escriben: el ILV escribe mâltiá, nosotros maltia.",
-      "La g se usa como en español: gakti «huarache», kimagaj «se lo dio».",
-      "La b, la d, la r y la ñ aparecen en pocas palabras: boboso «pulmón», xorpa «sorber», ñeñejpa «llorar como bebé».",
+      "Las consonantes entre vocales tienden a suavizarse: la k suena [ɡ], la t suena [d] y la u suena [b]. Así, tamakaj «dio» se oye [tamagaʔ], tajtakaj «hombres» [tahtagaʔ] y yekin «hace un rato» [jegin]. La escritura del náhuatl no usa g, b ni d: escribimos k, u y t, y el conjugador las cambia si las escribes.",
+      "Dos k juntas se escriben jk: ni + k + kua → nijkua «lo como».",
+      "La r y la ñ aparecen en pocas palabras: xorpa «sorber», ñeñejpa «llorar como bebé».",
       "La pronunciación aparece entre corchetes con el Alfabeto Fonético Internacional (AFI)."
     ]
   },
@@ -215,7 +210,7 @@
           },
           {
             "slot": "Objeto",
-            "description": "ki- «lo», ta- «algo», mo- reflexivo.",
+            "description": "ki- «lo», ta- «algo» (la forma del diccionario), mo- reflexivo.",
             "example": "k-"
           },
           {
@@ -290,7 +285,7 @@
             ]
           }
         ],
-        "note": "Ante vocal: n-, t-, am- (nasi «llego», amasij «llegan ustedes»). Ki- es k- ante vocal y después del sujeto: kita, nikmati. Mo- sirve para todas las personas: nimotalia «me siento»."
+        "note": "Ante vocal: n-, t-, am- (nasi «llego», amasij «llegan ustedes»). Ki- es k- ante vocal y después del sujeto: kita, nikmati; k + k se escribe jk: nijkua «lo como». Mo- sirve para todas las personas: nimotalia «me siento»."
       },
       {
         "type": "cards",
@@ -300,7 +295,7 @@
           {
             "tag": "1.ª",
             "name": "-a, futuro -s",
-            "description": "El pretérito suma -j; ka se vuelve gaj.",
+            "description": "El pretérito suma -j.",
             "examples": [
               {
                 "from": "mopata",
@@ -308,16 +303,16 @@
                 "meaning": "se cambió"
               },
               {
-                "from": "kimaka",
-                "to": "kimagaj",
-                "meaning": "se lo dio"
+                "from": "tamaka",
+                "to": "tamakaj",
+                "meaning": "dio"
               }
             ]
           },
           {
             "tag": "2.ª",
             "name": "-i, futuro -s",
-            "description": "Como la primera; ki se vuelve gij.",
+            "description": "Como la primera.",
             "examples": [
               {
                 "from": "tisi",
@@ -326,7 +321,7 @@
               },
               {
                 "from": "miki",
-                "to": "migij",
+                "to": "mikij",
                 "meaning": "murió"
               }
             ]
@@ -375,11 +370,11 @@
         "description": "El perfecto dice que el resultado sigue; el transitorio, que ya no, o que casi pasó.",
         "items": [
           {
-            "text": "Kiuigaj ichan.",
+            "text": "Kiuikaj ichan.",
             "translation": "Lo llevó a su casa."
           },
           {
-            "text": "Kiuigaka ichan.",
+            "text": "Kiuikaka ichan.",
             "translation": "Lo había llevado a su casa (pero ya no está allí)."
           },
           {
@@ -418,7 +413,7 @@
       {
         "type": "pairs",
         "title": "Los modos",
-        "description": "Con ma- se piden cosas; xi- da una orden a tú o a ustedes; amo niega la orden.",
+        "description": "Con ma (escrito aparte) se piden cosas; xi- da una orden a tú o a ustedes; amo niega la orden.",
         "items": [
           {
             "text": "xikita",
@@ -429,7 +424,7 @@
             "translation": "¡mírenlo!"
           },
           {
-            "text": "makita",
+            "text": "ma kita",
             "translation": "que lo vea"
           },
           {
@@ -603,7 +598,7 @@
         "id": "imperative",
         "group": "Modos",
         "name": "Imperativo-subjuntivo",
-        "description": "Órdenes y deseos: xi- para tú y ustedes, ma- para los demás; plural -kan.",
+        "description": "Órdenes y deseos: xi- para tú y ustedes, ma (aparte) para los demás; plural -kan.",
         "form": "imperative",
         "es": "optative"
       },
@@ -671,51 +666,51 @@
         "es": "comprar"
       },
       {
-        "entry": "kita",
+        "entry": "taita",
         "root": "ita",
-        "object": "ki",
-        "meaning": "verlo, mirarlo",
-        "es": "verlo"
+        "object": "ta",
+        "meaning": "ver, mirar",
+        "es": "ver"
       },
       {
-        "entry": "kipia",
+        "entry": "tapia",
         "root": "pia",
-        "object": "ki",
+        "object": "ta",
         "class": 1,
-        "meaning": "tenerlo",
-        "es": "tenerlo"
+        "meaning": "tener",
+        "es": "tener"
       },
       {
-        "entry": "kimaka",
+        "entry": "tamaka",
         "root": "maka",
-        "object": "ki",
-        "meaning": "dárselo",
-        "es": "darlo"
+        "object": "ta",
+        "meaning": "dar",
+        "es": "dar"
       },
       {
-        "entry": "kipaka",
+        "entry": "tapaka",
         "root": "paka",
-        "object": "ki",
-        "meaning": "lavarlo",
-        "es": "lavarlo"
+        "object": "ta",
+        "meaning": "lavar",
+        "es": "lavar"
       },
       {
-        "entry": "kichiua",
+        "entry": "tachiua",
         "root": "chiua",
-        "object": "ki",
+        "object": "ta",
         "past": "chij",
         "past_plural": "chijkej",
-        "meaning": "hacerlo",
-        "es": "hacerlo"
+        "meaning": "hacer",
+        "es": "hacer"
       },
       {
-        "entry": "kitilana",
+        "entry": "tatilana",
         "root": "tilana",
-        "object": "ki",
+        "object": "ta",
         "past": "tilan",
         "past_plural": "tilankej",
-        "meaning": "jalarlo",
-        "es": "jalarlo"
+        "meaning": "jalar",
+        "es": "jalar"
       },
       {
         "entry": "takuika",
@@ -796,25 +791,25 @@
         "es": "caminar"
       },
       {
-        "entry": "kimati",
+        "entry": "tamati",
         "root": "mati",
-        "object": "ki",
-        "meaning": "saberlo",
-        "es": "saberlo"
+        "object": "ta",
+        "meaning": "saber",
+        "es": "saber"
       },
       {
-        "entry": "kikaki",
+        "entry": "takaki",
         "root": "kaki",
-        "object": "ki",
-        "meaning": "oírlo",
-        "es": "oírlo"
+        "object": "ta",
+        "meaning": "oír",
+        "es": "oír"
       },
       {
-        "entry": "kikui",
+        "entry": "takui",
         "root": "kui",
-        "object": "ki",
-        "meaning": "tomarlo (con la mano)",
-        "es": "tomarlo"
+        "object": "ta",
+        "meaning": "tomar (con la mano)",
+        "es": "tomar"
       },
       {
         "entry": "maltia",
@@ -837,18 +832,18 @@
         "es": "estudiar"
       },
       {
-        "entry": "kilpia",
+        "entry": "tailpia",
         "root": "ilpia",
-        "object": "ki",
-        "meaning": "amarrarlo",
-        "es": "amarrarlo"
+        "object": "ta",
+        "meaning": "amarrar",
+        "es": "amarrar"
       },
       {
-        "entry": "kipajtia",
+        "entry": "tapajtia",
         "root": "pajtia",
-        "object": "ki",
-        "meaning": "curarlo",
-        "es": "curarlo"
+        "object": "ta",
+        "meaning": "curar",
+        "es": "curar"
       },
       {
         "entry": "temoua",
@@ -884,11 +879,11 @@
         "es": "pasar"
       },
       {
-        "entry": "kipoloua",
+        "entry": "tapoloua",
         "root": "poloua",
-        "object": "ki",
-        "meaning": "perderlo",
-        "es": "perderlo"
+        "object": "ta",
+        "meaning": "perder",
+        "es": "perder"
       },
       {
         "entry": "takua",
@@ -899,12 +894,12 @@
         "es": "comer"
       },
       {
-        "entry": "kinaua",
+        "entry": "tanaua",
         "root": "naua",
-        "object": "ki",
+        "object": "ta",
         "class": 5,
-        "meaning": "abrazarlo",
-        "es": "abrazarlo"
+        "meaning": "abrazar",
+        "es": "abrazar"
       }
     ]
   }
