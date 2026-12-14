@@ -84,7 +84,7 @@ pub struct Tense {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Entry {
     /// Citation form, the 3rd person singular of the present with its
-    /// object: "kipiya", "tlachiua", "notlaloua".
+    /// object: "tlapiya", "tlachiua", "notlaloua".
     pub entry: String,
     /// The verb without prefixes: "piya", "chiua", "tlaloua".
     pub root: String,
@@ -273,17 +273,18 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
                 "ki".into()
             }
         }
-        Object::Tla => {
-            if verb.weak && stem.starts_with('i') {
-                stem.remove(0);
-            }
-            "tla".into()
+        // tla + ijtoa → tlâjtoa: the a absorbs the i and takes the circumflex.
+        Object::Tla if verb.weak && stem.starts_with('i') => {
+            stem = crate::circumflex::absorb_weak("tla", &stem);
+            String::new()
         }
+        Object::Tla => "tla".into(),
         Object::Mo => REFLEXIVE[n][person].into(),
     };
     // Two k together are written jk, as in all our Tlajkuilolpamitl pages:
     // ti + k + kua → tijkua (the booklet writes kk: xikkita).
-    let word = format!("{subject}{object}{stem}").replace("kk", "jk");
+    // A subject before a vowel fuses with it: ni + ajsi → nâjsi.
+    let word = crate::circumflex::join(subject, &format!("{object}{stem}")).replace("kk", "jk");
     Some(match form {
         Form::Preterite => format!("o{word}"),
         Form::Optative if !second => format!("ma {word}"),
@@ -314,7 +315,7 @@ impl Conjugation {
         let entry = self
             .lexicon
             .iter()
-            .find(|e| forced.is_none_or(|o| o == e.object) && (e.entry == word || e.root == word));
+            .find(|e| forced.is_none_or(|o| o == e.object) && (to_sep(&e.entry) == word || e.root == word));
         // A tla- verb typed with ki-: kikua «comerlo», kijtoa «decirlo».
         let with_ki = match (entry, forced) {
             (None, None | Some(Object::Ki)) => ["ki", "k"].iter().find_map(|p| {
@@ -452,9 +453,15 @@ mod tests {
         assert_eq!(forms("ajsi", "preterite", 2).1, "oajsikej");
         assert_eq!(forms("tlakua", "preterite", 2).0, "otlakuaj");
         assert_eq!(forms("kipaleuia", "preterite", 2).1, "okipaleuijkej");
-        assert_eq!(forms("tlajkuiloua", "future", 1).0, "titlajkuilos");
-        assert_eq!(forms("tlajkuiloua", "optative", 1).0, "xitlajkuilo");
-        assert_eq!(forms("tlajkuiloua", "prohibitive", 1).0, "maka titlajkuilos");
+        assert_eq!(forms("tlajkuiloua", "future", 1).0, "titlâjkuilos");
+        assert_eq!(forms("tlajkuiloua", "optative", 1).0, "xitlâjkuilo");
+        assert_eq!(forms("tlajkuiloua", "prohibitive", 1).0, "maka titlâjkuilos");
+        assert_eq!(forms("ajsi", "present", 0).0, "nâjsi");
+        assert_eq!(forms("ajsi", "optative", 1).0, "xâjsi");
+        assert_eq!(forms("tlajtoa", "present", 0).0, "nitlâjtoa");
+        assert_eq!(forms("kijtoa", "present", 0).0, "nikijtoa");
+        assert_eq!(forms("tlapiya", "present", 0).0, "nitlapiya");
+        assert_eq!(forms("tlaita", "preterite", 2).0, "otlaitak");
         assert_eq!(forms("kimakasi", "neg-present", 0).0, "amo nikmakasi");
         assert_eq!(forms("nemi", "imperfect", 2).1, "nemiyaj");
     }

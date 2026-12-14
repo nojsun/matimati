@@ -2,7 +2,7 @@
   "name": "Bajío Nahuatl",
   "variant": "Bajío Nahuatl (Guadalajara)",
   "region": "Bishopric of Guadalajara: Jalisco and the Bajío, Mexico (18th century)",
-  "summary": "Nahuatl once spoken in the bishopric of Guadalajara and the Bajío, now extinct. We know it from Cortés y Zedeño's grammar (1765). It makes its plural with -lo, and we write its tl as ł: łajtoua «speak».",
+  "summary": "Nahuatl once spoken in the bishopric of Guadalajara and the Bajío, now extinct. We know it from Cortés y Zedeño's grammar (1765). It makes its plural with -lo, and we write its tl as ł: łâjtoua «speak».",
   "conjugator": {
     "label": "Verb",
     "hint": "Type the verb as in the dictionary: łasojła «love», łachiua «do», kochia «sleep». If you type ki- (kichiua), it is conjugated with «it». You can type tl or ł, and the old spelling too: tlaçotla, cochia, iolia.",
@@ -10,7 +10,7 @@
       "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Bajío Nahuatl.",
       "label": "Verb root",
       "es_placeholder": "cry",
-      "types_help": "If it takes ki-, write the meaning with «it»: «do it». Verbs ending in two vowels (kochia, łajtoua) lose the last one in almost every tense."
+      "types_help": "If it takes ki-, write the meaning with «it»: «do it». Verbs ending in two vowels (kochia, łâjtoua) lose the last one in almost every tense."
     },
     "types": [
       {
@@ -39,7 +39,7 @@
     "Bajío Nahuatl was spoken in the 18th century in the bishopric of Guadalajara, which then took in Jalisco and much of the Bajío. It is no longer spoken.",
     "We know it from the grammar of Jerónimo Tomás de Aquino Cortés y Zedeño (1765), who calls it «the Mexican language as used in the bishopric of Guadalaxara» and compares it at every step with Central Nahuatl.",
     "Its verb is simpler than the central one: the plural takes -lo (tiłasojłalo «we love»), the preterite keeps the whole verb (oniłasojła «I loved»), and mo- is the reflexive of every person (nimotilana «I stretch»).",
-    "We write it in the SEP spelling, like our other Nahuatl pages, but with ł where the central variants write tl: łajtoua, łasojła. At the start of a sentence it is Ł."
+    "We write it in the SEP spelling, like our other Nahuatl pages, but with ł where the central variants write tl: łâjtoua, łasojła. At the start of a sentence it is Ł."
   ],
   "orthography": {
     "intro": "We use Tlajkuilolpamitl, the SEP spelling, with one letter of its own: ł (capital Ł) for tl. There are 4 vowels and 14 consonants.",
@@ -123,7 +123,8 @@
       }
     ],
     "notes": [
-      "ł is the sound [tɬ] that the central variants write tl: łajtoua «speak». Cortés y Zedeño writes it in several ways (tazoctla, tacaqui); we always use ł.",
+      "ł is the sound [tɬ] that the central variants write tl: łâjtoua «speak». Cortés y Zedeño writes it in several ways (tazoctla, tacaqui); we always use ł.",
+      "The circumflex (â, ê, î, ô) marks a vowel that absorbed another where two pieces of the word meet: ła + ijtoua → łâjtoua «speak». When both vowels are the same it is not marked: ki + ijtoua → kijtoua.",
       "Many verbs that end in -i in the central variants add an a here: kochia «sleep», yolia «live», kalakia «go in».",
       "Nouns lose the ending -tl or shorten it: at «water», tonali «day», tekipano «work».",
       "Long vowels are not written. The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
@@ -287,6 +288,87 @@
             "translation": "let us love"
           }
         ]
+      },
+      {
+        "title": "Every affix of the verb",
+        "description": "Every piece a verb can take: prefixes, suffixes and particles.",
+        "items": [
+          {
+            "kind": "prefix",
+            "meaning": "Past: preterite and pluperfect",
+            "translation": "I slept"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: I, you, he/she",
+            "translation": "I sleep"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: we, you all, they",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "prefix",
+            "meaning": "Order to you or you all",
+            "translation": "sleep!"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Object: me, you, him/her/it, us, you all, them",
+            "translation": "I make it"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Indefinite object: «something»",
+            "translation": "I do (something)"
+          },
+          {
+            "kind": "reflexive prefix",
+            "meaning": "Reflexive",
+            "translation": "I run"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Wish (present subjunctive)",
+            "translation": "may I sleep"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Negation",
+            "translation": "I don't sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Imperfect and pluperfect",
+            "translation": "I used to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the preterite",
+            "translation": "we slept"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Future",
+            "translation": "I will sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Past subjunctive: «were to», «would»",
+            "translation": "I would sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the imperative and the subjunctive",
+            "translation": "sleep, you all!"
+          }
+        ]
       }
     ]
   },
@@ -386,7 +468,7 @@
         "es": "love"
       },
       {
-        "entry": "łajtoua",
+        "entry": "łâjtoua",
         "meaning": "speak",
         "es": "speak"
       },

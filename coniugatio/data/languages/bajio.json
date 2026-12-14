@@ -11,7 +11,7 @@
   "status": "available",
   "order": 21,
   "series": "agave",
-  "summary": "Náhuatl que se hablaba en el obispado de Guadalajara y el Bajío, hoy extinto. Lo conocemos por el arte de Cortés y Zedeño (1765). Hace el plural con -lo y escribimos su tl como ł: łajtoua «hablar».",
+  "summary": "Náhuatl que se hablaba en el obispado de Guadalajara y el Bajío, hoy extinto. Lo conocemos por el arte de Cortés y Zedeño (1765). Hace el plural con -lo y escribimos su tl como ł: łâjtoua «hablar».",
   "lang_code": "nah",
   "conjugator": {
     "label": "Verbo",
@@ -26,7 +26,7 @@
       "label": "Raíz del verbo",
       "placeholder": "choka",
       "es_placeholder": "llorar",
-      "types_help": "Si lleva ki-, escribe el significado con «lo»: «hacerlo». Los verbos que terminan en dos vocales (kochia, łajtoua) pierden la última en casi todos los tiempos."
+      "types_help": "Si lleva ki-, escribe el significado con «lo»: «hacerlo». Los verbos que terminan en dos vocales (kochia, łâjtoua) pierden la última en casi todos los tiempos."
     },
     "types": [
       {
@@ -55,7 +55,7 @@
     "El náhuatl del Bajío se hablaba en el siglo XVIII en el obispado de Guadalajara, que entonces abarcaba Jalisco y buena parte del Bajío. Hoy ya no se habla.",
     "Lo conocemos por el arte del bachiller Jerónimo Tomás de Aquino Cortés y Zedeño (1765), que lo llama «lengua mexicana, como se usa en el obispado de Guadalaxara» y lo compara en cada paso con el náhuatl del centro.",
     "Su verbo es más sencillo que el del centro: el plural lleva -lo (tiłasojłalo «amamos»), el pretérito conserva el verbo entero (oniłasojła «amé») y mo- es el reflexivo de todas las personas (nimotilana «me estiro»).",
-    "Lo escribimos con la escritura de la SEP, como nuestras otras páginas de náhuatl, pero con ł donde el centro escribe tl: łajtoua, łasojła. Al principio de una oración es Ł."
+    "Lo escribimos con la escritura de la SEP, como nuestras otras páginas de náhuatl, pero con ł donde el centro escribe tl: łâjtoua, łasojła. Al principio de una oración es Ł."
   ],
   "orthography": {
     "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP, con una letra propia: ł (mayúscula Ł) por tl. Son 4 vocales y 14 consonantes.",
@@ -87,7 +87,7 @@
       {
         "letter": "j",
         "ipa": "ʔ, h",
-        "word": "łajtoua",
+        "word": "łâjtoua",
         "meaning": "hablar"
       },
       {
@@ -193,7 +193,8 @@
       }
     ],
     "notes": [
-      "La ł es el sonido [tɬ] que el centro escribe tl: łajtoua «hablar». Cortés y Zedeño lo escribe de varias maneras (tazoctla, tacaqui); nosotros siempre usamos ł.",
+      "La ł es el sonido [tɬ] que el centro escribe tl: łâjtoua «hablar». Cortés y Zedeño lo escribe de varias maneras (tazoctla, tacaqui); nosotros siempre usamos ł.",
+      "El circunflejo (â, ê, î, ô) marca una vocal que absorbió a otra al juntarse dos piezas de la palabra: ła + ijtoua → łâjtoua «hablar». Si las dos vocales son iguales no se marca: ki + ijtoua → kijtoua.",
       "Muchos verbos que en el centro terminan en -i aquí suman una a: kochia «dormir», yolia «vivir», kalakia «entrar».",
       "Los sustantivos pierden la terminación -tl o la acortan: at «agua», tonali «día», tekipano «trabajo».",
       "Las vocales largas no se escriben. La pronunciación aparece entre corchetes con el Alfabeto Fonético Internacional (AFI)."
@@ -373,6 +374,118 @@
             "translation": "que amemos"
           }
         ]
+      },
+      {
+        "type": "affixes",
+        "title": "Todos los afijos del verbo",
+        "description": "Cada pieza que un verbo puede llevar: prefijos, sufijos y partículas.",
+        "items": [
+          {
+            "affix": "o-",
+            "kind": "prefijo",
+            "meaning": "Pasado: pretérito y antecopretérito",
+            "example": "onikochi",
+            "translation": "dormí"
+          },
+          {
+            "affix": "ni-, ti-, —",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: yo, tú, él/ella",
+            "example": "nikochia",
+            "translation": "duermo"
+          },
+          {
+            "affix": "ti-, an-, — (+ -lo)",
+            "kind": "prefijo de sujeto",
+            "meaning": "Sujeto: nosotros, ustedes, ellos",
+            "example": "tikochilo",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "xi-, xian-",
+            "kind": "prefijo",
+            "meaning": "Orden a tú o ustedes",
+            "example": "xikochi",
+            "translation": "¡duerme!"
+          },
+          {
+            "affix": "nex-, mix-, ki-, tex-, anmix-, kin-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto: me, te, lo, nos, los (ustedes), los",
+            "example": "nikchiua",
+            "translation": "lo hago"
+          },
+          {
+            "affix": "ła-",
+            "kind": "prefijo de objeto",
+            "meaning": "Objeto indefinido: «algo»",
+            "example": "niłachiua",
+            "translation": "hago (algo)"
+          },
+          {
+            "affix": "mo-",
+            "kind": "prefijo reflexivo",
+            "meaning": "Reflexivo",
+            "example": "nimotaloua",
+            "translation": "corro"
+          },
+          {
+            "affix": "ma",
+            "kind": "partícula",
+            "meaning": "Deseo (presente de subjuntivo)",
+            "example": "ma nikochia",
+            "translation": "que yo duerma"
+          },
+          {
+            "affix": "amo",
+            "kind": "partícula",
+            "meaning": "Negación",
+            "example": "amo nikochia",
+            "translation": "no duermo"
+          },
+          {
+            "affix": "-lo",
+            "kind": "sufijo",
+            "meaning": "Plural",
+            "example": "tikochilo",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-yaya, -loyaya",
+            "kind": "sufijo",
+            "meaning": "Copretérito y antecopretérito",
+            "example": "nikochiayaya",
+            "translation": "dormía"
+          },
+          {
+            "affix": "-jke",
+            "kind": "sufijo",
+            "meaning": "Plural del pretérito",
+            "example": "otikochijke",
+            "translation": "dormimos"
+          },
+          {
+            "affix": "-s, -ske",
+            "kind": "sufijo",
+            "meaning": "Futuro",
+            "example": "nikochis",
+            "translation": "dormiré"
+          },
+          {
+            "affix": "-skiyaya, -loskiyaya",
+            "kind": "sufijo",
+            "meaning": "Pretérito de subjuntivo: amara, amaría",
+            "example": "nikochiskiyaya",
+            "translation": "durmiera"
+          },
+          {
+            "affix": "-ka, -kan",
+            "kind": "sufijo",
+            "meaning": "Plural del imperativo y del subjuntivo",
+            "example": "xikochika",
+            "translation": "¡duerman!"
+          }
+        ]
       }
     ]
   },
@@ -505,7 +618,7 @@
         "es": "amar"
       },
       {
-        "entry": "łajtoua",
+        "entry": "łâjtoua",
         "root": "jtoua",
         "object": "la",
         "meaning": "hablar",

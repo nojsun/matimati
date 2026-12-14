@@ -5,7 +5,7 @@
   "summary": "Nahuatl of the lower Montaña of Guerrero, the variant closest to the one we teach in class. Its speakers call it nauatl or maseualtlajtoli. Its 3rd-person reflexive is no-: notlaloua «he runs».",
   "conjugator": {
     "label": "Verb",
-    "hint": "Type the verb as in the dictionary, with its object: tlachiua «do», kipiya «have it», kochi «sleep», notlaloua «run». If you type ki- (kikua, kijtoa), it is conjugated with «it».",
+    "hint": "Type the verb as in the dictionary, with its object: tlachiua «do», tlapiya «have», kochi «sleep», notlaloua «run». If you type ki- (kipiya, kijtoa), it is conjugated with «it».",
     "own": {
       "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Guerrero Nahuatl.",
       "label": "Verb root",
@@ -41,7 +41,7 @@
     "Its verb is much like the central one: the past takes o- and has four classes (okitak «he saw it», okis «he went out», onotlaloj «he ran», otlakuaj «he ate»). What changes most is the reflexive: nimo-, timo- and tito-, but no- for the 3rd person."
   ],
   "orthography": {
-    "intro": "We use Tlajkuilolpamitl, the SEP spelling: 4 vowels and 14 consonants. j is the saltillo and u sounds like w. We don't use the circumflex.",
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling: 4 vowels and 14 consonants. j is the saltillo and u sounds like w. The circumflex (â, ê, î, ô) marks a vowel that absorbed another where two pieces of the word meet: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. When both vowels are the same it is not marked: ki + ijtoa → kijtoa.",
     "letters": [
       {
         "letter": "a",
@@ -310,6 +310,92 @@
             "translation": "The dog laughed."
           }
         ]
+      },
+      {
+        "title": "Every affix of the verb",
+        "description": "Every piece a verb can take: prefixes, suffixes and particles.",
+        "items": [
+          {
+            "kind": "prefix",
+            "meaning": "Past: preterite",
+            "translation": "I slept"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: I, you, he/she",
+            "translation": "I sleep"
+          },
+          {
+            "kind": "subject prefix",
+            "meaning": "Subject: we, you all, they",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "prefix",
+            "meaning": "Order to you or you all (optative)",
+            "translation": "sleep!"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Object: me, you, him/her/it, us, them",
+            "translation": "I have it"
+          },
+          {
+            "kind": "object prefix",
+            "meaning": "Indefinite object: «something»",
+            "translation": "I eat (something)"
+          },
+          {
+            "kind": "reflexive prefix",
+            "meaning": "Reflexive: nimo-, timo-, tito-, anmo-; no- in the 3rd person",
+            "translation": "he runs"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Wish or order (optative)",
+            "translation": "may I sleep"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Prohibition: maka + future",
+            "translation": "don't sleep!"
+          },
+          {
+            "kind": "particle",
+            "meaning": "Negation",
+            "translation": "I don't sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the present",
+            "translation": "we sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Imperfect",
+            "translation": "I used to sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Preterite, by verb class",
+            "translation": "he saw it"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Future",
+            "translation": "I will sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Conditional",
+            "translation": "I would sleep"
+          },
+          {
+            "kind": "suffix",
+            "meaning": "Plural of the optative",
+            "translation": "sleep, you all!"
+          }
+        ]
       }
     ]
   },
@@ -369,7 +455,7 @@
         "id": "prohibitive",
         "group": "Moods",
         "name": "Prohibitive",
-        "description": "«Don't do it»: maka + future (maka titlajkuilos)."
+        "description": "«Don't do it»: maka + future (maka titlâjkuilos)."
       },
       {
         "id": "neg-present",
@@ -392,9 +478,9 @@
     ],
     "lexicon": [
       {
-        "entry": "kipiya",
-        "meaning": "have it",
-        "es": "have it"
+        "entry": "tlapiya",
+        "meaning": "have",
+        "es": "have"
       },
       {
         "entry": "tlachiua",
@@ -402,19 +488,14 @@
         "es": "do, make"
       },
       {
-        "entry": "kita",
-        "meaning": "see it",
-        "es": "see it"
+        "entry": "tlaita",
+        "meaning": "see",
+        "es": "see"
       },
       {
-        "entry": "tlajtoa",
+        "entry": "tlâjtoa",
         "meaning": "speak",
         "es": "speak"
-      },
-      {
-        "entry": "kijtoa",
-        "meaning": "say it",
-        "es": "say it"
       },
       {
         "entry": "tlakua",
@@ -422,44 +503,44 @@
         "es": "eat"
       },
       {
-        "entry": "tlajkuiloua",
+        "entry": "tlâjkuiloua",
         "meaning": "write",
         "es": "write"
       },
       {
-        "entry": "kipoua",
-        "meaning": "read it",
-        "es": "read it"
+        "entry": "tlapoua",
+        "meaning": "read",
+        "es": "read"
       },
       {
-        "entry": "kimati",
-        "meaning": "know it",
-        "es": "know it"
+        "entry": "tlamati",
+        "meaning": "know",
+        "es": "know"
       },
       {
-        "entry": "kineki",
-        "meaning": "want it",
-        "es": "want it"
+        "entry": "tlaneki",
+        "meaning": "want",
+        "es": "want"
       },
       {
-        "entry": "kimaka",
-        "meaning": "give it",
-        "es": "give it"
+        "entry": "tlamaka",
+        "meaning": "give",
+        "es": "give"
       },
       {
-        "entry": "kipaleuia",
-        "meaning": "help him",
-        "es": "help him"
+        "entry": "tlapaleuia",
+        "meaning": "help",
+        "es": "help"
       },
       {
-        "entry": "kinextia",
-        "meaning": "show it",
-        "es": "show it"
+        "entry": "tlanextia",
+        "meaning": "show",
+        "es": "show"
       },
       {
-        "entry": "kimakasi",
-        "meaning": "fear it",
-        "es": "fear it"
+        "entry": "tlamakasi",
+        "meaning": "fear",
+        "es": "fear"
       },
       {
         "entry": "notlaloua",

@@ -2,7 +2,7 @@
 //! now extinct, after Jerónimo Tomás de Aquino Cortés y Zedeño, *Arte,
 //! vocabulario y confessionario en el idioma mexicano, como se usa en el
 //! obispado de Guadalaxara* (1765). Written in the SEP spelling
-//! (Tlajkuilolpamitl) with ł for tl: łajtoua «hablar».
+//! (Tlajkuilolpamitl) with ł for tl: łâjtoua «hablar».
 //!
 //! ```text
 //! subject  object  verb     tense / plural
@@ -234,7 +234,8 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
         Object::Ki => "ki",
         Object::Mo => "mo",
     };
-    let word = format!("{subj}{object}{core}").replace("kk", "jk");
+    // A vowel that absorbs another takes the circumflex: ni + ajsi → nâjsi.
+    let word = crate::circumflex::join(&subj, &crate::circumflex::join(object, &core)).replace("kk", "jk");
     Some(match form {
         Form::Preterite | Form::Pluperfect => format!("o{word}"),
         Form::Optative => format!("ma {word}"),
@@ -271,7 +272,7 @@ impl Conjugation {
         let entry = self
             .lexicon
             .iter()
-            .find(|e| forced.is_none_or(|o| o == e.object) && (e.entry == word || e.root == word));
+            .find(|e| forced.is_none_or(|o| o == e.object) && (to_sep(&e.entry) == word || e.root == word));
         // A ła- verb typed with ki-: kichiua → «hacerlo».
         let with_ki = match (entry, forced) {
             (None, None | Some(Object::Ki)) => word
@@ -434,6 +435,7 @@ mod tests {
         assert_eq!(forms("kichiua", "preterite", 1).0, "otikchiua");
         assert_eq!(forms("kichiua", "imperative", 1).0, "xikchiua");
         assert_eq!(forms("kijtoua", "present", 0).0, "nikijtoua");
+        assert_eq!(forms("łajtoua", "future", 0).0, "niłâjtos");
         assert_eq!(forms("kineltoka", "future", 1).0, "tikneltokas");
     }
 }
