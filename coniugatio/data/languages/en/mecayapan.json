@@ -1,0 +1,664 @@
+{
+  "name": "Mecayapan Nahuatl",
+  "variant": "Mecayapan and Tatahuicapan Nahuatl",
+  "region": "Mecayapan and Tatahuicapan de Juárez, Veracruz",
+  "summary": "Nahuatl of southern Veracruz, in the Sierra de Santa Marta. Its speakers call it melajtajtol, «the straight word». It says t where Central Nahuatl says tl, and its past takes no o-.",
+  "conjugator": {
+    "label": "Verb",
+    "hint": "Type the verb as in the dictionary, with its object: tajtoua «speak», takua «eat», kochi «sleep», kita «see it». If you type ki- (kijtoua, kikua), it is conjugated with «it». You can also type it as in the SIL grammar: tajtohua, quita, tacua.",
+    "own": {
+      "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Mecayapan Nahuatl.",
+      "label": "Verb root",
+      "es_placeholder": "sleep",
+      "types_help": "If it takes ki-, write the meaning with «it»: «see it». The conjugation is worked out from the ending: -ia is the 3rd, -oua the 4th, -i the 2nd, -a the 1st."
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "No object: kochi, temoua"
+      },
+      {
+        "id": "ki",
+        "label": "With ki- «it»: kita"
+      },
+      {
+        "id": "ta",
+        "label": "With ta- «something»: takua"
+      },
+      {
+        "id": "mo",
+        "label": "Reflexive mo-: motalia"
+      }
+    ]
+  },
+  "source": {
+    "short": "Wolgemuth, Gramática náhuatl (melaꞌtájto̱l) de Mecayapan y Tatahuicapan (SIL, 2002)",
+    "full": "Carl Wolgemuth, Gramática náhuatl (melaꞌtájto̱l) de los municipios de Mecayapan y Tatahuicapan de Juárez, Veracruz, 2nd edition (Summer Institute of Linguistics, 2002). Adapted to the SEP spelling (Tlajkuilolpamitl): k, u, ts, and j for the glottal stop."
+  },
+  "about": [
+    "Mecayapan and Tatahuicapan Nahuatl (NHX) is spoken in southern Veracruz, on the slopes of the Sierra de Santa Marta. It is one of the Isthmus varieties of Nahuatl.",
+    "Melajtajtol means «the straight word, the true one»; tajtol is «word».",
+    "Compared with Central Nahuatl, it says t where that one says tl (tajtoua, not tlajtoa), its past takes no o-, and its verbs fall into five conjugations by how they end.",
+    "We write it in the SEP spelling, the same as our other Nahuatl pages, so that one way of writing serves every variant. The community and SIL use another (quijtohua, tacua¬); the conjugator understands both."
+  ],
+  "orthography": {
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling: k instead of c and qu, u instead of hu, ts instead of tz. The j writes two sounds: the aspiration and the glottal stop (which SIL writes ¬).",
+    "letters": [
+      {
+        "letter": "a",
+        "meaning": "up, above"
+      },
+      {
+        "letter": "ch",
+        "meaning": "shrimp"
+      },
+      {
+        "letter": "e",
+        "meaning": "fresh corn"
+      },
+      {
+        "letter": "g",
+        "meaning": "sandal"
+      },
+      {
+        "letter": "i",
+        "meaning": "bench"
+      },
+      {
+        "letter": "j",
+        "meaning": "my father"
+      },
+      {
+        "letter": "k",
+        "meaning": "enough"
+      },
+      {
+        "letter": "l",
+        "meaning": "soft"
+      },
+      {
+        "letter": "m",
+        "meaning": "tomorrow"
+      },
+      {
+        "letter": "n",
+        "meaning": "to walk"
+      },
+      {
+        "letter": "o",
+        "meaning": "pine grove"
+      },
+      {
+        "letter": "p",
+        "meaning": "gives off smoke"
+      },
+      {
+        "letter": "s",
+        "meaning": "women"
+      },
+      {
+        "letter": "t",
+        "meaning": "men"
+      },
+      {
+        "letter": "ts",
+        "meaning": "banana"
+      },
+      {
+        "letter": "u",
+        "meaning": "roars"
+      },
+      {
+        "letter": "x",
+        "meaning": "little flowers"
+      },
+      {
+        "letter": "y",
+        "meaning": "a while ago"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "Vowels"
+      }
+    ],
+    "notes": [
+      "The j is both the aspiration (notaj «my father») and the glottal stop (tej «stone», aj «water»). So some forms are spelled alike: kisaj is «they go out» and also «he went out».",
+      "Long vowels and stress are not written: SIL writes mâltiá, we write maltia.",
+      "The g is used as in Spanish: gakti «sandal», kimagaj «he gave it to him».",
+      "b, d, r and ñ appear in a few words: boboso «lung», xorpa «slurp», ñeñejpa «cry like a baby».",
+      "The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
+    ]
+  },
+  "grammar": {
+    "intro": "A Mecayapan verb is built as in all Nahuatl: who does it, to whom, the verb, and at the end the tense and the plural. What changes is the ending of each tense, which depends on the verb's conjugation.",
+    "blocks": [
+      {
+        "items": [
+          {
+            "slot": "Negation",
+            "description": "a- negates: anikitaj «I didn't see it»."
+          },
+          {
+            "slot": "Subject",
+            "description": "ni- I, ti- you or we (with you), an- you all."
+          },
+          {
+            "slot": "Object",
+            "description": "ki- «it», ta- «something», mo- reflexive."
+          },
+          {
+            "slot": "Verb",
+            "description": "The root."
+          },
+          {
+            "slot": "Tense and plural",
+            "description": "-s future, -ya imperfect, -j preterite or plural."
+          }
+        ]
+      },
+      {
+        "title": "Subject and object prefixes",
+        "description": "The 3rd person has no subject prefix. There are two «we»: ni- … -j without you and ti- … -j with you.",
+        "columns": [
+          "Person",
+          "Subject",
+          "Object"
+        ],
+        "rows": [
+          {
+            "label": "I"
+          },
+          {
+            "label": "you"
+          },
+          {
+            "label": "he, she"
+          },
+          {
+            "label": "we (not you)"
+          },
+          {
+            "label": "we (with you)"
+          },
+          {
+            "label": "you all"
+          },
+          {
+            "label": "they"
+          }
+        ],
+        "note": "Before a vowel: n-, t-, am- (nasi «I arrive», amasij «you all arrive»). Ki- is k- before a vowel and after the subject: kita, nikmati. Mo- serves every person: nimotalia «I sit down»."
+      },
+      {
+        "title": "Five conjugations",
+        "description": "The conjugation shows in how the verb ends in the present and the future. 1 and 2 make group A; 3, 4 and 5, group B.",
+        "items": [
+          {
+            "name": "-a, future -s",
+            "description": "The preterite adds -j; ka becomes gaj.",
+            "examples": [
+              {
+                "meaning": "he changed clothes"
+              },
+              {
+                "meaning": "he gave it to him"
+              }
+            ]
+          },
+          {
+            "name": "-i, future -s",
+            "description": "Like the first; ki becomes gij.",
+            "examples": [
+              {
+                "meaning": "she will grind"
+              },
+              {
+                "meaning": "he died"
+              }
+            ]
+          },
+          {
+            "name": "-ia, future -ij",
+            "description": "They lose the final a.",
+            "examples": [
+              {
+                "meaning": "he will bathe; he bathed"
+              }
+            ]
+          },
+          {
+            "name": "-oua, future -oj",
+            "description": "They lose -ua.",
+            "examples": [
+              {
+                "meaning": "he will speak; he spoke"
+              }
+            ]
+          },
+          {
+            "name": "-a, future -aj",
+            "description": "Like the first in the present, but they add -j.",
+            "examples": [
+              {
+                "meaning": "he will eat; he ate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two preterites",
+        "description": "The perfect says the result holds; the transitory, that it no longer does, or that it almost happened.",
+        "items": [
+          {
+            "translation": "He took it to his house."
+          },
+          {
+            "translation": "He had taken it to his house (but it is no longer there)."
+          },
+          {
+            "translation": "The water dried up (but there is water again)."
+          },
+          {
+            "translation": "I almost died."
+          }
+        ]
+      },
+      {
+        "title": "Going and coming to do something",
+        "description": "-ti/-to/-toya when going; -ki/-ko/-koya when coming.",
+        "items": [
+          {
+            "translation": "I go to see it"
+          },
+          {
+            "translation": "I went to see it"
+          },
+          {
+            "translation": "I come to see it"
+          },
+          {
+            "translation": "I came to see it"
+          }
+        ]
+      },
+      {
+        "title": "The moods",
+        "description": "ma- asks for things; xi- gives an order to you or you all; amo negates the order.",
+        "items": [
+          {
+            "translation": "look at it!"
+          },
+          {
+            "translation": "look at it, you all!"
+          },
+          {
+            "translation": "may he see it"
+          },
+          {
+            "translation": "don't be afraid"
+          },
+          {
+            "translation": "he wants to see it"
+          }
+        ]
+      },
+      {
+        "title": "Example sentences",
+        "items": [
+          {
+            "translation": "They built their houses."
+          },
+          {
+            "translation": "You all spoke like that early."
+          },
+          {
+            "translation": "Nobody spoke."
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "persons": [
+      {
+        "id": "1",
+        "label": "1st person (we: with you)"
+      },
+      {
+        "id": "1x",
+        "label": "1st person (we: not you)"
+      },
+      {
+        "id": "2",
+        "label": "2nd person"
+      },
+      {
+        "id": "3",
+        "label": "3rd person"
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "Indicative",
+        "name": "Present",
+        "description": "What happens now or always. The plural adds -j."
+      },
+      {
+        "id": "future",
+        "group": "Indicative",
+        "name": "Future",
+        "description": "What is going to happen (-s; -j in conjugations 3 to 5; plural -skej)."
+      },
+      {
+        "id": "imperfect",
+        "group": "Indicative",
+        "name": "Imperfect",
+        "description": "What used to happen (-ya, -aya)."
+      },
+      {
+        "id": "preterite",
+        "group": "Indicative",
+        "name": "Perfect preterite",
+        "description": "What happened and still holds: he arrived and is here (-j; plural -kej, -jkej). No o-."
+      },
+      {
+        "id": "transitory",
+        "group": "Indicative",
+        "name": "Transitory preterite",
+        "description": "What happened but no longer holds: he came and has left (-ka, -jka)."
+      },
+      {
+        "id": "going",
+        "group": "Going and coming",
+        "name": "Goes to",
+        "description": "Goes somewhere else to do it (-ti; plural -tij).",
+        "es": {
+          "tense": "progressive",
+          "aux": "go",
+          "link": "to"
+        }
+      },
+      {
+        "id": "went",
+        "group": "Going and coming",
+        "name": "Went to",
+        "description": "Went to do it and is still there (-to; plural -toj).",
+        "es": {
+          "tense": "preterite",
+          "aux": "go",
+          "link": "to"
+        }
+      },
+      {
+        "id": "went_back",
+        "group": "Going and coming",
+        "name": "Went to (and came back)",
+        "description": "Went to do it and has come back (-toya; plural -toyaj).",
+        "es": {
+          "tense": "preterite",
+          "aux": "go",
+          "link": "to"
+        }
+      },
+      {
+        "id": "coming",
+        "group": "Going and coming",
+        "name": "Comes to",
+        "description": "Comes here to do it (-ki; plural -kij).",
+        "es": {
+          "tense": "progressive",
+          "aux": "come",
+          "link": "to"
+        }
+      },
+      {
+        "id": "came",
+        "group": "Going and coming",
+        "name": "Came to",
+        "description": "Came to do it and is still here (-ko; plural -koj).",
+        "es": {
+          "tense": "preterite",
+          "aux": "come",
+          "link": "to"
+        }
+      },
+      {
+        "id": "came_back",
+        "group": "Going and coming",
+        "name": "Came to (and left)",
+        "description": "Came to do it and has left (-koya; plural -koyaj).",
+        "es": {
+          "tense": "preterite",
+          "aux": "come",
+          "link": "to"
+        }
+      },
+      {
+        "id": "imperative",
+        "group": "Moods",
+        "name": "Imperative-subjunctive",
+        "description": "Orders and wishes: xi- for you and you all, ma- for the others; plural -kan."
+      },
+      {
+        "id": "desiderative",
+        "group": "Moods",
+        "name": "Desiderative",
+        "description": "Wanting to do it: the future + neki «want».",
+        "es": {
+          "tense": "present",
+          "aux": "want",
+          "link": "to"
+        }
+      },
+      {
+        "id": "neg-present",
+        "group": "Negative",
+        "name": "Present",
+        "description": "a- + present: akochi «he doesn't sleep»."
+      },
+      {
+        "id": "neg-preterite",
+        "group": "Negative",
+        "name": "Perfect preterite",
+        "description": "a- + preterite: anikitaj «I didn't see it»."
+      },
+      {
+        "id": "neg-future",
+        "group": "Negative",
+        "name": "Future",
+        "description": "a- + future."
+      },
+      {
+        "id": "neg-imperative",
+        "group": "Negative",
+        "name": "Imperative-subjunctive",
+        "description": "amo + imperative: amo ximomajti «don't be afraid»."
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "kisa",
+        "meaning": "go out",
+        "es": "go out"
+      },
+      {
+        "entry": "takoua",
+        "meaning": "buy",
+        "es": "buy"
+      },
+      {
+        "entry": "kita",
+        "meaning": "see it, look at it",
+        "es": "see it"
+      },
+      {
+        "entry": "kipia",
+        "meaning": "have it",
+        "es": "have it"
+      },
+      {
+        "entry": "kimaka",
+        "meaning": "give it to him",
+        "es": "give it"
+      },
+      {
+        "entry": "kipaka",
+        "meaning": "wash it",
+        "es": "wash it"
+      },
+      {
+        "entry": "kichiua",
+        "meaning": "do it",
+        "es": "do it"
+      },
+      {
+        "entry": "kitilana",
+        "meaning": "pull it",
+        "es": "pull it"
+      },
+      {
+        "entry": "takuika",
+        "meaning": "sing",
+        "es": "sing"
+      },
+      {
+        "entry": "mopata",
+        "meaning": "change",
+        "es": "change"
+      },
+      {
+        "entry": "moketsa",
+        "meaning": "stand up",
+        "es": "stand up"
+      },
+      {
+        "entry": "mokuepa",
+        "meaning": "come back",
+        "es": "come back"
+      },
+      {
+        "entry": "kochi",
+        "meaning": "sleep",
+        "es": "sleep"
+      },
+      {
+        "entry": "tisi",
+        "meaning": "grind",
+        "es": "grind"
+      },
+      {
+        "entry": "miki",
+        "meaning": "die",
+        "es": "die"
+      },
+      {
+        "entry": "asi",
+        "meaning": "arrive",
+        "es": "arrive"
+      },
+      {
+        "entry": "paki",
+        "meaning": "be glad",
+        "es": "be glad"
+      },
+      {
+        "entry": "tsajtsi",
+        "meaning": "shout",
+        "es": "shout"
+      },
+      {
+        "entry": "kalaki",
+        "meaning": "go in",
+        "es": "go in"
+      },
+      {
+        "entry": "nejnemi",
+        "meaning": "walk",
+        "es": "walk"
+      },
+      {
+        "entry": "kimati",
+        "meaning": "know it",
+        "es": "know it"
+      },
+      {
+        "entry": "kikaki",
+        "meaning": "hear it",
+        "es": "hear it"
+      },
+      {
+        "entry": "kikui",
+        "meaning": "take it (by hand)",
+        "es": "take it"
+      },
+      {
+        "entry": "maltia",
+        "meaning": "bathe",
+        "es": "bathe"
+      },
+      {
+        "entry": "motalia",
+        "meaning": "sit down",
+        "es": "sit down"
+      },
+      {
+        "entry": "momachtia",
+        "meaning": "study, learn",
+        "es": "study"
+      },
+      {
+        "entry": "kilpia",
+        "meaning": "tie it",
+        "es": "tie it"
+      },
+      {
+        "entry": "kipajtia",
+        "meaning": "heal it",
+        "es": "heal it"
+      },
+      {
+        "entry": "temoua",
+        "meaning": "go down",
+        "es": "go down"
+      },
+      {
+        "entry": "tajtoua",
+        "meaning": "speak",
+        "es": "speak"
+      },
+      {
+        "entry": "motaloua",
+        "meaning": "run",
+        "es": "run"
+      },
+      {
+        "entry": "tekipanoua",
+        "meaning": "work",
+        "es": "work"
+      },
+      {
+        "entry": "panoua",
+        "meaning": "pass",
+        "es": "pass"
+      },
+      {
+        "entry": "kipoloua",
+        "meaning": "lose it",
+        "es": "lose it"
+      },
+      {
+        "entry": "takua",
+        "meaning": "eat",
+        "es": "eat"
+      },
+      {
+        "entry": "kinaua",
+        "meaning": "hug it",
+        "es": "hug it"
+      }
+    ]
+  }
+}
