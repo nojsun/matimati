@@ -15,7 +15,7 @@
   "lang_code": "ngu",
   "conjugator": {
     "label": "Verbo",
-    "hint": "Escribe el verbo como en el diccionario, con su objeto: tlachiua «hacer», kipiya «tenerlo», kochi «dormir», notlaloua «correr». Si escribes ki- (kikua, kijtoa), se conjuga con «lo».",
+    "hint": "Escribe el verbo como en el diccionario, con su objeto: tlachiua «hacer», tlapiya «tener», kochi «dormir», notlaloua «correr». Si escribes ki- (kipiya, kijtoa), se conjuga con «lo».",
     "placeholder": "tlachiua",
     "keyboard": [],
     "own": {
@@ -54,7 +54,7 @@
     "Su verbo se parece mucho al del centro: el pasado lleva o- y tiene cuatro clases (okitak «lo vio», okis «salió», onotlaloj «corrió», otlakuaj «comió»). Lo que más cambia es el reflexivo: nimo-, timo- y tito-, pero no- para la tercera persona."
   ],
   "orthography": {
-    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: 4 vocales y 14 consonantes. La j es el saltillo y la u suena como w. No usamos el circunflejo.",
+    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: 4 vocales y 14 consonantes. La j es el saltillo y la u suena como w. El circunflejo (â, ê, î, ô) marca una vocal que absorbió a otra al juntarse dos piezas de la palabra: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. Si las dos vocales son iguales no se marca: ki + ijtoa → kijtoa.",
     "letters": [
       {
         "letter": "a",
@@ -362,7 +362,7 @@
         "description": "xi- da órdenes; maka + futuro prohíbe; ma pide para los demás.",
         "items": [
           {
-            "text": "xitlajkuilo",
+            "text": "xitlâjkuilo",
             "translation": "¡escribe!"
           },
           {
@@ -370,7 +370,7 @@
             "translation": "¡ayúdennos!"
           },
           {
-            "text": "maka titlajkuilos",
+            "text": "maka titlâjkuilos",
             "translation": "no escribas"
           },
           {
@@ -471,7 +471,7 @@
         "id": "prohibitive",
         "group": "Modos",
         "name": "Prohibitivo",
-        "description": "«No lo hagas»: maka + futuro (maka titlajkuilos).",
+        "description": "«No lo hagas»: maka + futuro (maka titlâjkuilos).",
         "form": "prohibitive",
         "es": {
           "tense": "optative",
@@ -508,11 +508,11 @@
     ],
     "lexicon": [
       {
-        "entry": "kipiya",
+        "entry": "tlapiya",
         "root": "piya",
-        "object": "ki",
-        "meaning": "tenerlo",
-        "es": "tenerlo"
+        "object": "tla",
+        "meaning": "tener, cuidar",
+        "es": "tener"
       },
       {
         "entry": "tlachiua",
@@ -522,28 +522,20 @@
         "es": "hacer"
       },
       {
-        "entry": "kita",
+        "entry": "tlaita",
         "root": "ita",
-        "object": "ki",
+        "object": "tla",
         "class": 1,
-        "meaning": "verlo",
-        "es": "verlo"
+        "meaning": "ver",
+        "es": "ver"
       },
       {
-        "entry": "tlajtoa",
+        "entry": "tlâjtoa",
         "root": "ijtoa",
         "object": "tla",
         "weak": true,
         "meaning": "hablar, decir",
         "es": "hablar"
-      },
-      {
-        "entry": "kijtoa",
-        "root": "ijtoa",
-        "object": "ki",
-        "weak": true,
-        "meaning": "decirlo",
-        "es": "decirlo"
       },
       {
         "entry": "tlakua",
@@ -554,7 +546,7 @@
         "es": "comer"
       },
       {
-        "entry": "tlajkuiloua",
+        "entry": "tlâjkuiloua",
         "root": "ijkuiloua",
         "object": "tla",
         "class": 3,
@@ -563,55 +555,55 @@
         "es": "escribir"
       },
       {
-        "entry": "kipoua",
+        "entry": "tlapoua",
         "root": "poua",
-        "object": "ki",
+        "object": "tla",
         "class": 2,
-        "meaning": "leerlo, contarlo",
-        "es": "leerlo"
+        "meaning": "leer, contar",
+        "es": "leer"
       },
       {
-        "entry": "kimati",
+        "entry": "tlamati",
         "root": "mati",
-        "object": "ki",
-        "meaning": "saberlo",
-        "es": "saberlo"
+        "object": "tla",
+        "meaning": "saber",
+        "es": "saber"
       },
       {
-        "entry": "kineki",
+        "entry": "tlaneki",
         "root": "neki",
-        "object": "ki",
-        "meaning": "quererlo",
-        "es": "quererlo"
+        "object": "tla",
+        "meaning": "querer",
+        "es": "querer"
       },
       {
-        "entry": "kimaka",
+        "entry": "tlamaka",
         "root": "maka",
-        "object": "ki",
+        "object": "tla",
         "class": 1,
-        "meaning": "dárselo",
-        "es": "darlo"
+        "meaning": "dar",
+        "es": "dar"
       },
       {
-        "entry": "kipaleuia",
+        "entry": "tlapaleuia",
         "root": "paleuia",
-        "object": "ki",
-        "meaning": "ayudarlo",
-        "es": "ayudarlo"
+        "object": "tla",
+        "meaning": "ayudar",
+        "es": "ayudar"
       },
       {
-        "entry": "kinextia",
+        "entry": "tlanextia",
         "root": "nextia",
-        "object": "ki",
-        "meaning": "mostrarlo, encontrarlo",
-        "es": "mostrarlo"
+        "object": "tla",
+        "meaning": "mostrar, encontrar",
+        "es": "mostrar"
       },
       {
-        "entry": "kimakasi",
+        "entry": "tlamakasi",
         "root": "makasi",
-        "object": "ki",
-        "meaning": "temerle",
-        "es": "temerlo"
+        "object": "tla",
+        "meaning": "temer",
+        "es": "temer"
       },
       {
         "entry": "notlaloua",

@@ -14,6 +14,7 @@ pub mod lacandon;
 pub mod mapudungun;
 pub mod mopan;
 pub mod bajio;
+pub mod circumflex;
 pub mod guerrero;
 pub mod mecayapan;
 pub mod nahuatl;

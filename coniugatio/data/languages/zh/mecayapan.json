@@ -38,7 +38,7 @@
   "about": [
     "梅卡亚潘和塔塔维卡潘纳瓦特尔语（NHX）分布在韦拉克鲁斯州南部的圣玛尔塔山坡上，是地峡纳瓦特尔语的一种。",
     "Melajtajtol 的意思是「正直的话，真实的话」；tajtol 是「话」。",
-    "与中部纳瓦特尔语相比，它在对方说 tl 的地方说 t（tajtoua，而不是 tlajtoa），过去时不加 o-，带宾语的动词以 ta- 形式列出（taita「看」），动词按词尾分为五种变位。",
+    "与中部纳瓦特尔语相比，它在对方说 tl 的地方说 t（tâjtoua，而不是 tlâjtoa），过去时不加 o-，带宾语的动词以 ta- 形式列出（taita「看」），动词按词尾分为五种变位。",
     "我们用 SEP 的拼写来写它，和我们其他纳瓦特尔语页面一样，这样一种写法就能用于所有变体。社区和 SIL 用另一种写法（quijtohua，tacua¬）；变位器两种都认得。"
   ],
   "orthography": {
@@ -123,6 +123,7 @@
       "长元音和重音不标出：SIL 写 mâltiá，我们写 maltia。",
       "元音之间的辅音往往会变软：k 读作 [ɡ]，t 读作 [d]，u 读作 [b]。所以 tamakaj「他给了」读作 [tamagaʔ]，tajtakaj「男人们」读作 [tahtagaʔ]，yekin「刚才」读作 [jegin]。纳瓦特尔语的拼写不用 g、b、d：我们写 k、u、t，如果你输入了 g、b、d，变位器会自动改过来。",
       "两个 k 连在一起写作 jk：ni + k + kua → nijkua「我吃它」。",
+      "抑扬符（â、ê、î、ô）表示词的两个部分相接时吸收了另一个元音的元音：ta + ijtoua → tâjtoua「说话」，ni + asi → nâsi「我到」。两个元音相同时不标：ki + ijtoua → kijtoua。",
       "r 和 ñ 只出现在少数词里：xorpa「出声地吸」，ñeñejpa「像婴儿一样哭」。",
       "发音用国际音标（IPA）写在方括号里。"
     ]
@@ -185,7 +186,7 @@
             "label": "他们"
           }
         ],
-        "note": "元音前：n-、t-、am-（nasi「我到」，amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati；k + k 写作 jk：nijkua「我吃它」。Mo- 用于所有人称：nimotalia「我坐下」。"
+        "note": "元音前，ni- 和 ti- 去掉 i，后面的元音加抑扬符（nâsi「我到」，tâsi「你到」）；an- 变成 am-（amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati；k + k 写作 jk：nijkua「我吃它」。Mo- 用于所有人称：nimotalia「我坐下」。"
       },
       {
         "title": "五种变位",
@@ -587,7 +588,7 @@
         "es": "下来"
       },
       {
-        "entry": "tajtoua",
+        "entry": "tâjtoua",
         "meaning": "说话",
         "es": "说话"
       },

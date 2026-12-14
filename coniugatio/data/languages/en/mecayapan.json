@@ -38,7 +38,7 @@
   "about": [
     "Mecayapan and Tatahuicapan Nahuatl (NHX) is spoken in southern Veracruz, on the slopes of the Sierra de Santa Marta. It is one of the Isthmus varieties of Nahuatl.",
     "Melajtajtol means «the straight word, the true one»; tajtol is «word».",
-    "Compared with Central Nahuatl, it says t where that one says tl (tajtoua, not tlajtoa), its past takes no o-, verbs with an object are cited with ta- (taita «see»), and they fall into five conjugations by how they end.",
+    "Compared with Central Nahuatl, it says t where that one says tl (tâjtoua, not tlâjtoa), its past takes no o-, verbs with an object are cited with ta- (taita «see»), and they fall into five conjugations by how they end.",
     "We write it in the SEP spelling, the same as our other Nahuatl pages, so that one way of writing serves every variant. The community and SIL use another (quijtohua, tacua¬); the conjugator understands both."
   ],
   "orthography": {
@@ -123,6 +123,7 @@
       "Long vowels and stress are not written: SIL writes mâltiá, we write maltia.",
       "Consonants between vowels tend to soften: k sounds [ɡ], t sounds [d] and u sounds [b]. So tamakaj «he gave» sounds [tamagaʔ], tajtakaj «men» [tahtagaʔ] and yekin «a while ago» [jegin]. Nahuatl spelling does not use g, b or d: we write k, u and t, and the conjugator changes them if you type them.",
       "Two k together are written jk: ni + k + kua → nijkua «I eat it».",
+      "The circumflex (â, ê, î, ô) marks a vowel that absorbed another where two pieces of the word meet: ta + ijtoua → tâjtoua «speak», ni + asi → nâsi «I arrive». When both vowels are the same it is not marked: ki + ijtoua → kijtoua.",
       "r and ñ appear in a few words: xorpa «slurp», ñeñejpa «cry like a baby».",
       "The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
     ]
@@ -185,7 +186,7 @@
             "label": "they"
           }
         ],
-        "note": "Before a vowel: n-, t-, am- (nasi «I arrive», amasij «you all arrive»). Ki- is k- before a vowel and after the subject: kita, nikmati; k + k is written jk: nijkua «I eat it». Mo- serves every person: nimotalia «I sit down»."
+        "note": "Before a vowel, ni- and ti- lose their i and the vowel takes a circumflex (nâsi «I arrive», tâsi «you arrive»); an- is am- (amasij «you all arrive»). Ki- is k- before a vowel and after the subject: kita, nikmati; k + k is written jk: nijkua «I eat it». Mo- serves every person: nimotalia «I sit down»."
       },
       {
         "title": "Five conjugations",
@@ -622,7 +623,7 @@
         "es": "go down"
       },
       {
-        "entry": "tajtoua",
+        "entry": "tâjtoua",
         "meaning": "speak",
         "es": "speak"
       },
