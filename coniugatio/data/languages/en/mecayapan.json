@@ -5,7 +5,7 @@
   "summary": "Nahuatl of southern Veracruz, in the Sierra de Santa Marta. Its speakers call it melajtajtol, «the straight word». It says t where Central Nahuatl says tl, and its past takes no o-.",
   "conjugator": {
     "label": "Verb",
-    "hint": "Type the verb as in the dictionary, with its object: tajtoua «speak», takua «eat», kochi «sleep», kita «see it». If you type ki- (kijtoua, kikua), it is conjugated with «it». You can also type it as in the SIL grammar: tajtohua, quita, tacua.",
+    "hint": "Type the verb as in the dictionary: verbs with an object take ta-, like taita «see», tachiua «do» or takua «eat»; the others stand alone, like kochi «sleep». If you type ki- (kita, kikua), it is conjugated with «it». You can also type it as in the SIL grammar: tajtohua, quita, tacua.",
     "own": {
       "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Mecayapan Nahuatl.",
       "label": "Verb root",
@@ -19,7 +19,7 @@
       },
       {
         "id": "ki",
-        "label": "With ki- «it»: kita"
+        "label": "With ki- «it»: kita (from taita)"
       },
       {
         "id": "ta",
@@ -38,11 +38,11 @@
   "about": [
     "Mecayapan and Tatahuicapan Nahuatl (NHX) is spoken in southern Veracruz, on the slopes of the Sierra de Santa Marta. It is one of the Isthmus varieties of Nahuatl.",
     "Melajtajtol means «the straight word, the true one»; tajtol is «word».",
-    "Compared with Central Nahuatl, it says t where that one says tl (tajtoua, not tlajtoa), its past takes no o-, and its verbs fall into five conjugations by how they end.",
+    "Compared with Central Nahuatl, it says t where that one says tl (tajtoua, not tlajtoa), its past takes no o-, verbs with an object are cited with ta- (taita «see»), and they fall into five conjugations by how they end.",
     "We write it in the SEP spelling, the same as our other Nahuatl pages, so that one way of writing serves every variant. The community and SIL use another (quijtohua, tacua¬); the conjugator understands both."
   ],
   "orthography": {
-    "intro": "We use Tlajkuilolpamitl, the SEP spelling: k instead of c and qu, u instead of hu, ts instead of tz. The j writes two sounds: the aspiration and the glottal stop (which SIL writes ¬).",
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling: k instead of c and qu, u instead of hu, ts instead of tz. The j writes two sounds: the aspiration and the glottal stop (which SIL writes ¬). Between vowels some consonants soften: k sounds like g, t like d and u like b, but they are written k, t and u.",
     "letters": [
       {
         "letter": "a",
@@ -55,10 +55,6 @@
       {
         "letter": "e",
         "meaning": "fresh corn"
-      },
-      {
-        "letter": "g",
-        "meaning": "sandal"
       },
       {
         "letter": "i",
@@ -125,8 +121,9 @@
     "notes": [
       "The j is both the aspiration (notaj «my father») and the glottal stop (tej «stone», aj «water»). So some forms are spelled alike: kisaj is «they go out» and also «he went out».",
       "Long vowels and stress are not written: SIL writes mâltiá, we write maltia.",
-      "The g is used as in Spanish: gakti «sandal», kimagaj «he gave it to him».",
-      "b, d, r and ñ appear in a few words: boboso «lung», xorpa «slurp», ñeñejpa «cry like a baby».",
+      "Consonants between vowels tend to soften: k sounds [ɡ], t sounds [d] and u sounds [b]. So tamakaj «he gave» sounds [tamagaʔ], tajtakaj «men» [tahtagaʔ] and yekin «a while ago» [jegin]. Nahuatl spelling does not use g, b or d: we write k, u and t, and the conjugator changes them if you type them.",
+      "Two k together are written jk: ni + k + kua → nijkua «I eat it».",
+      "r and ñ appear in a few words: xorpa «slurp», ñeñejpa «cry like a baby».",
       "The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
     ]
   },
@@ -145,7 +142,7 @@
           },
           {
             "slot": "Object",
-            "description": "ki- «it», ta- «something», mo- reflexive."
+            "description": "ki- «it», ta- «something» (the dictionary form), mo- reflexive."
           },
           {
             "slot": "Verb",
@@ -188,7 +185,7 @@
             "label": "they"
           }
         ],
-        "note": "Before a vowel: n-, t-, am- (nasi «I arrive», amasij «you all arrive»). Ki- is k- before a vowel and after the subject: kita, nikmati. Mo- serves every person: nimotalia «I sit down»."
+        "note": "Before a vowel: n-, t-, am- (nasi «I arrive», amasij «you all arrive»). Ki- is k- before a vowel and after the subject: kita, nikmati; k + k is written jk: nijkua «I eat it». Mo- serves every person: nimotalia «I sit down»."
       },
       {
         "title": "Five conjugations",
@@ -196,19 +193,19 @@
         "items": [
           {
             "name": "-a, future -s",
-            "description": "The preterite adds -j; ka becomes gaj.",
+            "description": "The preterite adds -j.",
             "examples": [
               {
                 "meaning": "he changed clothes"
               },
               {
-                "meaning": "he gave it to him"
+                "meaning": "he gave"
               }
             ]
           },
           {
             "name": "-i, future -s",
-            "description": "Like the first; ki becomes gij.",
+            "description": "Like the first.",
             "examples": [
               {
                 "meaning": "she will grind"
@@ -285,7 +282,7 @@
       },
       {
         "title": "The moods",
-        "description": "ma- asks for things; xi- gives an order to you or you all; amo negates the order.",
+        "description": "ma (written apart) asks for things; xi- gives an order to you or you all; amo negates the order.",
         "items": [
           {
             "translation": "look at it!"
@@ -440,7 +437,7 @@
         "id": "imperative",
         "group": "Moods",
         "name": "Imperative-subjunctive",
-        "description": "Orders and wishes: xi- for you and you all, ma- for the others; plural -kan."
+        "description": "Orders and wishes: xi- for you and you all, ma (written apart) for the others; plural -kan."
       },
       {
         "id": "desiderative",
@@ -490,34 +487,34 @@
         "es": "buy"
       },
       {
-        "entry": "kita",
-        "meaning": "see it, look at it",
-        "es": "see it"
+        "entry": "taita",
+        "meaning": "see, look",
+        "es": "see"
       },
       {
-        "entry": "kipia",
-        "meaning": "have it",
-        "es": "have it"
+        "entry": "tapia",
+        "meaning": "have",
+        "es": "have"
       },
       {
-        "entry": "kimaka",
-        "meaning": "give it to him",
-        "es": "give it"
+        "entry": "tamaka",
+        "meaning": "give",
+        "es": "give"
       },
       {
-        "entry": "kipaka",
-        "meaning": "wash it",
-        "es": "wash it"
+        "entry": "tapaka",
+        "meaning": "wash",
+        "es": "wash"
       },
       {
-        "entry": "kichiua",
-        "meaning": "do it",
-        "es": "do it"
+        "entry": "tachiua",
+        "meaning": "do",
+        "es": "do"
       },
       {
-        "entry": "kitilana",
-        "meaning": "pull it",
-        "es": "pull it"
+        "entry": "tatilana",
+        "meaning": "pull",
+        "es": "pull"
       },
       {
         "entry": "takuika",
@@ -580,19 +577,19 @@
         "es": "walk"
       },
       {
-        "entry": "kimati",
-        "meaning": "know it",
-        "es": "know it"
+        "entry": "tamati",
+        "meaning": "know",
+        "es": "know"
       },
       {
-        "entry": "kikaki",
-        "meaning": "hear it",
-        "es": "hear it"
+        "entry": "takaki",
+        "meaning": "hear",
+        "es": "hear"
       },
       {
-        "entry": "kikui",
-        "meaning": "take it (by hand)",
-        "es": "take it"
+        "entry": "takui",
+        "meaning": "take (by hand)",
+        "es": "take"
       },
       {
         "entry": "maltia",
@@ -610,14 +607,14 @@
         "es": "study"
       },
       {
-        "entry": "kilpia",
-        "meaning": "tie it",
-        "es": "tie it"
+        "entry": "tailpia",
+        "meaning": "tie",
+        "es": "tie"
       },
       {
-        "entry": "kipajtia",
-        "meaning": "heal it",
-        "es": "heal it"
+        "entry": "tapajtia",
+        "meaning": "heal",
+        "es": "heal"
       },
       {
         "entry": "temoua",
@@ -645,9 +642,9 @@
         "es": "pass"
       },
       {
-        "entry": "kipoloua",
-        "meaning": "lose it",
-        "es": "lose it"
+        "entry": "tapoloua",
+        "meaning": "lose",
+        "es": "lose"
       },
       {
         "entry": "takua",
@@ -655,9 +652,9 @@
         "es": "eat"
       },
       {
-        "entry": "kinaua",
-        "meaning": "hug it",
-        "es": "hug it"
+        "entry": "tanaua",
+        "meaning": "hug",
+        "es": "hug"
       }
     ]
   }

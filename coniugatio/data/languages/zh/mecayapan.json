@@ -5,7 +5,7 @@
   "summary": "韦拉克鲁斯州南部圣玛尔塔山区的纳瓦特尔语。说这种语言的人称它为 melajtajtol，意思是「正直的话」。中部纳瓦特尔语说 tl 的地方它说 t，过去时也不加 o-。",
   "conjugator": {
     "label": "动词",
-    "hint": "按词典的写法输入动词，连同它的宾语：tajtoua「说话」，takua「吃东西」，kochi「睡觉」，kita「看见它」。如果输入 ki-（kijtoua，kikua），就会带上「它」来变位。也可以按语言学暑期学院（SIL）语法书的写法输入：tajtohua，quita，tacua。",
+    "hint": "按词典的写法输入动词：带宾语的动词以 ta- 开头，比如 taita「看」、tachiua「做」、takua「吃东西」；其他的单独写，比如 kochi「睡觉」。如果输入 ki-（kita，kikua），就会带上「它」来变位。也可以按语言学暑期学院（SIL）语法书的写法输入：tajtohua，quita，tacua。",
     "own": {
       "hint": "输入任意动词的词根、它的中文意思，以及它是否带宾语。我们会用梅卡亚潘纳瓦特尔语的规则为它变位。",
       "label": "动词词根",
@@ -19,7 +19,7 @@
       },
       {
         "id": "ki",
-        "label": "带 ki-「它」：kita"
+        "label": "带 ki-「它」：kita（来自 taita）"
       },
       {
         "id": "ta",
@@ -38,11 +38,11 @@
   "about": [
     "梅卡亚潘和塔塔维卡潘纳瓦特尔语（NHX）分布在韦拉克鲁斯州南部的圣玛尔塔山坡上，是地峡纳瓦特尔语的一种。",
     "Melajtajtol 的意思是「正直的话，真实的话」；tajtol 是「话」。",
-    "与中部纳瓦特尔语相比，它在对方说 tl 的地方说 t（tajtoua，而不是 tlajtoa），过去时不加 o-，动词按词尾分为五种变位。",
+    "与中部纳瓦特尔语相比，它在对方说 tl 的地方说 t（tajtoua，而不是 tlajtoa），过去时不加 o-，带宾语的动词以 ta- 形式列出（taita「看」），动词按词尾分为五种变位。",
     "我们用 SEP 的拼写来写它，和我们其他纳瓦特尔语页面一样，这样一种写法就能用于所有变体。社区和 SIL 用另一种写法（quijtohua，tacua¬）；变位器两种都认得。"
   ],
   "orthography": {
-    "intro": "我们使用 Tlajkuilolpamitl，即 SEP 的拼写：用 k 代替 c 和 qu，用 u 代替 hu，用 ts 代替 tz。j 表示两个音：送气音和喉塞音（SIL 写作 ¬）。",
+    "intro": "我们使用 Tlajkuilolpamitl，即 SEP 的拼写：用 k 代替 c 和 qu，用 u 代替 hu，用 ts 代替 tz。j 表示两个音：送气音和喉塞音（SIL 写作 ¬）。在元音之间，有些辅音会变软：k 读作 g，t 读作 d，u 读作 b，但仍写作 k、t、u。",
     "letters": [
       {
         "letter": "a",
@@ -55,10 +55,6 @@
       {
         "letter": "e",
         "meaning": "嫩玉米"
-      },
-      {
-        "letter": "g",
-        "meaning": "凉鞋"
       },
       {
         "letter": "i",
@@ -125,8 +121,9 @@
     "notes": [
       "j 既是送气音（notaj「我的父亲」），也是喉塞音（tej「石头」，aj「水」）。所以有些形式写法相同：kisaj 是「他们出去」，也是「他出去了」。",
       "长元音和重音不标出：SIL 写 mâltiá，我们写 maltia。",
-      "g 的用法和西班牙语一样：gakti「凉鞋」，kimagaj「他把它给了他」。",
-      "b、d、r 和 ñ 只出现在少数词里：boboso「肺」，xorpa「出声地吸」，ñeñejpa「像婴儿一样哭」。",
+      "元音之间的辅音往往会变软：k 读作 [ɡ]，t 读作 [d]，u 读作 [b]。所以 tamakaj「他给了」读作 [tamagaʔ]，tajtakaj「男人们」读作 [tahtagaʔ]，yekin「刚才」读作 [jegin]。纳瓦特尔语的拼写不用 g、b、d：我们写 k、u、t，如果你输入了 g、b、d，变位器会自动改过来。",
+      "两个 k 连在一起写作 jk：ni + k + kua → nijkua「我吃它」。",
+      "r 和 ñ 只出现在少数词里：xorpa「出声地吸」，ñeñejpa「像婴儿一样哭」。",
       "发音用国际音标（IPA）写在方括号里。"
     ]
   },
@@ -145,7 +142,7 @@
           },
           {
             "slot": "宾语",
-            "description": "ki-「它」，ta-「某物」，mo- 反身。"
+            "description": "ki-「它」，ta-「某物」（词典形式），mo- 反身。"
           },
           {
             "slot": "动词",
@@ -188,7 +185,7 @@
             "label": "他们"
           }
         ],
-        "note": "元音前：n-、t-、am-（nasi「我到」，amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati。Mo- 用于所有人称：nimotalia「我坐下」。"
+        "note": "元音前：n-、t-、am-（nasi「我到」，amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati；k + k 写作 jk：nijkua「我吃它」。Mo- 用于所有人称：nimotalia「我坐下」。"
       },
       {
         "title": "五种变位",
@@ -196,19 +193,19 @@
         "items": [
           {
             "name": "-a，将来时 -s",
-            "description": "过去时加 -j；ka 变成 gaj。",
+            "description": "过去时加 -j。",
             "examples": [
               {
                 "meaning": "他换了衣服"
               },
               {
-                "meaning": "他把它给了他"
+                "meaning": "他给了"
               }
             ]
           },
           {
             "name": "-i，将来时 -s",
-            "description": "和第一变位一样；ki 变成 gij。",
+            "description": "和第一变位一样。",
             "examples": [
               {
                 "meaning": "她会磨"
@@ -285,7 +282,7 @@
       },
       {
         "title": "语气",
-        "description": "ma- 用来请求；xi- 对你或你们下命令；amo 否定命令。",
+        "description": "ma（分开写）用来请求；xi- 对你或你们下命令；amo 否定命令。",
         "items": [
           {
             "translation": "看它！"
@@ -410,7 +407,7 @@
         "id": "imperative",
         "group": "语气",
         "name": "命令-虚拟式",
-        "description": "命令和愿望：对你和你们用 xi-，其他人用 ma-；复数 -kan。"
+        "description": "命令和愿望：对你和你们用 xi-，其他人用分开写的 ma；复数 -kan。"
       },
       {
         "id": "desiderative",
@@ -455,34 +452,34 @@
         "es": "买东西"
       },
       {
-        "entry": "kita",
-        "meaning": "看见它，看它",
-        "es": "看它"
+        "entry": "taita",
+        "meaning": "看，看见",
+        "es": "看"
       },
       {
-        "entry": "kipia",
-        "meaning": "有它",
-        "es": "有它"
+        "entry": "tapia",
+        "meaning": "有",
+        "es": "有"
       },
       {
-        "entry": "kimaka",
-        "meaning": "把它给他",
-        "es": "给它"
+        "entry": "tamaka",
+        "meaning": "给",
+        "es": "给"
       },
       {
-        "entry": "kipaka",
-        "meaning": "洗它",
-        "es": "洗它"
+        "entry": "tapaka",
+        "meaning": "洗",
+        "es": "洗"
       },
       {
-        "entry": "kichiua",
-        "meaning": "做这件事",
-        "es": "做这件事"
+        "entry": "tachiua",
+        "meaning": "做",
+        "es": "做"
       },
       {
-        "entry": "kitilana",
-        "meaning": "拉它",
-        "es": "拉它"
+        "entry": "tatilana",
+        "meaning": "拉",
+        "es": "拉"
       },
       {
         "entry": "takuika",
@@ -545,19 +542,19 @@
         "es": "走路"
       },
       {
-        "entry": "kimati",
-        "meaning": "知道它",
-        "es": "知道它"
+        "entry": "tamati",
+        "meaning": "知道",
+        "es": "知道"
       },
       {
-        "entry": "kikaki",
-        "meaning": "听见它",
-        "es": "听见它"
+        "entry": "takaki",
+        "meaning": "听见",
+        "es": "听见"
       },
       {
-        "entry": "kikui",
-        "meaning": "（用手）拿它",
-        "es": "拿它"
+        "entry": "takui",
+        "meaning": "（用手）拿",
+        "es": "拿"
       },
       {
         "entry": "maltia",
@@ -575,14 +572,14 @@
         "es": "学习"
       },
       {
-        "entry": "kilpia",
-        "meaning": "绑它",
-        "es": "绑它"
+        "entry": "tailpia",
+        "meaning": "绑",
+        "es": "绑"
       },
       {
-        "entry": "kipajtia",
-        "meaning": "治好它",
-        "es": "治好它"
+        "entry": "tapajtia",
+        "meaning": "治病",
+        "es": "治病"
       },
       {
         "entry": "temoua",
@@ -610,9 +607,9 @@
         "es": "经过"
       },
       {
-        "entry": "kipoloua",
-        "meaning": "丢失它",
-        "es": "丢失它"
+        "entry": "tapoloua",
+        "meaning": "丢失",
+        "es": "丢失"
       },
       {
         "entry": "takua",
@@ -620,9 +617,9 @@
         "es": "吃东西"
       },
       {
-        "entry": "kinaua",
-        "meaning": "拥抱它",
-        "es": "拥抱它"
+        "entry": "tanaua",
+        "meaning": "拥抱",
+        "es": "拥抱"
       }
     ]
   }

@@ -154,6 +154,10 @@ pub fn to_sep(text: &str) -> String {
             'û' | 'ú' | 'ù' | 'ü' => 'u',
             'ÿ' => 'y',
             '¬' | '\'' | '’' | 'ʼ' | 'ꞌ' | 'ʔ' => 'j',
+            // Softened between vowels, but written as the plain consonant:
+            // dadapotij → tatapotij (g is handled below, with gu).
+            'b' => 'u',
+            'd' => 't',
             // combining marks: the line under long vowels (a̱), accents
             '\u{0300}'..='\u{036F}' => continue,
             c => c,
@@ -170,6 +174,15 @@ pub fn to_sep(text: &str) -> String {
             ('c', Some('h')) => {
                 out.push_str("ch");
                 i += 2;
+            }
+            // g is written k: kimaga → kimaka; yeguin → yekin.
+            ('g', Some('u')) if matches!(chars.get(i + 2), Some('e' | 'i')) => {
+                out.push('k');
+                i += 2;
+            }
+            ('g', _) => {
+                out.push('k');
+                i += 1;
             }
             ('q', Some('u')) => {
                 out.push('k');
@@ -244,22 +257,6 @@ impl Verb {
         }
     }
 
-    /// Singular preterite of the 1st and 2nd conjugations: the saltillo,
-    /// and k becomes g after a vowel (§18.1): kipaka → kipagaj, miki → migij.
-    fn preterite_a(&self) -> String {
-        let r: Vec<char> = self.root.chars().collect();
-        let n = r.len();
-        if n >= 3 && r[n - 2] == 'k' && is_vowel(r[n - 3]) && matches!(r[n - 1], 'a' | 'i') {
-            let mut s: String = r[..n - 2].iter().collect();
-            s.push('g');
-            s.push(r[n - 1]);
-            s.push('j');
-            s
-        } else {
-            format!("{}j", self.root)
-        }
-    }
-
     /// The stem and the singular and plural endings of a form.
     fn parts(&self, form: Form) -> (String, String, String) {
         let r = self.root.clone();
@@ -281,7 +278,7 @@ impl Verb {
                     return (String::new(), sg.clone(), pl);
                 }
                 if group_a {
-                    (String::new(), self.preterite_a(), format!("{r}kej"))
+                    t(&r, "j", "kej")
                 } else {
                     t(&s, "j", "jkej")
                 }
@@ -339,15 +336,12 @@ fn build(verb: &Verb, form: Form, person: &str, plural: bool) -> Option<String> 
             Object::None => (String::new(), core),
             // ki- keeps its i before a weak verb (nikijlij «le dije»); it is k-
             // before a vowel (nikita) and after the subject's vowel
-            // (nikchiuas, tikmati), and goes into a k that follows (nikua).
+            // (nikchiuas, tikmati); k + k is written jk (nijkua).
             Object::Ki if verb.weak => ("ki".to_string(), core.strip_prefix('i').unwrap_or(&core).to_string()),
             Object::Ki => {
                 let after_vowel = subj.ends_with(is_vowel);
                 let before_vowel = core.starts_with(is_vowel);
-                let k = if after_vowel || before_vowel { "k" } else { "ki" };
-                // k + k is one k: ni + k + kua → nikua «lo como», tikoua.
-                let k = if k == "k" && core.starts_with('k') { "" } else { k };
-                (k.to_string(), core)
+                (if after_vowel || before_vowel { "k" } else { "ki" }.to_string(), core)
             }
             Object::Ta | Object::Mo => {
                 let p = if verb.object == Object::Ta { "ta" } else { "mo" };
@@ -370,16 +364,21 @@ fn build(verb: &Verb, form: Form, person: &str, plural: bool) -> Option<String> 
             s => s.to_string(),
         };
     }
-    let word = format!("{subj}{body}");
-    Some(if imperative && !second { format!("ma{word}") } else { word })
+    // Two k together are written jk: ni + k + kua → nijkua «lo como».
+    let word = format!("{subj}{body}").replace("kk", "jk");
+    // ma is written apart: ma kita «que lo vea» (xi- is a prefix: xikita).
+    Some(if imperative && !second { format!("ma {word}") } else { word })
 }
 
 /// Negation (§16.7): a- before the verb in the indicative (anikasij «no lo
-/// encontré»); ayaj before a verb that starts with a vowel; amo before the
-/// imperative.
+/// encontré»); ayaj before a verb that starts with a vowel; amo in the
+/// imperative, after ma: amo xikita, ma amo kita.
 fn negate(word: String, form: Form) -> String {
     if form == Form::Imperative {
-        format!("amo {word}")
+        match word.strip_prefix("ma ") {
+            Some(rest) => format!("ma amo {rest}"),
+            None => format!("amo {word}"),
+        }
     } else if word.starts_with(is_vowel) {
         format!("ayaj {word}")
     } else {
@@ -484,8 +483,8 @@ impl Conjugation {
 
         Ok(Conjugated {
             root: entry.map(|e| e.entry.clone()).unwrap_or(word),
-            known: entry.is_some(),
-            meaning: entry.map(|e| e.meaning.clone()).or_else(|| opts.es().map(str::to_string)),
+            known: entry.or(with_ki).is_some(),
+            meaning: entry.map(|e| e.meaning.clone()).or(es_meaning),
             note: entry.and_then(|e| e.note.clone()),
             tables,
             ..Default::default()
@@ -525,6 +524,9 @@ mod tests {
         assert_eq!(to_sep("tzajtzi"), "tsajtsi");
         assert_eq!(to_sep("kijtowaj"), "kijtouaj");
         assert_eq!(to_sep("quichîhua"), "kichiua");
+        assert_eq!(to_sep("quimaga¬"), "kimakaj");
+        assert_eq!(to_sep("yeguin"), "yekin");
+        assert_eq!(to_sep("dadapoti¬"), "tatapotij");
     }
 
     #[test]
@@ -585,19 +587,19 @@ mod tests {
         assert_eq!(forms("kijtoua", "present", 0).0, "nikijtoua");
     }
 
-    /// Irregular preterites (§18).
+    /// Irregular preterites (§18). The k softened to g is written k.
     #[test]
     fn irregular_preterites() {
-        assert_eq!(third("kimaka", "preterite").0, "kimagaj");
-        assert_eq!(third("kipaka", "preterite").0, "kipagaj");
-        assert_eq!(third("miki", "preterite"), ("migij".into(), "mikikej".into()));
-        assert_eq!(third("kikaki", "preterite").0, "kikagij");
+        assert_eq!(third("kimaka", "preterite").0, "kimakaj");
+        assert_eq!(third("tapaka", "preterite").0, "tapakaj");
+        assert_eq!(third("miki", "preterite"), ("mikij".into(), "mikikej".into()));
+        assert_eq!(third("kikaki", "preterite").0, "kikakij");
         assert_eq!(third("kalaki", "preterite").0, "kalaj");
         assert_eq!(third("kichiua", "preterite"), ("kichij".into(), "kichijkej".into()));
         assert_eq!(third("nejnemi", "preterite"), ("nejnen".into(), "nejnenkej".into()));
         assert_eq!(forms("kichiua", "preterite", 0).0, "nikchij");
-        assert_eq!(forms("kikaki", "present", 2).0, "tikaki");
-        // The transitory keeps the k: nimikika «casi me muero».
+        assert_eq!(forms("kikaki", "present", 2).0, "tijkaki");
+        // nimikika «casi me muero».
         assert_eq!(forms("miki", "transitory", 0).0, "nimikika");
     }
 
@@ -608,8 +610,8 @@ mod tests {
         assert_eq!(third("kita", "coming"), ("kitaki".into(), "kitakij".into()));
         assert_eq!(third("maltia", "came_back").0, "maltikoya");
         assert_eq!(forms("kita", "imperative", 2), ("xikita".into(), Some("xikitakan".into())));
-        assert_eq!(forms("kita", "imperative", 3).0, "makita");
-        assert_eq!(forms("kita", "imperative", 0), ("manikita".into(), Some("matikitakan".into())));
+        assert_eq!(forms("kita", "imperative", 3).0, "ma kita");
+        assert_eq!(forms("kita", "imperative", 0), ("ma nikita".into(), Some("ma tikitakan".into())));
         assert_eq!(forms("motalia", "imperative", 2).0, "ximotali");
         assert_eq!(forms("temoua", "imperative", 2).0, "xitemo");
         assert_eq!(third("kita", "desiderative").0, "kitasneki");
@@ -626,16 +628,22 @@ mod tests {
         assert_eq!(third("tajtoua", "neg-preterite").0, "atajtoj");
         assert_eq!(third("asi", "neg-present").0, "ayaj asi");
         assert_eq!(forms("kita", "neg-imperative", 2).0, "amo xikita");
+        assert_eq!(forms("kita", "neg-imperative", 3).0, "ma amo kita");
     }
 
     #[test]
     fn typed_in_other_spellings() {
         let c = mecayapan();
         assert_eq!(c.conjugate("tajtohua").unwrap().root, "tajtoua");
-        assert_eq!(c.conjugate("quita").unwrap().root, "kita");
+        let r = c.conjugate("quita").unwrap();
+        assert_eq!(r.root, "kita");
+        assert!(r.known);
+        assert_eq!(r.meaning.as_deref(), Some("verlo"));
+        // Transitive verbs are cited with ta-: taita «ver».
+        assert_eq!(c.conjugate("taita").unwrap().tables[0].rows[0].singular, "nitaita");
         // A ta- verb typed with ki-: «comerlo».
         let r = c.conjugate("kikua").unwrap();
-        assert_eq!(r.tables[0].rows[0].singular, "nikua");
+        assert_eq!(r.tables[0].rows[0].singular, "nijkua");
         assert_eq!(r.tables[0].rows[0].es_singular.as_deref(), Some("yo lo como"));
         // Unknown verbs get their class from the ending.
         assert_eq!(third("tekiti", "future").0, "tekitis");
