@@ -44,10 +44,11 @@ const label = (names, id) => (names[id] ? t(...names[id]) : id);
 // Languages with several variants (dialects) share one card, whose button
 // opens the list of variants. To add a dialect, give its data file the
 // group's id ("group": "nahuatl"); to add a group, add it here too.
-// Spanish writes language names in lower case, like the endonyms on the other cards.
+// The name sits where the other cards show the endonym, so it stays in the Latin
+// script in every language; Spanish writes it in lower case, like those endonyms.
 const GROUPS = {
   nahuatl: {
-    name: ["náhuatl", "Nahuatl", "纳瓦特尔语"],
+    name: ["náhuatl", "Nahuatl", "náhuatl"],
     summary: [
       "Se habla en muchas variantes en el centro y el sur de México. Elige la de tu comunidad.",
       "Spoken in many variants across central and southern Mexico. Pick the one of your community.",
@@ -55,7 +56,7 @@ const GROUPS = {
     ],
   },
   quechua: {
-    name: ["quechua", "Quechua", "克丘亚语"],
+    name: ["quechua", "Quechua", "quechua"],
     summary: [
       "Se habla en los Andes, de Ecuador a la Argentina, en variantes que cambian de un valle a otro. Elige una.",
       "Spoken in the Andes, from Ecuador to Argentina, in variants that change from one valley to the next. Pick one.",
