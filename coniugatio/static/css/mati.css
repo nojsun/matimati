@@ -132,6 +132,12 @@
   --s-oscuro: #2E4A7D; --s-texto: #2E4A7D; --s-trazo: #9CABC3;
   --s-dfondo: #1C2338; --s-dtrazo: #2A3764; --s-dtexto: #A8B8F0;
 }
+/* Santa Marta: the sierra of Mecayapan, its dark green and its flowers (Mecayapan Náhuatl). */
+[data-serie="santamarta"] {
+  --s-pastel: #E8E4F1; --s-solido: #4A2F5B; --s-acento: #DE7D2A;
+  --s-oscuro: #4A2F5B; --s-texto: #4A2F5B; --s-trazo: #BCB0CB;
+  --s-dfondo: #251C2E; --s-dtrazo: #3E2B4D; --s-dtexto: #D4B8F0;
+}
 /* Mikkang: Jeju's tangerines against its black basalt walls (Jejueo). */
 [data-serie="mikkang"] {
   --s-pastel: #F0EAE6; --s-solido: #5A3F33; --s-acento: #DE7D2A;

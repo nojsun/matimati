@@ -1,0 +1,629 @@
+{
+  "name": "梅卡亚潘纳瓦特尔语",
+  "variant": "梅卡亚潘和塔塔维卡潘纳瓦特尔语",
+  "region": "韦拉克鲁斯州梅卡亚潘和塔塔维卡潘德华雷斯",
+  "summary": "韦拉克鲁斯州南部圣玛尔塔山区的纳瓦特尔语。说这种语言的人称它为 melajtajtol，意思是「正直的话」。中部纳瓦特尔语说 tl 的地方它说 t，过去时也不加 o-。",
+  "conjugator": {
+    "label": "动词",
+    "hint": "按词典的写法输入动词，连同它的宾语：tajtoua「说话」，takua「吃东西」，kochi「睡觉」，kita「看见它」。如果输入 ki-（kijtoua，kikua），就会带上「它」来变位。也可以按语言学暑期学院（SIL）语法书的写法输入：tajtohua，quita，tacua。",
+    "own": {
+      "hint": "输入任意动词的词根、它的中文意思，以及它是否带宾语。我们会用梅卡亚潘纳瓦特尔语的规则为它变位。",
+      "label": "动词词根",
+      "es_placeholder": "睡觉",
+      "types_help": "如果它带 ki-，意思里要写上宾语，比如「看它」。变位类别根据词尾推断：-ia 是第三变位，-oua 是第四，-i 是第二，-a 是第一。"
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "无宾语：kochi，temoua"
+      },
+      {
+        "id": "ki",
+        "label": "带 ki-「它」：kita"
+      },
+      {
+        "id": "ta",
+        "label": "带 ta-「某物」：takua"
+      },
+      {
+        "id": "mo",
+        "label": "反身 mo-：motalia"
+      }
+    ]
+  },
+  "source": {
+    "short": "Wolgemuth，《梅卡亚潘和塔塔维卡潘纳瓦特尔语语法》（SIL，2002）",
+    "full": "Carl Wolgemuth, Gramática náhuatl (melaꞌtájto̱l) de los municipios de Mecayapan y Tatahuicapan de Juárez, Veracruz，第二版（语言学暑期学院，2002）。改用墨西哥公共教育部（SEP）的拼写（Tlajkuilolpamitl）：k、u、ts，喉塞音写作 j。"
+  },
+  "about": [
+    "梅卡亚潘和塔塔维卡潘纳瓦特尔语（NHX）分布在韦拉克鲁斯州南部的圣玛尔塔山坡上，是地峡纳瓦特尔语的一种。",
+    "Melajtajtol 的意思是「正直的话，真实的话」；tajtol 是「话」。",
+    "与中部纳瓦特尔语相比，它在对方说 tl 的地方说 t（tajtoua，而不是 tlajtoa），过去时不加 o-，动词按词尾分为五种变位。",
+    "我们用 SEP 的拼写来写它，和我们其他纳瓦特尔语页面一样，这样一种写法就能用于所有变体。社区和 SIL 用另一种写法（quijtohua，tacua¬）；变位器两种都认得。"
+  ],
+  "orthography": {
+    "intro": "我们使用 Tlajkuilolpamitl，即 SEP 的拼写：用 k 代替 c 和 qu，用 u 代替 hu，用 ts 代替 tz。j 表示两个音：送气音和喉塞音（SIL 写作 ¬）。",
+    "letters": [
+      {
+        "letter": "a",
+        "meaning": "上面"
+      },
+      {
+        "letter": "ch",
+        "meaning": "虾"
+      },
+      {
+        "letter": "e",
+        "meaning": "嫩玉米"
+      },
+      {
+        "letter": "g",
+        "meaning": "凉鞋"
+      },
+      {
+        "letter": "i",
+        "meaning": "长凳"
+      },
+      {
+        "letter": "j",
+        "meaning": "我的父亲"
+      },
+      {
+        "letter": "k",
+        "meaning": "足够"
+      },
+      {
+        "letter": "l",
+        "meaning": "软软的"
+      },
+      {
+        "letter": "m",
+        "meaning": "明天"
+      },
+      {
+        "letter": "n",
+        "meaning": "走路"
+      },
+      {
+        "letter": "o",
+        "meaning": "松林"
+      },
+      {
+        "letter": "p",
+        "meaning": "冒烟"
+      },
+      {
+        "letter": "s",
+        "meaning": "女人们"
+      },
+      {
+        "letter": "t",
+        "meaning": "男人们"
+      },
+      {
+        "letter": "ts",
+        "meaning": "香蕉"
+      },
+      {
+        "letter": "u",
+        "meaning": "吼叫"
+      },
+      {
+        "letter": "x",
+        "meaning": "小花"
+      },
+      {
+        "letter": "y",
+        "meaning": "刚才"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "元音"
+      }
+    ],
+    "notes": [
+      "j 既是送气音（notaj「我的父亲」），也是喉塞音（tej「石头」，aj「水」）。所以有些形式写法相同：kisaj 是「他们出去」，也是「他出去了」。",
+      "长元音和重音不标出：SIL 写 mâltiá，我们写 maltia。",
+      "g 的用法和西班牙语一样：gakti「凉鞋」，kimagaj「他把它给了他」。",
+      "b、d、r 和 ñ 只出现在少数词里：boboso「肺」，xorpa「出声地吸」，ñeñejpa「像婴儿一样哭」。",
+      "发音用国际音标（IPA）写在方括号里。"
+    ]
+  },
+  "grammar": {
+    "intro": "梅卡亚潘的动词和所有纳瓦特尔语一样组合：谁做、对谁做、动词，最后是时态和复数。不同的是每个时态的词尾，它取决于动词的变位类别。",
+    "blocks": [
+      {
+        "items": [
+          {
+            "slot": "否定",
+            "description": "a- 表示否定：anikitaj「我没看见它」。"
+          },
+          {
+            "slot": "主语",
+            "description": "ni- 我，ti- 你或我们（包括你），an- 你们。"
+          },
+          {
+            "slot": "宾语",
+            "description": "ki-「它」，ta-「某物」，mo- 反身。"
+          },
+          {
+            "slot": "动词",
+            "description": "词根。"
+          },
+          {
+            "slot": "时态和复数",
+            "description": "-s 将来时，-ya 未完成过去时，-j 过去时或复数。"
+          }
+        ]
+      },
+      {
+        "title": "主语和宾语前缀",
+        "description": "第三人称没有主语前缀。有两个「我们」：不包括你的 ni- … -j 和包括你的 ti- … -j。",
+        "columns": [
+          "人称",
+          "主语",
+          "宾语"
+        ],
+        "rows": [
+          {
+            "label": "我"
+          },
+          {
+            "label": "你"
+          },
+          {
+            "label": "他，她"
+          },
+          {
+            "label": "我们（不包括你）"
+          },
+          {
+            "label": "我们（包括你）"
+          },
+          {
+            "label": "你们"
+          },
+          {
+            "label": "他们"
+          }
+        ],
+        "note": "元音前：n-、t-、am-（nasi「我到」，amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati。Mo- 用于所有人称：nimotalia「我坐下」。"
+      },
+      {
+        "title": "五种变位",
+        "description": "变位类别看动词现在时和将来时的词尾。第一、二变位是 A 组；第三、四、五变位是 B 组。",
+        "items": [
+          {
+            "name": "-a，将来时 -s",
+            "description": "过去时加 -j；ka 变成 gaj。",
+            "examples": [
+              {
+                "meaning": "他换了衣服"
+              },
+              {
+                "meaning": "他把它给了他"
+              }
+            ]
+          },
+          {
+            "name": "-i，将来时 -s",
+            "description": "和第一变位一样；ki 变成 gij。",
+            "examples": [
+              {
+                "meaning": "她会磨"
+              },
+              {
+                "meaning": "他死了"
+              }
+            ]
+          },
+          {
+            "name": "-ia，将来时 -ij",
+            "description": "去掉词尾的 a。",
+            "examples": [
+              {
+                "meaning": "他会洗澡；他洗了澡"
+              }
+            ]
+          },
+          {
+            "name": "-oua，将来时 -oj",
+            "description": "去掉 -ua。",
+            "examples": [
+              {
+                "meaning": "他会说话；他说了话"
+              }
+            ]
+          },
+          {
+            "name": "-a，将来时 -aj",
+            "description": "现在时像第一变位，但加 -j。",
+            "examples": [
+              {
+                "meaning": "他会吃；他吃了"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "两种过去时",
+        "description": "完成过去时表示结果还在；暂时过去时表示结果已经不在，或者差点发生。",
+        "items": [
+          {
+            "translation": "他把它带到了家里。"
+          },
+          {
+            "translation": "他曾把它带到家里（但它已经不在那里了）。"
+          },
+          {
+            "translation": "水干了（但现在又有水了）。"
+          },
+          {
+            "translation": "我差点死了。"
+          }
+        ]
+      },
+      {
+        "title": "去做和来做",
+        "description": "去的时候用 -ti/-to/-toya；来的时候用 -ki/-ko/-koya。",
+        "items": [
+          {
+            "translation": "我去看它"
+          },
+          {
+            "translation": "我去看了它"
+          },
+          {
+            "translation": "我来看它"
+          },
+          {
+            "translation": "我来看了它"
+          }
+        ]
+      },
+      {
+        "title": "语气",
+        "description": "ma- 用来请求；xi- 对你或你们下命令；amo 否定命令。",
+        "items": [
+          {
+            "translation": "看它！"
+          },
+          {
+            "translation": "你们看它！"
+          },
+          {
+            "translation": "让他看它"
+          },
+          {
+            "translation": "别害怕"
+          },
+          {
+            "translation": "他想看它"
+          }
+        ]
+      },
+      {
+        "title": "例句",
+        "items": [
+          {
+            "translation": "他们盖了自己的房子。"
+          },
+          {
+            "translation": "你们早上那样说过。"
+          },
+          {
+            "translation": "谁也没说话。"
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "persons": [
+      {
+        "id": "1",
+        "label": "第一人称（我们：包括你）"
+      },
+      {
+        "id": "1x",
+        "label": "第一人称（我们：不包括你）"
+      },
+      {
+        "id": "2",
+        "label": "第二人称"
+      },
+      {
+        "id": "3",
+        "label": "第三人称"
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "直陈式",
+        "name": "现在时",
+        "description": "现在或总是发生的事。复数加 -j。"
+      },
+      {
+        "id": "future",
+        "group": "直陈式",
+        "name": "将来时",
+        "description": "将要发生的事（-s；第三到第五变位用 -j；复数 -skej）。"
+      },
+      {
+        "id": "imperfect",
+        "group": "直陈式",
+        "name": "未完成过去时",
+        "description": "过去常发生或正在发生的事（-ya，-aya）。"
+      },
+      {
+        "id": "preterite",
+        "group": "直陈式",
+        "name": "完成过去时",
+        "description": "发生了而且结果还在：他到了，现在在这里（-j；复数 -kej，-jkej）。不加 o-。"
+      },
+      {
+        "id": "transitory",
+        "group": "直陈式",
+        "name": "暂时过去时",
+        "description": "发生了但结果已经不在：他来过，已经走了（-ka，-jka）。"
+      },
+      {
+        "id": "going",
+        "group": "去和来",
+        "name": "去做",
+        "description": "到别处去做（-ti；复数 -tij）。"
+      },
+      {
+        "id": "went",
+        "group": "去和来",
+        "name": "去做了",
+        "description": "去做了，还在那里（-to；复数 -toj）。"
+      },
+      {
+        "id": "went_back",
+        "group": "去和来",
+        "name": "去做了（又回来）",
+        "description": "去做了，已经回来（-toya；复数 -toyaj）。"
+      },
+      {
+        "id": "coming",
+        "group": "去和来",
+        "name": "来做",
+        "description": "到这里来做（-ki；复数 -kij）。"
+      },
+      {
+        "id": "came",
+        "group": "去和来",
+        "name": "来做了",
+        "description": "来做了，还在这里（-ko；复数 -koj）。"
+      },
+      {
+        "id": "came_back",
+        "group": "去和来",
+        "name": "来做了（又走了）",
+        "description": "来做了，已经走了（-koya；复数 -koyaj）。"
+      },
+      {
+        "id": "imperative",
+        "group": "语气",
+        "name": "命令-虚拟式",
+        "description": "命令和愿望：对你和你们用 xi-，其他人用 ma-；复数 -kan。"
+      },
+      {
+        "id": "desiderative",
+        "group": "语气",
+        "name": "愿望式",
+        "description": "想要做：将来时 + neki「想要」。"
+      },
+      {
+        "id": "neg-present",
+        "group": "否定",
+        "name": "现在时",
+        "description": "a- + 现在时：akochi「他不睡」。"
+      },
+      {
+        "id": "neg-preterite",
+        "group": "否定",
+        "name": "完成过去时",
+        "description": "a- + 过去时：anikitaj「我没看见它」。"
+      },
+      {
+        "id": "neg-future",
+        "group": "否定",
+        "name": "将来时",
+        "description": "a- + 将来时。"
+      },
+      {
+        "id": "neg-imperative",
+        "group": "否定",
+        "name": "命令-虚拟式",
+        "description": "amo + 命令式：amo ximomajti「别害怕」。"
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "kisa",
+        "meaning": "出去",
+        "es": "出去"
+      },
+      {
+        "entry": "takoua",
+        "meaning": "买东西",
+        "es": "买东西"
+      },
+      {
+        "entry": "kita",
+        "meaning": "看见它，看它",
+        "es": "看它"
+      },
+      {
+        "entry": "kipia",
+        "meaning": "有它",
+        "es": "有它"
+      },
+      {
+        "entry": "kimaka",
+        "meaning": "把它给他",
+        "es": "给它"
+      },
+      {
+        "entry": "kipaka",
+        "meaning": "洗它",
+        "es": "洗它"
+      },
+      {
+        "entry": "kichiua",
+        "meaning": "做这件事",
+        "es": "做这件事"
+      },
+      {
+        "entry": "kitilana",
+        "meaning": "拉它",
+        "es": "拉它"
+      },
+      {
+        "entry": "takuika",
+        "meaning": "唱歌",
+        "es": "唱歌"
+      },
+      {
+        "entry": "mopata",
+        "meaning": "换衣服",
+        "es": "换衣服"
+      },
+      {
+        "entry": "moketsa",
+        "meaning": "站起来",
+        "es": "站起来"
+      },
+      {
+        "entry": "mokuepa",
+        "meaning": "回来",
+        "es": "回来"
+      },
+      {
+        "entry": "kochi",
+        "meaning": "睡觉",
+        "es": "睡觉"
+      },
+      {
+        "entry": "tisi",
+        "meaning": "磨",
+        "es": "磨"
+      },
+      {
+        "entry": "miki",
+        "meaning": "死",
+        "es": "死"
+      },
+      {
+        "entry": "asi",
+        "meaning": "到达",
+        "es": "到达"
+      },
+      {
+        "entry": "paki",
+        "meaning": "高兴",
+        "es": "高兴"
+      },
+      {
+        "entry": "tsajtsi",
+        "meaning": "喊叫",
+        "es": "喊叫"
+      },
+      {
+        "entry": "kalaki",
+        "meaning": "进去",
+        "es": "进去"
+      },
+      {
+        "entry": "nejnemi",
+        "meaning": "走路",
+        "es": "走路"
+      },
+      {
+        "entry": "kimati",
+        "meaning": "知道它",
+        "es": "知道它"
+      },
+      {
+        "entry": "kikaki",
+        "meaning": "听见它",
+        "es": "听见它"
+      },
+      {
+        "entry": "kikui",
+        "meaning": "（用手）拿它",
+        "es": "拿它"
+      },
+      {
+        "entry": "maltia",
+        "meaning": "洗澡",
+        "es": "洗澡"
+      },
+      {
+        "entry": "motalia",
+        "meaning": "坐下",
+        "es": "坐下"
+      },
+      {
+        "entry": "momachtia",
+        "meaning": "学习",
+        "es": "学习"
+      },
+      {
+        "entry": "kilpia",
+        "meaning": "绑它",
+        "es": "绑它"
+      },
+      {
+        "entry": "kipajtia",
+        "meaning": "治好它",
+        "es": "治好它"
+      },
+      {
+        "entry": "temoua",
+        "meaning": "下来",
+        "es": "下来"
+      },
+      {
+        "entry": "tajtoua",
+        "meaning": "说话",
+        "es": "说话"
+      },
+      {
+        "entry": "motaloua",
+        "meaning": "跑",
+        "es": "跑"
+      },
+      {
+        "entry": "tekipanoua",
+        "meaning": "工作",
+        "es": "工作"
+      },
+      {
+        "entry": "panoua",
+        "meaning": "经过",
+        "es": "经过"
+      },
+      {
+        "entry": "kipoloua",
+        "meaning": "丢失它",
+        "es": "丢失它"
+      },
+      {
+        "entry": "takua",
+        "meaning": "吃东西",
+        "es": "吃东西"
+      },
+      {
+        "entry": "kinaua",
+        "meaning": "拥抱它",
+        "es": "拥抱它"
+      }
+    ]
+  }
+}
