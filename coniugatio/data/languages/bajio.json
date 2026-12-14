@@ -1,0 +1,665 @@
+{
+  "slug": "bajio",
+  "name": "náhuatl del Bajío",
+  "endonym": "nauałajtoli",
+  "variant": "náhuatl del Bajío (Guadalajara)",
+  "region": "Obispado de Guadalajara: Jalisco y el Bajío, México (siglo XVIII)",
+  "family": "yutoazteca",
+  "group": "nahuatl",
+  "area": "mesoamerica",
+  "continent": "norte",
+  "status": "available",
+  "order": 21,
+  "series": "agave",
+  "summary": "Náhuatl que se hablaba en el obispado de Guadalajara y el Bajío, hoy extinto. Lo conocemos por el arte de Cortés y Zedeño (1765). Hace el plural con -lo y escribimos su tl como ł: łajtoua «hablar».",
+  "lang_code": "nah",
+  "conjugator": {
+    "label": "Verbo",
+    "hint": "Escribe el verbo como en el diccionario: łasojła «amar», łachiua «hacer», kochia «dormir». Si escribes ki- (kichiua), se conjuga con «lo». Puedes escribir tl o ł, y también la escritura antigua: tlaçotla, cochia, iolia.",
+    "placeholder": "łasojła",
+    "keyboard": [
+      "ł",
+      "Ł"
+    ],
+    "own": {
+      "hint": "Escribe la raíz de cualquier verbo, su significado en español y si lleva objeto. Lo conjugamos con las reglas del náhuatl del Bajío.",
+      "label": "Raíz del verbo",
+      "placeholder": "choka",
+      "es_placeholder": "llorar",
+      "types_help": "Si lleva ki-, escribe el significado con «lo»: «hacerlo». Los verbos que terminan en dos vocales (kochia, łajtoua) pierden la última en casi todos los tiempos."
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "Sin objeto: choka, kochia"
+      },
+      {
+        "id": "ki",
+        "label": "Con ki- «lo»: kichiua"
+      },
+      {
+        "id": "la",
+        "label": "Con ła- «algo»: łakua"
+      },
+      {
+        "id": "mo",
+        "label": "Reflexivo mo-: motaloua"
+      }
+    ]
+  },
+  "source": {
+    "short": "Cortés y Zedeño, Arte, vocabulario y confessionario en el idioma mexicano, como se usa en el obispado de Guadalaxara (1765)",
+    "full": "Jerónimo Tomás de Aquino Cortés y Zedeño, Arte, vocabulario y confessionario en el idioma mexicano, como se usa en el obispado de Guadalaxara (Puebla, 1765). Ortografía: Tlajkuilolpamitl (SEP), con ł para tl."
+  },
+  "about": [
+    "El náhuatl del Bajío se hablaba en el siglo XVIII en el obispado de Guadalajara, que entonces abarcaba Jalisco y buena parte del Bajío. Hoy ya no se habla.",
+    "Lo conocemos por el arte del bachiller Jerónimo Tomás de Aquino Cortés y Zedeño (1765), que lo llama «lengua mexicana, como se usa en el obispado de Guadalaxara» y lo compara en cada paso con el náhuatl del centro.",
+    "Su verbo es más sencillo que el del centro: el plural lleva -lo (tiłasojłalo «amamos»), el pretérito conserva el verbo entero (oniłasojła «amé») y mo- es el reflexivo de todas las personas (nimotilana «me estiro»).",
+    "Lo escribimos con la escritura de la SEP, como nuestras otras páginas de náhuatl, pero con ł donde el centro escribe tl: łajtoua, łasojła. Al principio de una oración es Ł."
+  ],
+  "orthography": {
+    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP, con una letra propia: ł (mayúscula Ł) por tl. Son 4 vocales y 14 consonantes.",
+    "letters": [
+      {
+        "letter": "a",
+        "ipa": "a",
+        "word": "at",
+        "meaning": "agua"
+      },
+      {
+        "letter": "ch",
+        "ipa": "tʃ",
+        "word": "choka",
+        "meaning": "llorar"
+      },
+      {
+        "letter": "e",
+        "ipa": "e",
+        "word": "neki",
+        "meaning": "querer"
+      },
+      {
+        "letter": "i",
+        "ipa": "i",
+        "word": "kochia",
+        "meaning": "dormir"
+      },
+      {
+        "letter": "j",
+        "ipa": "ʔ, h",
+        "word": "łajtoua",
+        "meaning": "hablar"
+      },
+      {
+        "letter": "k",
+        "ipa": "k",
+        "word": "kali",
+        "meaning": "casa"
+      },
+      {
+        "letter": "l",
+        "ipa": "l",
+        "word": "tonali",
+        "meaning": "día"
+      },
+      {
+        "letter": "ł",
+        "ipa": "tɬ",
+        "word": "łasojła",
+        "meaning": "amar"
+      },
+      {
+        "letter": "m",
+        "ipa": "m",
+        "word": "mati",
+        "meaning": "saber"
+      },
+      {
+        "letter": "n",
+        "ipa": "n",
+        "word": "neknemia",
+        "meaning": "andar"
+      },
+      {
+        "letter": "o",
+        "ipa": "o",
+        "word": "koua",
+        "meaning": "comprar"
+      },
+      {
+        "letter": "p",
+        "ipa": "p",
+        "word": "pakia",
+        "meaning": "alegrarse"
+      },
+      {
+        "letter": "s",
+        "ipa": "s",
+        "word": "kisa",
+        "meaning": "salir"
+      },
+      {
+        "letter": "t",
+        "ipa": "t",
+        "word": "tonali",
+        "meaning": "día"
+      },
+      {
+        "letter": "ts",
+        "ipa": "ts",
+        "word": "tsotsona",
+        "meaning": "tocar el tambor"
+      },
+      {
+        "letter": "u",
+        "ipa": "w",
+        "word": "uala",
+        "meaning": "venir"
+      },
+      {
+        "letter": "x",
+        "ipa": "ʃ",
+        "word": "łaxpana",
+        "meaning": "barrer"
+      },
+      {
+        "letter": "y",
+        "ipa": "j",
+        "word": "yolia",
+        "meaning": "vivir"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "Vocales",
+        "items": [
+          {
+            "letter": "a",
+            "ipa": "a"
+          },
+          {
+            "letter": "e",
+            "ipa": "e"
+          },
+          {
+            "letter": "i",
+            "ipa": "i"
+          },
+          {
+            "letter": "o",
+            "ipa": "o"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "La ł es el sonido [tɬ] que el centro escribe tl: łajtoua «hablar». Cortés y Zedeño lo escribe de varias maneras (tazoctla, tacaqui); nosotros siempre usamos ł.",
+      "Muchos verbos que en el centro terminan en -i aquí suman una a: kochia «dormir», yolia «vivir», kalakia «entrar».",
+      "Los sustantivos pierden la terminación -tl o la acortan: at «agua», tonali «día», tekipano «trabajo».",
+      "Las vocales largas no se escriben. La pronunciación aparece entre corchetes con el Alfabeto Fonético Internacional (AFI)."
+    ]
+  },
+  "grammar": {
+    "intro": "El verbo del Bajío se arma como en todo el náhuatl, pero con menos cambios: el pretérito no recorta el verbo y el plural siempre termina en -lo o -ke.",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          {
+            "slot": "Pasado",
+            "description": "o- marca el pretérito.",
+            "example": "o-"
+          },
+          {
+            "slot": "Sujeto",
+            "description": "ni- yo, ti- tú o nosotros, an- ustedes.",
+            "example": "ni-"
+          },
+          {
+            "slot": "Objeto",
+            "description": "k- / ki- «lo», kin- «los», mo- reflexivo.",
+            "example": "k-"
+          },
+          {
+            "slot": "Verbo",
+            "description": "La raíz.",
+            "example": "chiua"
+          },
+          {
+            "slot": "Tiempo y plural",
+            "description": "-lo plural, -yaya copretérito, -s futuro.",
+            "example": "-s"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Prefijos de sujeto y de objeto",
+        "description": "La 3.ª persona no lleva prefijo de sujeto. El plural no lleva -j sino -lo.",
+        "columns": [
+          "Persona",
+          "Sujeto",
+          "Objeto"
+        ],
+        "rows": [
+          {
+            "label": "yo",
+            "cells": [
+              "ni-",
+              "nex-, nix-"
+            ]
+          },
+          {
+            "label": "tú",
+            "cells": [
+              "ti-",
+              "mix-, mex-"
+            ]
+          },
+          {
+            "label": "él, ella",
+            "cells": [
+              "—",
+              "ki-"
+            ]
+          },
+          {
+            "label": "nosotros",
+            "cells": [
+              "ti- … -lo",
+              "tex-, tix-"
+            ]
+          },
+          {
+            "label": "ustedes",
+            "cells": [
+              "an- … -lo",
+              "anmix-, anmex-"
+            ]
+          },
+          {
+            "label": "ellos, ellas",
+            "cells": [
+              "— … -lo",
+              "kin-"
+            ]
+          }
+        ],
+        "note": "Ki- es k- después de una vocal: ni + ki + chiua → nikchiua. En lugar de nech-, mits-, tech-, se dice nex-, mix-, tex- (Cortés y Zedeño, p. 14)."
+      },
+      {
+        "type": "cards",
+        "title": "Dos clases de verbos",
+        "description": "Lo único que cambia de un verbo a otro es si termina en una vocal o en dos (p. 17).",
+        "items": [
+          {
+            "tag": "Una vocal",
+            "name": "No pierden nada",
+            "description": "Toman las terminaciones tal cual.",
+            "examples": [
+              {
+                "from": "łasojła",
+                "to": "oniłasojła",
+                "meaning": "amé"
+              },
+              {
+                "from": "łasojła",
+                "to": "niłasojłas",
+                "meaning": "amaré"
+              }
+            ]
+          },
+          {
+            "tag": "Dos vocales",
+            "name": "Pierden la última",
+            "description": "En todos los tiempos menos el presente y el copretérito en singular.",
+            "examples": [
+              {
+                "from": "yolia",
+                "to": "oniyoli",
+                "meaning": "viví"
+              },
+              {
+                "from": "kochia",
+                "to": "tikochis",
+                "meaning": "dormirás"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "Del centro al Bajío",
+        "description": "La misma frase en náhuatl del centro y en el del Bajío.",
+        "items": [
+          {
+            "text": "tlasojtlaj → łasojłalo",
+            "translation": "aman"
+          },
+          {
+            "text": "otlasojtlak → ołasojła",
+            "translation": "amó"
+          },
+          {
+            "text": "timotilanaj → timotilanalo",
+            "translation": "nos estiramos"
+          },
+          {
+            "text": "nechmaka → nexmaka",
+            "translation": "me da"
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "Los modos",
+        "description": "xi- da órdenes; ma pide o desea; amo niega.",
+        "items": [
+          {
+            "text": "xiłasojła",
+            "translation": "¡ama!"
+          },
+          {
+            "text": "xiłasojłaka",
+            "translation": "¡amen!"
+          },
+          {
+            "text": "ma niłasojła",
+            "translation": "que yo ame"
+          },
+          {
+            "text": "ma tiłasojłaka",
+            "translation": "que amemos"
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "engine": "bajio",
+    "persons": [
+      {
+        "id": "1",
+        "label": "1.ª persona",
+        "es": 0
+      },
+      {
+        "id": "2",
+        "label": "2.ª persona",
+        "es": 1
+      },
+      {
+        "id": "3",
+        "label": "3.ª persona",
+        "es": 2
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "Indicativo",
+        "name": "Presente",
+        "description": "Lo que pasa ahora o siempre. El plural lleva -lo: tiłasojłalo «amamos».",
+        "form": "present",
+        "es": "present"
+      },
+      {
+        "id": "imperfect",
+        "group": "Indicativo",
+        "name": "Copretérito",
+        "description": "Lo que pasaba (-yaya; plural -loyaya).",
+        "form": "imperfect",
+        "es": "imperfect"
+      },
+      {
+        "id": "preterite",
+        "group": "Indicativo",
+        "name": "Pretérito",
+        "description": "Lo que ya pasó: o- y el verbo entero (oniłasojła); plural -jke.",
+        "form": "preterite",
+        "es": "preterite"
+      },
+      {
+        "id": "pluperfect",
+        "group": "Indicativo",
+        "name": "Antecopretérito",
+        "description": "Lo que ya había pasado (o- … -yaya; plural -loyaya).",
+        "form": "pluperfect",
+        "es": "pluperfect"
+      },
+      {
+        "id": "future",
+        "group": "Indicativo",
+        "name": "Futuro",
+        "description": "Lo que va a pasar (-s; plural -ske).",
+        "form": "future",
+        "es": "future"
+      },
+      {
+        "id": "conditional",
+        "group": "Modos",
+        "name": "Pretérito de subjuntivo",
+        "description": "Amara, amaría o amase (-skiyaya; plural -loskiyaya).",
+        "form": "conditional",
+        "es": "past_subjunctive"
+      },
+      {
+        "id": "imperative",
+        "group": "Modos",
+        "name": "Imperativo",
+        "description": "Órdenes a tú y ustedes: xi- (plural -ka o -kan).",
+        "form": "imperative",
+        "es": "imperative"
+      },
+      {
+        "id": "optative",
+        "group": "Modos",
+        "name": "Presente de subjuntivo",
+        "description": "Con ma: el singular como el presente, el plural como el imperativo (-ka).",
+        "form": "optative",
+        "es": "optative"
+      },
+      {
+        "id": "neg-present",
+        "group": "Negativo",
+        "name": "Presente",
+        "description": "amo + presente.",
+        "form": "present",
+        "negative": true,
+        "es": "present"
+      },
+      {
+        "id": "neg-preterite",
+        "group": "Negativo",
+        "name": "Pretérito",
+        "description": "amo + pretérito.",
+        "form": "preterite",
+        "negative": true,
+        "es": "preterite"
+      },
+      {
+        "id": "neg-future",
+        "group": "Negativo",
+        "name": "Futuro",
+        "description": "amo + futuro.",
+        "form": "future",
+        "negative": true,
+        "es": "future"
+      },
+      {
+        "id": "neg-optative",
+        "group": "Negativo",
+        "name": "Presente de subjuntivo",
+        "description": "ma amo: «que no…».",
+        "form": "optative",
+        "negative": true,
+        "es": "optative"
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "łasojła",
+        "root": "łasojła",
+        "meaning": "amar",
+        "es": "amar"
+      },
+      {
+        "entry": "łajtoua",
+        "root": "jtoua",
+        "object": "la",
+        "meaning": "hablar",
+        "es": "hablar"
+      },
+      {
+        "entry": "łachiua",
+        "root": "chiua",
+        "object": "la",
+        "meaning": "hacer",
+        "es": "hacer"
+      },
+      {
+        "entry": "łakua",
+        "root": "kua",
+        "object": "la",
+        "meaning": "comer",
+        "es": "comer"
+      },
+      {
+        "entry": "łakoua",
+        "root": "koua",
+        "object": "la",
+        "meaning": "comprar",
+        "es": "comprar"
+      },
+      {
+        "entry": "łakakia",
+        "root": "kakia",
+        "object": "la",
+        "meaning": "oír, escuchar",
+        "es": "oír"
+      },
+      {
+        "entry": "łaxpana",
+        "root": "xpana",
+        "object": "la",
+        "meaning": "barrer",
+        "es": "barrer"
+      },
+      {
+        "entry": "łaneltoka",
+        "root": "neltoka",
+        "object": "la",
+        "meaning": "creer",
+        "es": "creer"
+      },
+      {
+        "entry": "łapoloua",
+        "root": "poloua",
+        "object": "la",
+        "meaning": "perder",
+        "es": "perder"
+      },
+      {
+        "entry": "łamati",
+        "root": "mati",
+        "object": "la",
+        "meaning": "saber",
+        "es": "saber"
+      },
+      {
+        "entry": "łaneki",
+        "root": "neki",
+        "object": "la",
+        "meaning": "querer",
+        "es": "querer"
+      },
+      {
+        "entry": "kochia",
+        "root": "kochia",
+        "meaning": "dormir",
+        "es": "dormir"
+      },
+      {
+        "entry": "yolia",
+        "root": "yolia",
+        "meaning": "vivir",
+        "es": "vivir"
+      },
+      {
+        "entry": "pakia",
+        "root": "pakia",
+        "meaning": "alegrarse",
+        "es": "alegrarse"
+      },
+      {
+        "entry": "kalakia",
+        "root": "kalakia",
+        "meaning": "entrar",
+        "es": "entrar"
+      },
+      {
+        "entry": "neknemia",
+        "root": "neknemia",
+        "meaning": "andar, caminar",
+        "es": "andar"
+      },
+      {
+        "entry": "choka",
+        "root": "choka",
+        "meaning": "llorar",
+        "es": "llorar"
+      },
+      {
+        "entry": "kuika",
+        "root": "kuika",
+        "meaning": "cantar",
+        "es": "cantar"
+      },
+      {
+        "entry": "kisa",
+        "root": "kisa",
+        "meaning": "salir",
+        "es": "salir"
+      },
+      {
+        "entry": "panoua",
+        "root": "panoua",
+        "meaning": "pasar",
+        "es": "pasar"
+      },
+      {
+        "entry": "peua",
+        "root": "peua",
+        "meaning": "empezar",
+        "es": "empezar"
+      },
+      {
+        "entry": "ueueyoka",
+        "root": "ueueyoka",
+        "meaning": "temblar",
+        "es": "temblar"
+      },
+      {
+        "entry": "tekipanoua",
+        "root": "tekipanoua",
+        "meaning": "trabajar",
+        "es": "trabajar"
+      },
+      {
+        "entry": "motaloua",
+        "root": "taloua",
+        "object": "mo",
+        "meaning": "correr",
+        "es": "correr"
+      },
+      {
+        "entry": "motilana",
+        "root": "tilana",
+        "object": "mo",
+        "meaning": "estirarse",
+        "es": "estirarse"
+      }
+    ]
+  }
+}

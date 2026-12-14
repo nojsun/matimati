@@ -13,6 +13,7 @@ pub mod kichwa;
 pub mod lacandon;
 pub mod mapudungun;
 pub mod mopan;
+pub mod bajio;
 pub mod mecayapan;
 pub mod nahuatl;
 pub mod otomi;
@@ -45,6 +46,9 @@ pub enum Engine {
     /// Like Nahuatl, with five conjugations and no o- in the past
     /// (Mecayapan and Tatahuicapan, Veracruz). See `mecayapan`.
     Mecayapan(mecayapan::Conjugation),
+    /// Like Nahuatl, with -lo in the plural and ł for tl (Guadalajara and
+    /// the Bajío, 18th century). See `bajio`.
+    Bajio(bajio::Conjugation),
     /// Root + aspect + tense + mode + person suffixes. See `purhepecha`.
     Purhepecha(purhepecha::Conjugation),
     /// Aspect + set A/B + status, with three intransitive completives
@@ -108,6 +112,7 @@ impl Engine {
             Engine::Itza(c) => c.conjugate_with(verb, opts),
             Engine::Nahuatl(c) => c.conjugate_with(verb, opts),
             Engine::Mecayapan(c) => c.conjugate_with(verb, opts),
+            Engine::Bajio(c) => c.conjugate_with(verb, opts),
             Engine::Purhepecha(c) => c.conjugate_with(verb, opts),
             Engine::Yucatec(c) => c.conjugate_with(verb, opts),
             Engine::Mopan(c) => c.conjugate_with(verb, opts),
@@ -134,6 +139,7 @@ impl Engine {
             Engine::Itza(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
             Engine::Nahuatl(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
             Engine::Mecayapan(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
+            Engine::Bajio(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
             Engine::Purhepecha(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
             Engine::Yucatec(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),
             Engine::Mopan(c) => c.lexicon.iter().map(|e| e.entry.clone()).collect(),

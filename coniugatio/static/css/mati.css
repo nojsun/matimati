@@ -138,6 +138,12 @@
   --s-oscuro: #4A2F5B; --s-texto: #4A2F5B; --s-trazo: #BCB0CB;
   --s-dfondo: #251C2E; --s-dtrazo: #3E2B4D; --s-dtexto: #D4B8F0;
 }
+/* Agave: the blue-green agave fields of Jalisco and the Bajío (Bajío Nahuatl). */
+[data-serie="agave"] {
+  --s-pastel: #CDDFDD; --s-solido: #2F6B73; --s-acento: #C98A2E;
+  --s-oscuro: #2F6B73; --s-texto: #2F6B73; --s-trazo: #9EBCBD;
+  --s-dfondo: #172A2C; --s-dtrazo: #22474B; --s-dtexto: #9FD8D4;
+}
 /* Mikkang: Jeju's tangerines against its black basalt walls (Jejueo). */
 [data-serie="mikkang"] {
   --s-pastel: #F0EAE6; --s-solido: #5A3F33; --s-acento: #DE7D2A;
