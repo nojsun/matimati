@@ -50,9 +50,9 @@ const GROUPS = {
   nahuatl: {
     name: ["náhuatl", "Nahuatl", "náhuatl"],
     summary: [
-      "Se habla en muchas variantes en el centro y el sur de México. Elige la de tu comunidad.",
-      "Spoken in many variants across central and southern Mexico. Pick the one of your community.",
-      "在墨西哥中部和南部有许多变体。选择你所在社区的那一种。",
+      "Se habla en muchas variantes en el centro, el occidente y el sur de México. Elige la de tu comunidad.",
+      "Spoken in many variants across central, western and southern Mexico. Pick the one of your community.",
+      "在墨西哥中部、西部和南部有许多变体。选择你所在社区的那一种。",
     ],
   },
   quechua: {

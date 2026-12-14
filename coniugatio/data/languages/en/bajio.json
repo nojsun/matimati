@@ -1,0 +1,510 @@
+{
+  "name": "Bajío Nahuatl",
+  "variant": "Bajío Nahuatl (Guadalajara)",
+  "region": "Bishopric of Guadalajara: Jalisco and the Bajío, Mexico (18th century)",
+  "summary": "Nahuatl once spoken in the bishopric of Guadalajara and the Bajío, now extinct. We know it from Cortés y Zedeño's grammar (1765). It makes its plural with -lo, and we write its tl as ł: łajtoua «speak».",
+  "conjugator": {
+    "label": "Verb",
+    "hint": "Type the verb as in the dictionary: łasojła «love», łachiua «do», kochia «sleep». If you type ki- (kichiua), it is conjugated with «it». You can type tl or ł, and the old spelling too: tlaçotla, cochia, iolia.",
+    "own": {
+      "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Bajío Nahuatl.",
+      "label": "Verb root",
+      "es_placeholder": "cry",
+      "types_help": "If it takes ki-, write the meaning with «it»: «do it». Verbs ending in two vowels (kochia, łajtoua) lose the last one in almost every tense."
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "No object: choka, kochia"
+      },
+      {
+        "id": "ki",
+        "label": "With ki- «it»: kichiua"
+      },
+      {
+        "id": "la",
+        "label": "With ła- «something»: łakua"
+      },
+      {
+        "id": "mo",
+        "label": "Reflexive mo-: motaloua"
+      }
+    ]
+  },
+  "source": {
+    "short": "Cortés y Zedeño, Arte, vocabulario y confessionario en el idioma mexicano, como se usa en el obispado de Guadalaxara (1765)",
+    "full": "Jerónimo Tomás de Aquino Cortés y Zedeño, Arte, vocabulario y confessionario en el idioma mexicano, como se usa en el obispado de Guadalaxara (Puebla, 1765). Spelling: Tlajkuilolpamitl (SEP), with ł for tl."
+  },
+  "about": [
+    "Bajío Nahuatl was spoken in the 18th century in the bishopric of Guadalajara, which then took in Jalisco and much of the Bajío. It is no longer spoken.",
+    "We know it from the grammar of Jerónimo Tomás de Aquino Cortés y Zedeño (1765), who calls it «the Mexican language as used in the bishopric of Guadalaxara» and compares it at every step with Central Nahuatl.",
+    "Its verb is simpler than the central one: the plural takes -lo (tiłasojłalo «we love»), the preterite keeps the whole verb (oniłasojła «I loved»), and mo- is the reflexive of every person (nimotilana «I stretch»).",
+    "We write it in the SEP spelling, like our other Nahuatl pages, but with ł where the central variants write tl: łajtoua, łasojła. At the start of a sentence it is Ł."
+  ],
+  "orthography": {
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling, with one letter of its own: ł (capital Ł) for tl. There are 4 vowels and 14 consonants.",
+    "letters": [
+      {
+        "letter": "a",
+        "meaning": "water"
+      },
+      {
+        "letter": "ch",
+        "meaning": "cry"
+      },
+      {
+        "letter": "e",
+        "meaning": "want"
+      },
+      {
+        "letter": "i",
+        "meaning": "sleep"
+      },
+      {
+        "letter": "j",
+        "meaning": "speak"
+      },
+      {
+        "letter": "k",
+        "meaning": "house"
+      },
+      {
+        "letter": "l",
+        "meaning": "day"
+      },
+      {
+        "letter": "ł",
+        "meaning": "love"
+      },
+      {
+        "letter": "m",
+        "meaning": "know"
+      },
+      {
+        "letter": "n",
+        "meaning": "walk"
+      },
+      {
+        "letter": "o",
+        "meaning": "buy"
+      },
+      {
+        "letter": "p",
+        "meaning": "be glad"
+      },
+      {
+        "letter": "s",
+        "meaning": "go out"
+      },
+      {
+        "letter": "t",
+        "meaning": "day"
+      },
+      {
+        "letter": "ts",
+        "meaning": "drum"
+      },
+      {
+        "letter": "u",
+        "meaning": "come"
+      },
+      {
+        "letter": "x",
+        "meaning": "sweep"
+      },
+      {
+        "letter": "y",
+        "meaning": "live"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "Vowels"
+      }
+    ],
+    "notes": [
+      "ł is the sound [tɬ] that the central variants write tl: łajtoua «speak». Cortés y Zedeño writes it in several ways (tazoctla, tacaqui); we always use ł.",
+      "Many verbs that end in -i in the central variants add an a here: kochia «sleep», yolia «live», kalakia «go in».",
+      "Nouns lose the ending -tl or shorten it: at «water», tonali «day», tekipano «work».",
+      "Long vowels are not written. The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
+    ]
+  },
+  "grammar": {
+    "intro": "The Bajío verb is built as in all Nahuatl, but with fewer changes: the preterite does not cut the verb, and the plural always ends in -lo or -ke.",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          {
+            "slot": "Past",
+            "description": "o- marks the preterite.",
+            "example": "o-"
+          },
+          {
+            "slot": "Subject",
+            "description": "ni- I, ti- you or we, an- you all.",
+            "example": "ni-"
+          },
+          {
+            "slot": "Object",
+            "description": "k- / ki- «it», kin- «them», mo- reflexive.",
+            "example": "k-"
+          },
+          {
+            "slot": "Verb",
+            "description": "The root.",
+            "example": "chiua"
+          },
+          {
+            "slot": "Tense and plural",
+            "description": "-lo plural, -yaya imperfect, -s future.",
+            "example": "-s"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Subject and object prefixes",
+        "description": "The 3rd person has no subject prefix. The plural takes -lo, not -j.",
+        "columns": [
+          "Person",
+          "Subject",
+          "Object"
+        ],
+        "rows": [
+          {
+            "label": "I",
+            "cells": [
+              "ni-",
+              "nex-, nix-"
+            ]
+          },
+          {
+            "label": "you",
+            "cells": [
+              "ti-",
+              "mix-, mex-"
+            ]
+          },
+          {
+            "label": "he, she",
+            "cells": [
+              "—",
+              "ki-"
+            ]
+          },
+          {
+            "label": "we",
+            "cells": [
+              "ti- … -lo",
+              "tex-, tix-"
+            ]
+          },
+          {
+            "label": "you all",
+            "cells": [
+              "an- … -lo",
+              "anmix-, anmex-"
+            ]
+          },
+          {
+            "label": "they",
+            "cells": [
+              "— … -lo",
+              "kin-"
+            ]
+          }
+        ],
+        "note": "Ki- is k- after a vowel: ni + ki + chiua → nikchiua. Instead of nech-, mits-, tech-, it says nex-, mix-, tex- (Cortés y Zedeño, p. 14)."
+      },
+      {
+        "type": "cards",
+        "title": "Two kinds of verbs",
+        "description": "The only thing that changes from verb to verb is whether it ends in one vowel or two (p. 17).",
+        "items": [
+          {
+            "tag": "One vowel",
+            "name": "They lose nothing",
+            "description": "They take the endings as they are.",
+            "examples": [
+              {
+                "meaning": "I loved"
+              },
+              {
+                "meaning": "I will love"
+              }
+            ]
+          },
+          {
+            "tag": "Two vowels",
+            "name": "They lose the last one",
+            "description": "In every tense but the present and the imperfect in the singular.",
+            "examples": [
+              {
+                "meaning": "I lived"
+              },
+              {
+                "meaning": "you will sleep"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "From the center to the Bajío",
+        "description": "The same phrase in Central and in Bajío Nahuatl.",
+        "items": [
+          {
+            "translation": "they love"
+          },
+          {
+            "translation": "he loved"
+          },
+          {
+            "translation": "we stretch"
+          },
+          {
+            "translation": "he gives me"
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "The moods",
+        "description": "xi- gives orders; ma asks or wishes; amo negates.",
+        "items": [
+          {
+            "translation": "love!"
+          },
+          {
+            "translation": "love, you all!"
+          },
+          {
+            "translation": "may I love"
+          },
+          {
+            "translation": "let us love"
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "persons": [
+      {
+        "id": "1",
+        "label": "1st person"
+      },
+      {
+        "id": "2",
+        "label": "2nd person"
+      },
+      {
+        "id": "3",
+        "label": "3rd person"
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "Indicative",
+        "name": "Present",
+        "description": "What happens now or always. The plural takes -lo: tiłasojłalo «we love»."
+      },
+      {
+        "id": "imperfect",
+        "group": "Indicative",
+        "name": "Imperfect",
+        "description": "What used to happen (-yaya; plural -loyaya)."
+      },
+      {
+        "id": "preterite",
+        "group": "Indicative",
+        "name": "Preterite",
+        "description": "What already happened: o- and the whole verb (oniłasojła); plural -jke."
+      },
+      {
+        "id": "pluperfect",
+        "group": "Indicative",
+        "name": "Pluperfect",
+        "description": "What had already happened (o- … -yaya; plural -loyaya)."
+      },
+      {
+        "id": "future",
+        "group": "Indicative",
+        "name": "Future",
+        "description": "What is going to happen (-s; plural -ske)."
+      },
+      {
+        "id": "conditional",
+        "group": "Moods",
+        "name": "Past subjunctive",
+        "description": "Would love, if I loved (-skiyaya; plural -loskiyaya)."
+      },
+      {
+        "id": "imperative",
+        "group": "Moods",
+        "name": "Imperative",
+        "description": "Orders to you and you all: xi- (plural -ka or -kan)."
+      },
+      {
+        "id": "optative",
+        "group": "Moods",
+        "name": "Present subjunctive",
+        "description": "With ma: the singular like the present, the plural like the imperative (-ka)."
+      },
+      {
+        "id": "neg-present",
+        "group": "Negative",
+        "name": "Present",
+        "description": "amo + present."
+      },
+      {
+        "id": "neg-preterite",
+        "group": "Negative",
+        "name": "Preterite",
+        "description": "amo + preterite."
+      },
+      {
+        "id": "neg-future",
+        "group": "Negative",
+        "name": "Future",
+        "description": "amo + future."
+      },
+      {
+        "id": "neg-optative",
+        "group": "Negative",
+        "name": "Present subjunctive",
+        "description": "ma amo: «may … not»."
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "łasojła",
+        "meaning": "love",
+        "es": "love"
+      },
+      {
+        "entry": "łajtoua",
+        "meaning": "speak",
+        "es": "speak"
+      },
+      {
+        "entry": "łachiua",
+        "meaning": "do",
+        "es": "do"
+      },
+      {
+        "entry": "łakua",
+        "meaning": "eat",
+        "es": "eat"
+      },
+      {
+        "entry": "łakoua",
+        "meaning": "buy",
+        "es": "buy"
+      },
+      {
+        "entry": "łakakia",
+        "meaning": "hear",
+        "es": "hear"
+      },
+      {
+        "entry": "łaxpana",
+        "meaning": "sweep",
+        "es": "sweep"
+      },
+      {
+        "entry": "łaneltoka",
+        "meaning": "believe",
+        "es": "believe"
+      },
+      {
+        "entry": "łapoloua",
+        "meaning": "lose",
+        "es": "lose"
+      },
+      {
+        "entry": "łamati",
+        "meaning": "know",
+        "es": "know"
+      },
+      {
+        "entry": "łaneki",
+        "meaning": "want",
+        "es": "want"
+      },
+      {
+        "entry": "kochia",
+        "meaning": "sleep",
+        "es": "sleep"
+      },
+      {
+        "entry": "yolia",
+        "meaning": "live",
+        "es": "live"
+      },
+      {
+        "entry": "pakia",
+        "meaning": "be glad",
+        "es": "be glad"
+      },
+      {
+        "entry": "kalakia",
+        "meaning": "go in",
+        "es": "go in"
+      },
+      {
+        "entry": "neknemia",
+        "meaning": "walk",
+        "es": "walk"
+      },
+      {
+        "entry": "choka",
+        "meaning": "cry",
+        "es": "cry"
+      },
+      {
+        "entry": "kuika",
+        "meaning": "sing",
+        "es": "sing"
+      },
+      {
+        "entry": "kisa",
+        "meaning": "go out",
+        "es": "go out"
+      },
+      {
+        "entry": "panoua",
+        "meaning": "pass",
+        "es": "pass"
+      },
+      {
+        "entry": "peua",
+        "meaning": "begin",
+        "es": "begin"
+      },
+      {
+        "entry": "ueueyoka",
+        "meaning": "tremble",
+        "es": "tremble"
+      },
+      {
+        "entry": "tekipanoua",
+        "meaning": "work",
+        "es": "work"
+      },
+      {
+        "entry": "motaloua",
+        "meaning": "run",
+        "es": "run"
+      },
+      {
+        "entry": "motilana",
+        "meaning": "stretch",
+        "es": "stretch"
+      }
+    ]
+  }
+}
