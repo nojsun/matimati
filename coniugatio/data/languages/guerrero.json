@@ -1,0 +1,707 @@
+{
+  "slug": "guerrero",
+  "name": "náhuatl de Guerrero",
+  "endonym": "nauatl",
+  "variant": "náhuatl de Guerrero (montaña baja)",
+  "region": "Montaña baja de Guerrero, México",
+  "family": "yutoazteca",
+  "group": "nahuatl",
+  "area": "mesoamerica",
+  "continent": "norte",
+  "status": "available",
+  "order": 22,
+  "series": "tepetl",
+  "summary": "Náhuatl de la montaña baja de Guerrero, la variante más cercana a la que enseñamos en clase. Sus hablantes lo llaman nauatl o maseualtlajtoli. Su reflexivo de tercera persona es no-: notlaloua «corre».",
+  "lang_code": "ngu",
+  "conjugator": {
+    "label": "Verbo",
+    "hint": "Escribe el verbo como en el diccionario, con su objeto: tlachiua «hacer», kipiya «tenerlo», kochi «dormir», notlaloua «correr». Si escribes ki- (kikua, kijtoa), se conjuga con «lo».",
+    "placeholder": "tlachiua",
+    "keyboard": [],
+    "own": {
+      "hint": "Escribe la raíz de cualquier verbo, su significado en español y si lleva objeto. Lo conjugamos con las reglas del náhuatl de Guerrero.",
+      "label": "Raíz del verbo",
+      "placeholder": "tekiti",
+      "es_placeholder": "trabajar",
+      "types_help": "Si lleva ki-, escribe el significado con «lo»: «verlo». La clase del pasado se calcula con la forma de la raíz."
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "Sin objeto: kochi, tekiti"
+      },
+      {
+        "id": "ki",
+        "label": "Con ki- «lo»: kipiya"
+      },
+      {
+        "id": "tla",
+        "label": "Con tla- «algo»: tlakua"
+      },
+      {
+        "id": "mo",
+        "label": "Reflexivo no-: notlaloua"
+      }
+    ]
+  },
+  "source": {
+    "short": "Nijpoua iuan nitlajkuiloua nauatl. Leo y escribo en náhuatl, montaña baja (SEG y UNICEF, 2024)",
+    "full": "Laura García Salgado y Ma. de los Ángeles Tlacotempa Teopanzin (autoras en náhuatl), Nijpoua iuan nitlajkuiloua nauatl. Leo y escribo en náhuatl (variante montaña baja) (Secretaría de Educación de Guerrero, UNICEF y Universidad Autónoma de Querétaro, 2024). Ortografía: Tlajkuilolpamitl (SEP)."
+  },
+  "about": [
+    "El náhuatl de Guerrero se habla en la Montaña y el centro del estado. Esta página sigue la variante de la montaña baja, la de las lecturas del libro Nijpoua iuan nitlajkuiloua nauatl (2024).",
+    "Es la variante más cercana a la que enseñamos en las clases de Mati Mati, y de ella vienen muchas de nuestras lecturas.",
+    "Su verbo se parece mucho al del centro: el pasado lleva o- y tiene cuatro clases (okitak «lo vio», okis «salió», onotlaloj «corrió», otlakuaj «comió»). Lo que más cambia es el reflexivo: nimo-, timo- y tito-, pero no- para la tercera persona."
+  ],
+  "orthography": {
+    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: 4 vocales y 14 consonantes. La j es el saltillo y la u suena como w. No usamos el circunflejo.",
+    "letters": [
+      {
+        "letter": "a",
+        "ipa": "a",
+        "word": "amatl",
+        "meaning": "papel"
+      },
+      {
+        "letter": "ch",
+        "ipa": "tʃ",
+        "word": "chichi",
+        "meaning": "perro"
+      },
+      {
+        "letter": "e",
+        "ipa": "e",
+        "word": "tepetl",
+        "meaning": "cerro"
+      },
+      {
+        "letter": "i",
+        "ipa": "i",
+        "word": "ichkatl",
+        "meaning": "borrego"
+      },
+      {
+        "letter": "j",
+        "ipa": "h",
+        "word": "ojtli",
+        "meaning": "camino"
+      },
+      {
+        "letter": "k",
+        "ipa": "k",
+        "word": "kuajli",
+        "meaning": "bueno"
+      },
+      {
+        "letter": "l",
+        "ipa": "l",
+        "word": "tonajli",
+        "meaning": "día"
+      },
+      {
+        "letter": "m",
+        "ipa": "m",
+        "word": "michin",
+        "meaning": "pez"
+      },
+      {
+        "letter": "n",
+        "ipa": "n",
+        "word": "nemi",
+        "meaning": "andar"
+      },
+      {
+        "letter": "o",
+        "ipa": "o",
+        "word": "ojtli",
+        "meaning": "camino"
+      },
+      {
+        "letter": "p",
+        "ipa": "p",
+        "word": "pakilistli",
+        "meaning": "alegría"
+      },
+      {
+        "letter": "s",
+        "ipa": "s",
+        "word": "se",
+        "meaning": "uno"
+      },
+      {
+        "letter": "t",
+        "ipa": "t",
+        "word": "tototsintli",
+        "meaning": "pajarito"
+      },
+      {
+        "letter": "tl",
+        "ipa": "tɬ",
+        "word": "tlajtoli",
+        "meaning": "palabra"
+      },
+      {
+        "letter": "ts",
+        "ipa": "ts",
+        "word": "tsajtsi",
+        "meaning": "gritar"
+      },
+      {
+        "letter": "u",
+        "ipa": "w",
+        "word": "uakax",
+        "meaning": "vaca"
+      },
+      {
+        "letter": "x",
+        "ipa": "ʃ",
+        "word": "xochitl",
+        "meaning": "flor"
+      },
+      {
+        "letter": "y",
+        "ipa": "j",
+        "word": "yeyi",
+        "meaning": "tres"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "Vocales",
+        "items": [
+          {
+            "letter": "a",
+            "ipa": "a"
+          },
+          {
+            "letter": "e",
+            "ipa": "e"
+          },
+          {
+            "letter": "i",
+            "ipa": "i"
+          },
+          {
+            "letter": "o",
+            "ipa": "o"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "La terminación -oa también se escribe -oua: kijtoa, notlaloua. Las dos formas se leen igual.",
+      "Ki- delante de consonante suele sonar j: nikpiya se oye y a veces se escribe nijpiya, como en el título del libro (Nijpoua).",
+      "Dos k juntas se escriben jk: ti + k + kua → tijkua «lo comes». En el libro aparecen como kk (xikkita).",
+      "Al final de algunas palabras la i se oye e: amoxtli y amoxtle, kuajli y kuajle.",
+      "La pronunciación aparece entre corchetes con el Alfabeto Fonético Internacional (AFI)."
+    ]
+  },
+  "grammar": {
+    "intro": "Un verbo náhuatl se arma con prefijos y sufijos alrededor de la raíz: quién lo hace, a quién, cuándo y cuántos.",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          {
+            "slot": "Pasado",
+            "description": "o- marca el pretérito.",
+            "example": "o-"
+          },
+          {
+            "slot": "Sujeto",
+            "description": "ni- yo, ti- tú o nosotros, an- ustedes.",
+            "example": "ni-"
+          },
+          {
+            "slot": "Objeto",
+            "description": "ki- «lo», tla- «algo», nimo-/no- reflexivo.",
+            "example": "k-"
+          },
+          {
+            "slot": "Verbo",
+            "description": "La raíz.",
+            "example": "ita"
+          },
+          {
+            "slot": "Tiempo y plural",
+            "description": "-k pretérito, -s futuro, -ya copretérito, -j / -kej plural.",
+            "example": "-k"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Prefijos de sujeto, objeto y reflexivo",
+        "description": "La 3.ª persona no lleva prefijo de sujeto. El reflexivo de la 3.ª persona es no-.",
+        "columns": [
+          "Persona",
+          "Sujeto",
+          "Objeto",
+          "Reflexivo"
+        ],
+        "rows": [
+          {
+            "label": "yo",
+            "cells": [
+              "ni-",
+              "nech-",
+              "nimo-"
+            ]
+          },
+          {
+            "label": "tú",
+            "cells": [
+              "ti-",
+              "mits-",
+              "timo-"
+            ]
+          },
+          {
+            "label": "él, ella",
+            "cells": [
+              "—",
+              "ki-",
+              "no-"
+            ]
+          },
+          {
+            "label": "nosotros",
+            "cells": [
+              "ti- … -j",
+              "tech-",
+              "tito-"
+            ]
+          },
+          {
+            "label": "ustedes",
+            "cells": [
+              "an- … -j",
+              "—",
+              "anmo-"
+            ]
+          },
+          {
+            "label": "ellos, ellas",
+            "cells": [
+              "— … -j",
+              "kin-",
+              "no-"
+            ]
+          }
+        ],
+        "note": "Ki- es k- después de una vocal o antes de una: nikpiya, kita. Algunos hablantes dicen in- por an-: inkinekij «lo quieren ustedes»."
+      },
+      {
+        "type": "cards",
+        "title": "Cuatro clases de verbos en el pasado",
+        "description": "Cada verbo forma su pasado de una de cuatro maneras. Todos llevan o-.",
+        "items": [
+          {
+            "tag": "Clase 1",
+            "name": "Suma -k",
+            "description": "Verbos con dos consonantes antes de la última vocal, y algunos cortos.",
+            "examples": [
+              {
+                "from": "uetska",
+                "to": "ouetskak",
+                "meaning": "se rió"
+              },
+              {
+                "from": "kita",
+                "to": "okitak",
+                "meaning": "lo vio"
+              }
+            ]
+          },
+          {
+            "tag": "Clase 2",
+            "name": "Pierde la vocal final",
+            "description": "La clase más común.",
+            "examples": [
+              {
+                "from": "kisa",
+                "to": "okis",
+                "meaning": "salió"
+              },
+              {
+                "from": "nokuepa",
+                "to": "onokuep",
+                "meaning": "regresó"
+              }
+            ]
+          },
+          {
+            "tag": "Clase 3",
+            "name": "-ia, -oa → -j",
+            "description": "Pierden la a final y suman -j.",
+            "examples": [
+              {
+                "from": "notlaloua",
+                "to": "onotlaloj",
+                "meaning": "corrió"
+              }
+            ]
+          },
+          {
+            "tag": "Clase 4",
+            "name": "Suma -j",
+            "description": "Pocos verbos, como kua «comer».",
+            "examples": [
+              {
+                "from": "tlakua",
+                "to": "otlakuaj",
+                "meaning": "comió"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "Los modos",
+        "description": "xi- da órdenes; maka + futuro prohíbe; ma pide para los demás.",
+        "items": [
+          {
+            "text": "xitlajkuilo",
+            "translation": "¡escribe!"
+          },
+          {
+            "text": "xitexpaleuikan",
+            "translation": "¡ayúdennos!"
+          },
+          {
+            "text": "maka titlajkuilos",
+            "translation": "no escribas"
+          },
+          {
+            "text": "ma kita",
+            "translation": "que lo vea"
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "Frases de las lecturas",
+        "items": [
+          {
+            "text": "¡Amo nikmakasi!",
+            "translation": "¡No tengo miedo!"
+          },
+          {
+            "text": "Onotlalokej iuan oajsikej kampa tlami ojtli.",
+            "translation": "Corrieron y llegaron a donde termina el camino."
+          },
+          {
+            "text": "Chichi ouetskak.",
+            "translation": "El perro se rió."
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "engine": "guerrero",
+    "persons": [
+      {
+        "id": "1",
+        "label": "1.ª persona",
+        "es": 0
+      },
+      {
+        "id": "2",
+        "label": "2.ª persona",
+        "es": 1
+      },
+      {
+        "id": "3",
+        "label": "3.ª persona",
+        "es": 2
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "Indicativo",
+        "name": "Presente",
+        "description": "Lo que pasa ahora o siempre. El plural lleva -j.",
+        "form": "present",
+        "es": "present"
+      },
+      {
+        "id": "imperfect",
+        "group": "Indicativo",
+        "name": "Copretérito",
+        "description": "Lo que pasaba (-ya; plural -yaj).",
+        "form": "imperfect",
+        "es": "imperfect"
+      },
+      {
+        "id": "preterite",
+        "group": "Indicativo",
+        "name": "Pretérito",
+        "description": "Lo que ya pasó (o-; plural -kej).",
+        "form": "preterite",
+        "es": "preterite"
+      },
+      {
+        "id": "future",
+        "group": "Indicativo",
+        "name": "Futuro",
+        "description": "Lo que va a pasar (-s; plural -skej).",
+        "form": "future",
+        "es": "future"
+      },
+      {
+        "id": "conditional",
+        "group": "Modos",
+        "name": "Condicional",
+        "description": "Lo que pasaría (-skiya; plural -skiyaj).",
+        "form": "conditional",
+        "es": "conditional"
+      },
+      {
+        "id": "optative",
+        "group": "Modos",
+        "name": "Imperativo y optativo",
+        "description": "Órdenes con xi- para tú y ustedes (plural -kan); deseos con ma para los demás.",
+        "form": "optative",
+        "es": "optative"
+      },
+      {
+        "id": "prohibitive",
+        "group": "Modos",
+        "name": "Prohibitivo",
+        "description": "«No lo hagas»: maka + futuro (maka titlajkuilos).",
+        "form": "prohibitive",
+        "es": {
+          "tense": "optative",
+          "negative": true
+        }
+      },
+      {
+        "id": "neg-present",
+        "group": "Negativo",
+        "name": "Presente",
+        "description": "amo + presente: amo nikmakasi «no tengo miedo».",
+        "form": "present",
+        "negative": true,
+        "es": "present"
+      },
+      {
+        "id": "neg-preterite",
+        "group": "Negativo",
+        "name": "Pretérito",
+        "description": "amo + pretérito.",
+        "form": "preterite",
+        "negative": true,
+        "es": "preterite"
+      },
+      {
+        "id": "neg-future",
+        "group": "Negativo",
+        "name": "Futuro",
+        "description": "amo + futuro.",
+        "form": "future",
+        "negative": true,
+        "es": "future"
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "kipiya",
+        "root": "piya",
+        "object": "ki",
+        "meaning": "tenerlo",
+        "es": "tenerlo"
+      },
+      {
+        "entry": "tlachiua",
+        "root": "chiua",
+        "object": "tla",
+        "meaning": "hacer",
+        "es": "hacer"
+      },
+      {
+        "entry": "kita",
+        "root": "ita",
+        "object": "ki",
+        "class": 1,
+        "meaning": "verlo",
+        "es": "verlo"
+      },
+      {
+        "entry": "tlajtoa",
+        "root": "ijtoa",
+        "object": "tla",
+        "weak": true,
+        "meaning": "hablar, decir",
+        "es": "hablar"
+      },
+      {
+        "entry": "kijtoa",
+        "root": "ijtoa",
+        "object": "ki",
+        "weak": true,
+        "meaning": "decirlo",
+        "es": "decirlo"
+      },
+      {
+        "entry": "tlakua",
+        "root": "kua",
+        "object": "tla",
+        "class": 4,
+        "meaning": "comer",
+        "es": "comer"
+      },
+      {
+        "entry": "tlajkuiloua",
+        "root": "ijkuiloua",
+        "object": "tla",
+        "class": 3,
+        "weak": true,
+        "meaning": "escribir",
+        "es": "escribir"
+      },
+      {
+        "entry": "kipoua",
+        "root": "poua",
+        "object": "ki",
+        "class": 2,
+        "meaning": "leerlo, contarlo",
+        "es": "leerlo"
+      },
+      {
+        "entry": "kimati",
+        "root": "mati",
+        "object": "ki",
+        "meaning": "saberlo",
+        "es": "saberlo"
+      },
+      {
+        "entry": "kineki",
+        "root": "neki",
+        "object": "ki",
+        "meaning": "quererlo",
+        "es": "quererlo"
+      },
+      {
+        "entry": "kimaka",
+        "root": "maka",
+        "object": "ki",
+        "class": 1,
+        "meaning": "dárselo",
+        "es": "darlo"
+      },
+      {
+        "entry": "kipaleuia",
+        "root": "paleuia",
+        "object": "ki",
+        "meaning": "ayudarlo",
+        "es": "ayudarlo"
+      },
+      {
+        "entry": "kinextia",
+        "root": "nextia",
+        "object": "ki",
+        "meaning": "mostrarlo, encontrarlo",
+        "es": "mostrarlo"
+      },
+      {
+        "entry": "kimakasi",
+        "root": "makasi",
+        "object": "ki",
+        "meaning": "temerle",
+        "es": "temerlo"
+      },
+      {
+        "entry": "notlaloua",
+        "root": "tlaloua",
+        "object": "mo",
+        "meaning": "correr",
+        "es": "correr"
+      },
+      {
+        "entry": "nokuepa",
+        "root": "kuepa",
+        "object": "mo",
+        "meaning": "regresar, volverse",
+        "es": "regresar"
+      },
+      {
+        "entry": "noseuia",
+        "root": "seuia",
+        "object": "mo",
+        "meaning": "descansar",
+        "es": "descansar"
+      },
+      {
+        "entry": "kochi",
+        "root": "kochi",
+        "meaning": "dormir",
+        "es": "dormir"
+      },
+      {
+        "entry": "nemi",
+        "root": "nemi",
+        "meaning": "andar, vivir",
+        "es": "andar"
+      },
+      {
+        "entry": "ajsi",
+        "root": "ajsi",
+        "class": 1,
+        "meaning": "llegar",
+        "es": "llegar"
+      },
+      {
+        "entry": "paki",
+        "root": "paki",
+        "meaning": "alegrarse",
+        "es": "alegrarse"
+      },
+      {
+        "entry": "kuika",
+        "root": "kuika",
+        "meaning": "cantar",
+        "es": "cantar"
+      },
+      {
+        "entry": "tsajtsi",
+        "root": "tsajtsi",
+        "class": 2,
+        "meaning": "gritar",
+        "es": "gritar"
+      },
+      {
+        "entry": "uetska",
+        "root": "uetska",
+        "meaning": "reír",
+        "es": "reír"
+      },
+      {
+        "entry": "uetsi",
+        "root": "uetsi",
+        "meaning": "caer",
+        "es": "caer"
+      },
+      {
+        "entry": "kisa",
+        "root": "kisa",
+        "meaning": "salir",
+        "es": "salir"
+      },
+      {
+        "entry": "kalaki",
+        "root": "kalaki",
+        "meaning": "entrar",
+        "es": "entrar"
+      },
+      {
+        "entry": "tekiti",
+        "root": "tekiti",
+        "meaning": "trabajar",
+        "es": "trabajar"
+      }
+    ]
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "name": "Guerrero Nahuatl",
+  "variant": "Guerrero Nahuatl (lower Montaña)",
+  "region": "Lower Montaña of Guerrero, Mexico",
+  "summary": "Nahuatl of the lower Montaña of Guerrero, the variant closest to the one we teach in class. Its speakers call it nauatl or maseualtlajtoli. Its 3rd-person reflexive is no-: notlaloua «he runs».",
+  "conjugator": {
+    "label": "Verb",
+    "hint": "Type the verb as in the dictionary, with its object: tlachiua «do», kipiya «have it», kochi «sleep», notlaloua «run». If you type ki- (kikua, kijtoa), it is conjugated with «it».",
+    "own": {
+      "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Guerrero Nahuatl.",
+      "label": "Verb root",
+      "es_placeholder": "work",
+      "types_help": "If it takes ki-, write the meaning with «it»: «see it». The past-tense class is worked out from the shape of the root."
+    },
+    "types": [
+      {
+        "id": "none",
+        "label": "No object: kochi, tekiti"
+      },
+      {
+        "id": "ki",
+        "label": "With ki- «it»: kipiya"
+      },
+      {
+        "id": "tla",
+        "label": "With tla- «something»: tlakua"
+      },
+      {
+        "id": "mo",
+        "label": "Reflexive no-: notlaloua"
+      }
+    ]
+  },
+  "source": {
+    "short": "Nijpoua iuan nitlajkuiloua nauatl. Leo y escribo en náhuatl, montaña baja (SEG and UNICEF, 2024)",
+    "full": "Laura García Salgado and Ma. de los Ángeles Tlacotempa Teopanzin (Nahuatl authors), Nijpoua iuan nitlajkuiloua nauatl. Leo y escribo en náhuatl (variante montaña baja) (Guerrero Ministry of Education, UNICEF and Universidad Autónoma de Querétaro, 2024). Spelling: Tlajkuilolpamitl (SEP)."
+  },
+  "about": [
+    "Guerrero Nahuatl is spoken in the Montaña and the centre of the state. This page follows the lower Montaña variant, the one in the readings of the book Nijpoua iuan nitlajkuiloua nauatl (2024).",
+    "It is the variant closest to the one we teach in the Mati Mati classes, and many of our readings come from it.",
+    "Its verb is much like the central one: the past takes o- and has four classes (okitak «he saw it», okis «he went out», onotlaloj «he ran», otlakuaj «he ate»). What changes most is the reflexive: nimo-, timo- and tito-, but no- for the 3rd person."
+  ],
+  "orthography": {
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling: 4 vowels and 14 consonants. j is the saltillo and u sounds like w. We don't use the circumflex.",
+    "letters": [
+      {
+        "letter": "a",
+        "meaning": "paper"
+      },
+      {
+        "letter": "ch",
+        "meaning": "dog"
+      },
+      {
+        "letter": "e",
+        "meaning": "hill"
+      },
+      {
+        "letter": "i",
+        "meaning": "sheep"
+      },
+      {
+        "letter": "j",
+        "meaning": "road"
+      },
+      {
+        "letter": "k",
+        "meaning": "good"
+      },
+      {
+        "letter": "l",
+        "meaning": "day"
+      },
+      {
+        "letter": "m",
+        "meaning": "fish"
+      },
+      {
+        "letter": "n",
+        "meaning": "walk"
+      },
+      {
+        "letter": "o",
+        "meaning": "road"
+      },
+      {
+        "letter": "p",
+        "meaning": "joy"
+      },
+      {
+        "letter": "s",
+        "meaning": "one"
+      },
+      {
+        "letter": "t",
+        "meaning": "little bird"
+      },
+      {
+        "letter": "tl",
+        "meaning": "word"
+      },
+      {
+        "letter": "ts",
+        "meaning": "shout"
+      },
+      {
+        "letter": "u",
+        "meaning": "cow"
+      },
+      {
+        "letter": "x",
+        "meaning": "flower"
+      },
+      {
+        "letter": "y",
+        "meaning": "three"
+      }
+    ],
+    "vowels": [
+      {
+        "title": "Vowels"
+      }
+    ],
+    "notes": [
+      "The ending -oa is also written -oua: kijtoa, notlaloua. Both are read alike.",
+      "Ki- before a consonant often sounds like j: nikpiya is heard, and sometimes written, nijpiya, as in the book's title (Nijpoua).",
+      "Two k together are written jk: ti + k + kua → tijkua «you eat it». The book writes them kk (xikkita).",
+      "At the end of some words i is heard as e: amoxtli and amoxtle, kuajli and kuajle.",
+      "The pronunciation is shown in brackets in the International Phonetic Alphabet (IPA)."
+    ]
+  },
+  "grammar": {
+    "intro": "A Nahuatl verb is built with prefixes and suffixes around the root: who does it, to whom, when and how many.",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          {
+            "slot": "Past",
+            "description": "o- marks the preterite.",
+            "example": "o-"
+          },
+          {
+            "slot": "Subject",
+            "description": "ni- I, ti- you or we, an- you all.",
+            "example": "ni-"
+          },
+          {
+            "slot": "Object",
+            "description": "ki- «it», tla- «something», nimo-/no- reflexive.",
+            "example": "k-"
+          },
+          {
+            "slot": "Verb",
+            "description": "The root.",
+            "example": "ita"
+          },
+          {
+            "slot": "Tense and plural",
+            "description": "-k preterite, -s future, -ya imperfect, -j / -kej plural.",
+            "example": "-k"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Subject, object and reflexive prefixes",
+        "description": "The 3rd person has no subject prefix. The 3rd-person reflexive is no-.",
+        "columns": [
+          "Person",
+          "Subject",
+          "Object",
+          "Reflexive"
+        ],
+        "rows": [
+          {
+            "label": "I",
+            "cells": [
+              "ni-",
+              "nech-",
+              "nimo-"
+            ]
+          },
+          {
+            "label": "you",
+            "cells": [
+              "ti-",
+              "mits-",
+              "timo-"
+            ]
+          },
+          {
+            "label": "he, she",
+            "cells": [
+              "—",
+              "ki-",
+              "no-"
+            ]
+          },
+          {
+            "label": "we",
+            "cells": [
+              "ti- … -j",
+              "tech-",
+              "tito-"
+            ]
+          },
+          {
+            "label": "you all",
+            "cells": [
+              "an- … -j",
+              "—",
+              "anmo-"
+            ]
+          },
+          {
+            "label": "they",
+            "cells": [
+              "— … -j",
+              "kin-",
+              "no-"
+            ]
+          }
+        ],
+        "note": "Ki- is k- after a vowel or before one: nikpiya, kita. Some speakers say in- for an-: inkinekij «you all want it»."
+      },
+      {
+        "type": "cards",
+        "title": "Four past-tense classes",
+        "description": "Each verb forms its past in one of four ways. All take o-.",
+        "items": [
+          {
+            "tag": "Class 1",
+            "name": "Adds -k",
+            "description": "Verbs with two consonants before the last vowel, and some short ones.",
+            "examples": [
+              {
+                "meaning": "he laughed"
+              },
+              {
+                "meaning": "he saw it"
+              }
+            ]
+          },
+          {
+            "tag": "Class 2",
+            "name": "Loses the final vowel",
+            "description": "The most common class.",
+            "examples": [
+              {
+                "meaning": "he went out"
+              },
+              {
+                "meaning": "he came back"
+              }
+            ]
+          },
+          {
+            "tag": "Class 3",
+            "name": "-ia, -oa → -j",
+            "description": "They lose the final a and add -j.",
+            "examples": [
+              {
+                "meaning": "he ran"
+              }
+            ]
+          },
+          {
+            "tag": "Class 4",
+            "name": "Adds -j",
+            "description": "A few verbs, like kua «eat».",
+            "examples": [
+              {
+                "meaning": "he ate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "The moods",
+        "description": "xi- gives orders; maka + future forbids; ma asks for the others.",
+        "items": [
+          {
+            "translation": "write!"
+          },
+          {
+            "translation": "help us!"
+          },
+          {
+            "translation": "don't write"
+          },
+          {
+            "translation": "may he see it"
+          }
+        ]
+      },
+      {
+        "type": "pairs",
+        "title": "Sentences from the readings",
+        "items": [
+          {
+            "translation": "I'm not afraid!"
+          },
+          {
+            "translation": "They ran and got to where the road ends."
+          },
+          {
+            "translation": "The dog laughed."
+          }
+        ]
+      }
+    ]
+  },
+  "conjugation": {
+    "persons": [
+      {
+        "id": "1",
+        "label": "1st person"
+      },
+      {
+        "id": "2",
+        "label": "2nd person"
+      },
+      {
+        "id": "3",
+        "label": "3rd person"
+      }
+    ],
+    "tenses": [
+      {
+        "id": "present",
+        "group": "Indicative",
+        "name": "Present",
+        "description": "What happens now or always. The plural takes -j."
+      },
+      {
+        "id": "imperfect",
+        "group": "Indicative",
+        "name": "Imperfect",
+        "description": "What used to happen (-ya; plural -yaj)."
+      },
+      {
+        "id": "preterite",
+        "group": "Indicative",
+        "name": "Preterite",
+        "description": "What already happened (o-; plural -kej)."
+      },
+      {
+        "id": "future",
+        "group": "Indicative",
+        "name": "Future",
+        "description": "What is going to happen (-s; plural -skej)."
+      },
+      {
+        "id": "conditional",
+        "group": "Moods",
+        "name": "Conditional",
+        "description": "What would happen (-skiya; plural -skiyaj)."
+      },
+      {
+        "id": "optative",
+        "group": "Moods",
+        "name": "Imperative and optative",
+        "description": "Orders with xi- for you and you all (plural -kan); wishes with ma for the others."
+      },
+      {
+        "id": "prohibitive",
+        "group": "Moods",
+        "name": "Prohibitive",
+        "description": "«Don't do it»: maka + future (maka titlajkuilos)."
+      },
+      {
+        "id": "neg-present",
+        "group": "Negative",
+        "name": "Present",
+        "description": "amo + present: amo nikmakasi «I'm not afraid»."
+      },
+      {
+        "id": "neg-preterite",
+        "group": "Negative",
+        "name": "Preterite",
+        "description": "amo + preterite."
+      },
+      {
+        "id": "neg-future",
+        "group": "Negative",
+        "name": "Future",
+        "description": "amo + future."
+      }
+    ],
+    "lexicon": [
+      {
+        "entry": "kipiya",
+        "meaning": "have it",
+        "es": "have it"
+      },
+      {
+        "entry": "tlachiua",
+        "meaning": "do, make",
+        "es": "do, make"
+      },
+      {
+        "entry": "kita",
+        "meaning": "see it",
+        "es": "see it"
+      },
+      {
+        "entry": "tlajtoa",
+        "meaning": "speak",
+        "es": "speak"
+      },
+      {
+        "entry": "kijtoa",
+        "meaning": "say it",
+        "es": "say it"
+      },
+      {
+        "entry": "tlakua",
+        "meaning": "eat",
+        "es": "eat"
+      },
+      {
+        "entry": "tlajkuiloua",
+        "meaning": "write",
+        "es": "write"
+      },
+      {
+        "entry": "kipoua",
+        "meaning": "read it",
+        "es": "read it"
+      },
+      {
+        "entry": "kimati",
+        "meaning": "know it",
+        "es": "know it"
+      },
+      {
+        "entry": "kineki",
+        "meaning": "want it",
+        "es": "want it"
+      },
+      {
+        "entry": "kimaka",
+        "meaning": "give it",
+        "es": "give it"
+      },
+      {
+        "entry": "kipaleuia",
+        "meaning": "help him",
+        "es": "help him"
+      },
+      {
+        "entry": "kinextia",
+        "meaning": "show it",
+        "es": "show it"
+      },
+      {
+        "entry": "kimakasi",
+        "meaning": "fear it",
+        "es": "fear it"
+      },
+      {
+        "entry": "notlaloua",
+        "meaning": "run",
+        "es": "run"
+      },
+      {
+        "entry": "nokuepa",
+        "meaning": "come back",
+        "es": "come back"
+      },
+      {
+        "entry": "noseuia",
+        "meaning": "rest",
+        "es": "rest"
+      },
+      {
+        "entry": "kochi",
+        "meaning": "sleep",
+        "es": "sleep"
+      },
+      {
+        "entry": "nemi",
+        "meaning": "walk",
+        "es": "walk"
+      },
+      {
+        "entry": "ajsi",
+        "meaning": "arrive",
+        "es": "arrive"
+      },
+      {
+        "entry": "paki",
+        "meaning": "be glad",
+        "es": "be glad"
+      },
+      {
+        "entry": "kuika",
+        "meaning": "sing",
+        "es": "sing"
+      },
+      {
+        "entry": "tsajtsi",
+        "meaning": "shout",
+        "es": "shout"
+      },
+      {
+        "entry": "uetska",
+        "meaning": "laugh",
+        "es": "laugh"
+      },
+      {
+        "entry": "uetsi",
+        "meaning": "fall",
+        "es": "fall"
+      },
+      {
+        "entry": "kisa",
+        "meaning": "go out",
+        "es": "go out"
+      },
+      {
+        "entry": "kalaki",
+        "meaning": "go in",
+        "es": "go in"
+      },
+      {
+        "entry": "tekiti",
+        "meaning": "work",
+        "es": "work"
+      }
+    ]
+  }
+}
