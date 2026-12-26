@@ -393,7 +393,7 @@ impl Site {
 <p class="lead">{lead}</p>
 {search}
 <p class="prueba"><span>{try_label}</span>{tries}</p>
-<p><a href="{about}">{about_label}</a></p>
+<a class="pill" href="{about}">{about_label} <span aria-hidden="true">→</span></a>
 </div></section>
 <section class="wrap explorar" id="explorar" aria-label="{results}">
 <div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}{start}</div>
@@ -420,7 +420,7 @@ impl Site {
             search = self.search_box(l, d, ""),
             try_label = l.t("Prueba con", "Try"),
             about = self.url(l, &format!("{}/{ABOUT}/", d.slug)),
-            about_label = h(l.of(&d.about["title"])),
+            about_label = l.t("Conoce el náhuatl y cómo lo escribimos", "About Nahuatl and how we write it"),
             results = l.t("Palabras", "Words"),
             list_label = l.t("Ver palabras en", "Show words in"),
             letters_label = l.t("Palabras por letra", "Words by letter"),
@@ -597,7 +597,7 @@ impl Site {
 
         // Each explanation is one click away, on the page about the language.
         let more = |anchor: &str, text: &str| {
-            format!(r##"<p class="caption"><a href="{}#{anchor}">{text}</a></p>"##, self.url(l, &format!("{}/{ABOUT}/", d.slug)))
+            format!(r##"<p><a class="chip" href="{}#{anchor}">{text} <span aria-hidden="true">→</span></a></p>"##, self.url(l, &format!("{}/{ABOUT}/", d.slug)))
         };
         let spellings = section("ortografias", l.t("Otras ortografías", "Other spellings"), &format!(
             "{}{}",

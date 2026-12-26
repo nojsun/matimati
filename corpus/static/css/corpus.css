@@ -185,6 +185,7 @@
 .ficha .ficha__segunda { font-size: 17px; }
 
 /* ---------- About the language ---------- */
+.dato .chip { gap: 6px; }
 .acerca .palabra__cabeza h1 { font-size: clamp(32px, 5vw, 48px); color: var(--serie-titulo); }
 .acerca .dato > h2 { font-size: 30px; }
 .acerca .dato > h3, .rama > h3 { font-size: 20px; margin-top: 12px; }
