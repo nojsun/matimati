@@ -46,8 +46,9 @@ The tables in `tools/` are plain text:
 
 - `palabras_clave.tsv`: headword, forms that belong to it, and how it is used
 - `palabras_clase.tsv`: words of the Mati Mati classes
-- `frases.tsv`: phrases, with their headwords and source
+- `frases.tsv`: phrases, with their headwords and source. Entries of several words in the source («kikua metstli») also become phrases of their words, never entries
 - `glosas_en.tsv`: English for each Spanish meaning (third column: the Spanish, corrected)
+- `molina.tsv`: Molina 1571, Nahuatl half: his spelling, headword, type, Spanish (today's spelling), English. A type `=word` only records that he has that word. Molina doesn't write the saltillo: `clasico.py` turns his spelling into Tlâjkuilolpamitl and puts it back in the roots it knows
 - `glosas_en_frases.tsv`: the same for whole phrases, where piece by piece would come out wrong (word order, «mango, cabo»)
 
 Then, in `tools/`:
@@ -58,8 +59,14 @@ python3 importar_ngu_nuz.py vocabulario.pdf > ngu_nuz.json
 python3 unir.py ngu_nuz.json missing.txt     # missing.txt lists meanings without English
 ```
 
+`importar_ncj.py` reads the North Puebla dictionary (Brockway, ILV, 2018). Its terms don't allow republishing without permission, so none of its data is here; use it only once ILV agrees.
+
 A new dictionary needs its own importer that writes the same JSON, and an entry in `sources.json`.
 
 ## Sources and licence
 
-The words come from Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English. **The data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**
+The words come from two dictionaries.
+
+Alonso de Molina, *Vocabulario en lengua mexicana y castellana* (Mexico, 1571), is in the public domain. So far it covers the simple words of the Nahuatl to Spanish half; still missing are many derived words (-liztli, -ni), expressions of several words, unclear readings and the Spanish to Nahuatl half.
+
+Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English. **The data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**

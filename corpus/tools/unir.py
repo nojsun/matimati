@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 CONJ = ROOT.parent / "coniugatio" / "data" / "languages"
 VERBS = {"vi", "vt", "vr"}
-ORDER = ["centro", "tlamacazapa", "guerrero", "bajio", "mecayapan"]
+ORDER = ["centro", "clasico", "tlamacazapa", "guerrero", "bajio", "mecayapan"]
 
 
 def table(name):
@@ -169,12 +169,13 @@ def load_vocabulary(d, raw):
             # Guerrero no-/n- for the reflexive, mo-/m- everywhere else.
             if len(heads) > 1 and head[0] == "n" and heads[-1][0] == "m" and g[-1]["variante"] == "tlamacazapa":
                 head = "m" + head[1:]
-            head = next((d.keyed[h] for h in heads if h in d.keyed), None) or central(head, r["pos"], hatted)
+            head = next((d.keyed[h] for h in heads if h in d.keyed), None) or central(head, next((i["pos"] for i in g if "pos" in i), r["pos"]), hatted)
             head = d.keyed.get(head, head)
             n = next((i["n"] for i in g if i["n"]), 0) or ("larga" if any(i["larga"] for i in g) else 0)
             if head in ("xiuitl", "kema"):
                 n = 0
-            k, e = d.entry(head, r["pos"], n)
+            pos = next((i["pos"] for i in g if "pos" in i), r["pos"])
+            k, e = d.entry(head, pos, n)
             for i in g:
                 add_form(e, hat_form(i["forma"], e["word"]), i["variante"], i["fuente"], "ngu-nuz", i["cabeza"] in d.possessed)
             strip = any(i["cabeza"] in d.possessed for i in g)
@@ -185,6 +186,60 @@ def load_vocabulary(d, raw):
             for o in keys:
                 if o != k and o not in d.entries[k]["see"]:
                     d.entries[k]["see"].append(o)
+
+
+# Words too common to file a phrase under, unless it has nothing else.
+SMALL = set("""ka san se ma mas on in amo ika sa de kej xe ye non nin nion no xok x maka para tla kemach ken pan ipan iuan ok
+    okse seki aman kine keman kampa kan ne itech niman uejka kuali kualli ueyi mochi chika uiliui miyek pero semi maski yeua sekan""".split())
+# Forms inside phrases that prefix cutting alone does not lead to their word.
+INSIDE = dict(p.split("=") for p in """
+chiua=tlachiua ajsis=ajsi insepan=sekan kajsitika=tlaajsi tlekaj=tlen kan=kanon kanion=kanon yokipoluilij=tlapolouilia
+nakaska=nakastli xueka=uejka ouejtikaj=ouijtikaj seidoj=chika totauan=tajtli xoxouik=xoxoktik tikaj=kenion kochij=kochi kich=kech
+xkaj=kuali kistij=kisa kaman=keman mouikaj=mouika tleko=tletl motlalojtikaj=motlaloa ke=kej tokaki=tlatoka
+""".split())
+
+
+def load_phrases(d):
+    """«kikua metstli» is a phrase, not a word: it goes under its words."""
+    phrases = [(k, e) for k, e in d.entries.items() if " " in e["word"]]
+    for k, _ in phrases:
+        del d.entries[k]
+    gone = {k for k, _ in phrases}
+    index = {}
+    for exact in (True, False):
+        for k, e in d.entries.items():
+            words = [e["word"]] if exact else [w for f in e["forms"] for w in [f["f"], *map(ortho.sep, f.get("as", []))]]
+            for w in words:
+                index.setdefault(ortho.plain(w), k)
+        for e in d.entries.values():
+            e["see"] = [s for s in e["see"] if s not in gone]
+
+    def find(token):
+        w = ortho.plain(INSIDE.get(token, token))
+        if w in index:
+            return index[w]
+        for p in ("xki", "x", "kin", "ki", "k", "ni", "ti", "no", "mo", "i", "te"):
+            rest = w.removeprefix(p)
+            for stem in (rest, rest.removesuffix("j")):
+                if rest != w and len(stem) > 2:
+                    for guess in ("tla" + stem, "mo" + stem, stem, stem + "tl", stem + "tli", stem + "li"):
+                        if guess in index:
+                            return index[guess]
+        return None
+
+    for _, e in phrases:
+        tokens = re.findall(r"[^\W\d_]+", e["word"].split("(")[0])
+        homes = [(t, find(t)) for t in tokens]
+        good = [k for t, k in homes if k and t not in SMALL] or [k for t, k in homes if k]
+        if not good:
+            print("phrase without a word:", e["word"])
+        phrase = {"nah": e["word"].split("(")[0].strip(), "es": "; ".join(s["es"] for s in e["senses"]),
+                  "en": "; ".join(s["en"] for s in e["senses"]), "ref": e["forms"][0]["ref"]}
+        for k in dict.fromkeys(good):
+            if phrase not in d.entries[k]["examples"]:
+                d.entries[k]["examples"].append(phrase)
+        if "-v" in sys.argv:
+            print(e["word"], "→", ", ".join(k[0] for k in dict.fromkeys(good)), "| missing:", [t for t, k in homes if not k])
 
 
 # Verbs of the conjugator whose headword is not simply their own form.
@@ -227,6 +282,83 @@ def load_conjugator(d):
                 add_senses(e, [{"es": v["meaning"], "en": en[form]}])
 
 
+def fold(w):
+    """The same word with or without its saltillo, double l, y-glide or fusion mark."""
+    w = ortho.plain(w).replace("j", "").replace("ll", "l").replace("iy", "i").replace("uy", "u")
+    return re.sub(r"([aeio])\1", r"\1", w).replace("mp", "np").replace("mm", "m")
+
+
+def content(text):
+    """The words of a gloss that carry its meaning, cut short so that endings do not matter."""
+    empty = "algo otro alguna cosa para with someone something make thing person that from into como ser estar the and por que una los las del poner hacer"
+    return {w[:5] for w in re.findall(r"\w{3,}", text.lower())} - {w[:5] for w in empty.split()}
+
+
+# Same letters, unrelated word: Molina's gets its own entry.
+APART = {("ajko", "perhaps"), ("ayotl", "turtle"), ("ayotl", "turtle, juice of crushed plants"), ("ika", "at some time, once"), ("ma", "fish, catch fish"),
+         ("tlachichi", "mend clothes or shoes"), ("tlakokolia", "hate someone"), ("pialli", "deposit, thing kept"),
+         ("tlakamiktia", "sacrifice people to the gods"), ("tlakoloa", "go somewhere by a roundabout way"), ("tlasojtli", "precious or expensive thing"),
+         ("tlatlakouia", "buy something for someone"), ("tlatlakouia", "do half of something"), ("xopilli", "toe")}
+# Same word although the glosses share nothing (Molina's headword → ours).
+SAME = dict(p.split("=") for p in """nejuatl=neuatl nepantla=nepantlaj xolopitli=xolopijtli xomatli=xomajtli chitatli=chitajtli
+ikxipepechtli=ikxipejpechtli tlatlajtlautia=tlatlatlautia tlatlajtlautilia=tlatlatlautilia tlapepena=tlapejpena tlapepentli=tlapejpentli
+tlamachtli=tlajmachtli tlatleuatsa=tlatliuatsa tlatotoma=tlatojtoma tlatotomilia=tlatojtomilia motataka=motajtaka tlatlatlalia=tlatlajtlalia
+auiaya=auiyaya tlaalpichia=tlalpichia""".split())
+
+
+def load_molina(d):
+    """Molina (1571): his words join ours where form and meaning agree; the most common form stays the headword."""
+    index = collections.defaultdict(list)
+    for k, e in d.entries.items():
+        for w in {fold(e["word"]), *(fold(f["f"]) for f in e["forms"])}:
+            index[w].append(k)
+
+    def home(head, pos, es, en):
+        verb = pos in VERBS
+        if (head, en) in APART:
+            return None
+        best, score = None, 0
+        for k in index.get(fold(head), []):
+            e = d.entries[k]
+            if k[1] != verb or pos in ("vt", "vr") and pos not in e["pos"]:
+                continue
+            same = ortho.plain(e["word"]) == ortho.plain(head)
+            # tla- + a stem in a- (ayekijtoa, «speak ill») is not the stem without it (yekijtoa, «praise»).
+            if head.startswith("tlaa") and e["word"][3:4] != "a" and head not in SAME:
+                continue
+            shared = len(content(es + " " + en) & content(" ".join(s["es"] + " " + s.get("en", "") for s in e["senses"])))
+            points = shared * 10 + (25 if same else 0) + (5 if SAME.get(head) == e["word"] else 0) - (k[2] != 0)
+            if points > score and (shared or points >= 4):
+                best, score = k, points
+        return best
+
+    old = set(d.entries)
+    homes = {}
+    for spelling, head, pos, es, en in table("molina.tsv"):
+        if pos.startswith("="):
+            ks = [k for k in old if k[0] == pos[1:]]
+            for k in sorted(ks, key=lambda k: str(k[2]))[:1]:
+                add_form(d.entries[k], head, "clasico", spelling, "molina")
+            continue
+        k = home(head, pos, es, en)
+        if not k:
+            verb = pos in VERBS
+            taken = any((head, verb, n) in old for n in (0, 1, 2, "larga"))
+            k, _ = d.entry(head, pos, "molina" if taken else 0)
+        e = d.entries[k]
+        if pos not in e["pos"] and not (k in old):
+            e["pos"].append(pos)
+        add_form(e, head, "clasico", spelling, "molina")
+        known = " ".join(s["es"] for s in e["senses"]), " ".join(s.get("en", "") for s in e["senses"])
+        if not (content(es) <= content(known[0]) or content(en) <= content(known[1])) or not e["senses"]:
+            e["senses"].append({"es": es, "en": en})
+        homes[(spelling, head, en)] = k
+    if "-v" in sys.argv:
+        for (spelling, head, en), k in homes.items():
+            if k in old and k[0] != head:
+                print("molina", spelling, head, "→", k[0], "|", en, "|", "/".join(s["es"] for s in d.entries[k]["senses"])[:60])
+
+
 # Words of the Mati Mati classes that the vocabulary does not have.
 CLASS_WORDS = "palabras_clase.tsv"
 
@@ -242,6 +374,8 @@ def main(path):
         old, e["senses"] = e["senses"], []
         add_senses(e, [{"es": es, "en": en}] + old)
 
+    load_molina(d)
+    load_phrases(d)
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()
     for k in sorted(d.entries, key=lambda k: (ortho.plain(k[0]), str(k[2]), not k[1])):
@@ -267,6 +401,8 @@ def main(path):
         if same[k[0]] > 1:       # homographs are told apart by a number
             count[k[0]] += 1
             e["n"] = count[k[0]]
+        # Whole sentences first.
+        e["examples"].sort(key=lambda x: x["ref"] == "ngu-nuz")
         e["see"] = [ids[s] for s in e["see"]][:8]
         e["forms"].sort(key=lambda f: ORDER.index(f["v"]))
         ack = ortho.ack(e["word"])

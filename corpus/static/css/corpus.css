@@ -57,7 +57,7 @@
 .resultados { border-top: 1px solid var(--line); }
 .resultados:empty { display: none; }
 .resultado {
-  display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr) auto; grid-template-rows: auto 1fr; gap: 2px 24px; align-items: baseline;
+  display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 1.5fr) minmax(0, 260px); grid-template-rows: auto 1fr; gap: 2px 24px; align-items: baseline;
   padding: 14px 12px; border-bottom: 1px solid var(--line); text-decoration: none;
 }
 .resultado:hover { background: var(--serie-fondo); }
@@ -67,11 +67,12 @@
 .resultado__cabeza sup, .palabra__cabeza sup { font: 600 0.55em var(--font-titulo); color: var(--muted); margin-left: 3px; }
 .resultado__cabeza sup { font-size: 14px; }
 .resultado__en { grid-column: 2; font-size: 15px; }
+.resultado__frase { grid-column: 2; font-size: 15px; }
+.resultado__frase .lang { font-size: 16px; }
 .resultado__dialectos { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 260px; }
 .resultado .tag { font-size: 12px; padding: 5px 9px; }
 .resultado:hover .tag { background: var(--surface); color: var(--ink); }
 .mas { max-width: none; text-align: center; }
-#destacadas { display: grid; gap: 16px; }
 
 .fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .ficha {
@@ -139,7 +140,7 @@
   .portada__caja.patron::before { display: none; }
   .palabra__cabeza.patron::before { opacity: 0.5; }
   .resultado { grid-template-columns: 1fr; grid-template-rows: none; }
-  .resultado__cabeza, .resultado__en, .resultado__dialectos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+  .resultado__cabeza, .resultado__en, .resultado__frase, .resultado__dialectos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
   .resultado__dialectos { margin-top: 6px; }
   .pares { grid-template-columns: 1fr; }
   .idiomas tbody td { font-size: 17px; }
@@ -178,3 +179,7 @@
 .dato details { display: block; }
 .dato summary { cursor: pointer; font-family: var(--font-titulo); font-weight: 600; font-size: 16px; color: var(--serie-texto); }
 .dato--dialectos details .macro { margin-top: 20px; }
+
+/* Cards that start from Spanish or English. */
+.ficha .ficha__primera { font-family: var(--font-titulo); font-weight: 600; font-size: 20px; line-height: 1.3; }
+.ficha .ficha__segunda { font-size: 17px; }

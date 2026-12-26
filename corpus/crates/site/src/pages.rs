@@ -219,7 +219,7 @@ impl Site {
 <header class="hud"><div class="wrap hud__bar">
 <a class="brand pill pill--panel" href="{home}"><span class="mati-logo logo" aria-hidden="true"></span><span>Corpus</span></a>
 <nav class="pill-group hud__nav" aria-label="{nav}"><ul>
-<li><a href="{nahuatl}"{at_nahuatl}>Náhuatl</a></li>
+<li><a href="{home}"{at_languages}>{languages_name}</a></li>
 <li><a href="{conjugator}">{conjugator_label}</a></li>
 <li><a href="{main_site}">Mati Mati</a></li>
 </ul></nav>
@@ -248,8 +248,8 @@ impl Site {
             title = h(&p.title),
             description = h(&p.description),
             home = self.url(l, ""),
-            nahuatl = self.url(l, "nahuatl/"),
-            at_nahuatl = here(p.path == "nahuatl/"),
+            languages_name = l.t("Lenguas", "Languages"),
+            at_languages = here(p.path.is_empty()),
             conjugator = self.mati(l.t("conjugator/", "conjugator/en/")),
             conjugator_label = l.t("Conjugador", "Conjugator"),
             nav = l.t("Principal", "Main"),
@@ -297,18 +297,19 @@ impl Site {
 <h1>Corpus</h1>
 <p class="lead">{}</p>
 </div>
-<ul class="lenguas">{cards}<li><div class="lengua lengua--pronto"><span class="lengua__nombre">Maya</span><strong>{}</strong><span class="caption">{}</span></div></li></ul>
+<ul class="lenguas">{cards}<li><div class="lengua lengua--pronto"><span class="lengua__nombre">{}</span><strong>{}</strong><span class="caption">{}</span></div></li></ul>
 </section>"#,
             l.t(
                 "Diccionarios en línea de lenguas indígenas: cada palabra con sus traducciones, sus dialectos, su uso y frases reales.",
                 "Online dictionaries of Indigenous languages: every word with its translations, dialects, use and real phrases."
             ),
+            l.t("Más lenguas", "More languages"),
             l.t("Más adelante", "Later on"),
-            l.t("Es la siguiente lengua que queremos sumar.", "The next language we want to add."),
+            l.t("Vamos a sumar maya y muchas otras.", "We will add Maya and many others."),
         );
         self.render(l, Page {
             title: l.t("Corpus · Diccionarios de Mati Mati", "Corpus · Mati Mati dictionaries").into(),
-            description: l.t("Diccionarios en línea de lenguas indígenas, empezando por el náhuatl.", "Online dictionaries of Indigenous languages, starting with Nahuatl.").into(),
+            description: l.t("Diccionarios en línea de lenguas indígenas, con sus dialectos, su uso y frases.", "Online dictionaries of Indigenous languages, with dialects, use and phrases.").into(),
             path: String::new(),
             body,
             script: false,
@@ -324,6 +325,7 @@ impl Site {
         let lists: String = [("", l.t("Náhuatl", "Nahuatl")), ("es", l.t("Español", "Spanish")), ("en", l.t("Inglés", "English"))]
             .map(|(id, name)| format!(r#"<button type="button" class="chip" data-lista="{id}" aria-pressed="{}">{name}</button>"#, id.is_empty()))
             .concat();
+        let start = format!(r#"<button type="button" class="chip" id="inicio" aria-pressed="false">{}</button>"#, l.t("Para empezar", "Start here"));
         // Only what the dictionary already has words for.
         let list = |key: &str| d.language[key].as_array().into_iter().flatten();
         let id = |v: &Value| v["id"].as_str().unwrap_or("").to_string();
@@ -345,10 +347,12 @@ impl Site {
             .filter_map(|w| d.entries.iter().find(|e| e.word == *w))
             .map(|e| {
                 format!(
-                    r#"<li><a class="ficha" href="{here}{}/"><span class="lang" lang="nah">{}</span><span>{}</span></a></li>"#,
+                    r#"<li><a class="ficha" href="{here}{}/"><span class="lang" lang="nah">{}</span><span data-es="{es}" data-en="{}">{}</span></a></li>"#,
                     e.id,
                     h(&e.word),
-                    h(meaning(l, &e.senses[0]))
+                    h(meaning(Locale::En, &e.senses[0])),
+                    h(meaning(l, &e.senses[0])),
+                    es = h(&e.senses[0].es),
                 )
             })
             .collect();
@@ -375,7 +379,7 @@ impl Site {
 <p class="prueba"><span>{try_label}</span>{tries}</p>
 </div></section>
 <section class="wrap explorar" id="explorar" aria-label="{results}">
-<div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}</div>
+<div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}{start}</div>
 <div class="letras" id="letras" role="group" aria-label="{letters_label}"></div>
 <div class="filtros">
 <label><span>{dictionary}</span><select id="diccionario"><option value="">{all}</option>{dictionaries}</select></label>
@@ -388,7 +392,7 @@ impl Site {
 <ul class="resultados" id="resultados"></ul>
 <p class="mas"><button type="button" class="pill pill--soft" id="mas" hidden>{more}</button></p>
 <noscript><p>{noscript}</p></noscript>
-<div id="destacadas"><h2>{featured_title}</h2><ul class="fichas">{featured}</ul></div>
+<ul class="fichas" id="destacadas">{featured}</ul>
 </section>
 <script type="application/json" id="config">{config}</script>"#,
             title = l.t("Diccionario náhuatl", "Nahuatl dictionary"),
@@ -413,7 +417,6 @@ impl Site {
             with_phrases = l.t("Solo con frases", "Only with phrases"),
             more = l.t("Ver más palabras", "Show more words"),
             noscript = l.t("El buscador necesita JavaScript.", "The search needs JavaScript."),
-            featured_title = l.t("Para empezar", "Start here"),
             config = config.to_string().replace("</", "<\\/"),
         );
         self.render(l, Page {
