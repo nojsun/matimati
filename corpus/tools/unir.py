@@ -215,7 +215,7 @@ def load_phrases(d):
             e["see"] = [s for s in e["see"] if s not in gone]
 
     def find(token):
-        w = ortho.plain(INSIDE.get(token, token))
+        w = ortho.plain(ortho.one_vowel(INSIDE.get(token, token)))
         if w in index:
             return index[w]
         for p in ("xki", "x", "kin", "ki", "k", "ni", "ti", "no", "mo", "i", "te"):
@@ -290,7 +290,7 @@ def fold(w):
 
 def content(text):
     """The words of a gloss that carry its meaning, cut short so that endings do not matter."""
-    empty = "algo otro alguna cosa para with someone something make thing person that from into como ser estar the and por que una los las del poner hacer"
+    empty = "algo otro alguna cosa para with someone something make thing person that from into como ser estar the and por que una los las del poner hacer out"
     return {w[:5] for w in re.findall(r"\w{3,}", text.lower())} - {w[:5] for w in empty.split()}
 
 
@@ -359,6 +359,63 @@ def load_molina(d):
                 print("molina", spelling, head, "→", k[0], "|", en, "|", "/".join(s["es"] for s in d.entries[k]["senses"])[:60])
 
 
+# The same word with and without its doubled vowel in the sources; the value is how it is written now.
+FUSED = dict(p.split("=") for p in """tlabonaroa=tlâbonaroa tlanako=tlânako tlanato=tlânato tlajkauia=tlâjkauia tlajania=tlâjania tlajxilia=tlâjxilia
+tlauichia=tlâuichia tlateokuitlauilli=tlateokuitlâuilli tlapolaktia=tlâpolaktia tlapolaktilia=tlâpolaktilia tlapolaktilli=tlâpolaktilli
+tlatekia=tlâtekia tlatekilli=tlâtekilli tlatepeuilia=tlâtepeuilia mokuatekia=mokuâtekia molochoa=môlochoa moya=môya
+nekalilistli=nêkalilistli istayotl=istâyotl""".split())
+# Written the same once the vowel is single, but another word.
+OTHER = {"aki", "amoxtli"}
+
+
+def written(head):
+    return FUSED.get(head) or ortho.one_vowel(head)
+
+
+def single_vowels(d):
+    """No repeated vowels: renames the entries and joins those that become the same word.
+    What each source writes stays in «as», so it can still be searched."""
+    new = {}
+    for k in list(d.entries):
+        head = written(k[0])
+        if head == k[0]:
+            continue
+        e = d.entries.pop(k)
+        e["word"] = head
+        to = (head, *k[1:])
+        if k[2] == 0 and to in d.entries and k[0] not in FUSED:
+            if head in OTHER:
+                to = (head, k[1], "vocal")
+        while to in d.entries and k[2] != 0:
+            to = (head, k[1], f"{to[2]}b")
+        new[k] = to
+        if to not in d.entries:
+            d.entries[to] = e
+            continue
+        o = d.entries[to]
+        o["pos"] += [p for p in e["pos"] if p not in o["pos"]]
+        for f in e["forms"]:
+            for source in f.get("as", [None]):
+                add_form(o, f["f"], f["v"], source, f["ref"], f.get("poss", False))
+        for x in e["senses"]:
+            if not content(x["es"]) <= content(" ".join(y["es"] for y in o["senses"])):
+                o["senses"].append(x)
+        o["examples"] += e["examples"]
+        o["see"] += e["see"]
+        if "-v" in sys.argv:
+            print("joined", k[0], "→", head, "|", "/".join(y["en"] for y in o["senses"])[:90])
+    for k, e in d.entries.items():
+        e["see"] = [s for s in dict.fromkeys(new.get(s, s) for s in e["see"]) if s != k]
+        for f in e["forms"]:
+            if ortho.one_vowel(f["f"]) != f["f"]:
+                f.setdefault("as", [f["f"]])
+                f["f"] = ortho.one_vowel(f["f"])
+        forms, e["forms"] = e["forms"], []
+        for f in forms:
+            for source in f.get("as", [None]):
+                add_form(e, f["f"], f["v"], source, f["ref"], f.get("poss", False))
+
+
 # Words of the Mati Mati classes that the vocabulary does not have.
 CLASS_WORDS = "palabras_clase.tsv"
 
@@ -375,6 +432,7 @@ def main(path):
         add_senses(e, [{"es": es, "en": en}] + old)
 
     load_molina(d)
+    single_vowels(d)
     load_phrases(d)
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()
@@ -389,11 +447,11 @@ def main(path):
     phrases = [*table("frases.tsv"), *((nah, es, en, heads, "molina") for _, nah, es, en, heads in table("molina_frases.tsv"))]
     for nah, es, en, heads, src in phrases:
         for h in heads.split(","):
-            ks = by_head.get(h)
+            ks = by_head.get(written(h))
             if not ks:
                 lost.append(h)
                 continue
-            d.entries[sorted(ks, key=lambda k: str(k[2]))[0]]["examples"].append({"nah": nah, "es": es, "en": en, "ref": src})
+            d.entries[sorted(ks, key=lambda k: str(k[2]))[0]]["examples"].append({"nah": ortho.one_vowel(nah), "es": es, "en": en, "ref": src})
 
     out, count = collections.defaultdict(list), collections.Counter()
     for k in sorted(ids, key=lambda k: (len(ids[k]), ids[k])):

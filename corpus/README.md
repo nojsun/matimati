@@ -18,6 +18,7 @@ The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish an
 - The headword is the **most common form** (kuauitl, not kojtli).
 - **Transitive verbs** are cited with tla- (kikua → tlakua). Intransitive verbs keep their form, reflexive ones take mo-.
 - A circumflex marks a vowel that absorbed another one: tla + ijkuiloa → tlâjkuiloa.
+- **No vowel is written twice**, in words or phrases. Inside one piece of a word it is a single vowel (Molina's aacini → asini); where two pieces meet with the same vowel it takes the circumflex (a + altia → âltia, te + ejekatl → têjekatl). `one_vowel` in `tools/ortho.py` does this, and `unir.py` then joins the entries that become the same word. The source's own spelling stays under «other spellings» and in the search.
 
 ## Folders
 
@@ -48,7 +49,7 @@ The tables in `tools/` are plain text:
 - `palabras_clase.tsv`: words of the Mati Mati classes
 - `frases.tsv`: phrases, with their headwords and source. Entries of several words in the source («kikua metstli») also become phrases of their words, never entries
 - `glosas_en.tsv`: English for each Spanish meaning (third column: the Spanish, corrected)
-- `molina.tsv`: Molina 1571: his spelling, headword, type, Spanish (today's spelling), English. A type `=word` only records that he has that word. Molina doesn't write the saltillo: `clasico.py` turns his spelling into Tlâjkuilolpamitl and puts it back in the roots it knows
+- `molina.tsv`: Molina 1571: his spelling, headword, type, Spanish (today's spelling), English (all the meanings the Spanish has). A type `=word` only records that he has that word. Molina doesn't write the saltillo: `clasico.py` turns his spelling into Tlâjkuilolpamitl and puts it back in the roots it knows
 - `molina_frases.tsv`: Molina's expressions of several words, as phrases: his spelling, Nahuatl, Spanish, English, headwords they go under
 - `glosas_en_frases.tsv`: the same for whole phrases, where piece by piece would come out wrong (word order, «mango, cabo»)
 
