@@ -13,7 +13,7 @@
   flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); outline: none;
   font: 700 20px/1.2 var(--font-cuerpo); padding: 10px 8px 10px 20px;
 }
-.buscador input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
+.buscador input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; text-overflow: ellipsis; }
 .buscador .pill { box-shadow: none; min-height: 48px; }
 .buscador svg { width: 20px; height: 20px; }
 .buscador--corto { flex: 1; min-width: 0; max-width: 420px; margin-left: auto; box-shadow: none; padding: 4px; }
@@ -24,7 +24,7 @@
 /* ---------- Top of the dictionary ---------- */
 .portada { padding-top: 24px; }
 .portada__caja {
-  display: grid; gap: 16px; justify-items: start; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; overflow: hidden;
   border-radius: var(--r-lg); padding: clamp(28px, 6vw, 64px);
 }
 .portada__caja h1 { color: var(--serie-titulo); }
@@ -37,10 +37,12 @@
   mask-size: 40px 40px, 100% 100%; mask-repeat: repeat, no-repeat; mask-composite: intersect;
 }
 .portada .buscador { width: min(720px, 100%); }
+/* A long button wraps on a phone instead of stretching the box. */
+.portada__caja > .pill { max-width: 100%; white-space: normal; }
 .prueba { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 /* ---------- Letters, filters and results ---------- */
-.explorar { padding-top: 32px; display: grid; gap: 20px; }
+.explorar { padding-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .letras { display: flex; flex-wrap: wrap; gap: 6px; }
 .letras .chip { min-width: 38px; padding-inline: 8px; justify-content: center; }
 .filtros { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
@@ -148,13 +150,18 @@
   .pares { grid-template-columns: 1fr; }
   .idiomas tbody td { font-size: 17px; }
   .portada .buscador .pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .portada .buscador input { font-size: 17px; }
+  .portada .buscador input { font-size: 16px; padding-inline: 14px 0; }
+  .portada .buscador .pill { padding-inline: 14px; }
 }
 @media (max-width: 520px) { 
   /* The name stays next to a smaller logo, all in one row. */
   .hud .brand { gap: 7px; }
   .hud .brand .logo { display: inline-block; width: 26px; height: 26px; }
   .hud .brand span:not(.logo) { display: inline; font-size: 17px; } .hud .brand.pill { padding: 6px 11px 6px 9px; }
+}
+/* On the narrowest phones the heart leaves, so the header keeps to two rows. */
+@media (max-width: 385px) {
+  .hud .pill--kofi::before { content: none; }
 }
 
 /* ---------- Spanish or English words first ---------- */
