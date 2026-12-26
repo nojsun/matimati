@@ -18,6 +18,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::circumflex::{absorb_weak, join, join_equal};
 use crate::conjugate::{Error, Options, Person, Result as Conjugated, Row, Table};
 use crate::spanish;
 
@@ -334,10 +335,10 @@ fn build(verb: &Verb, form: Form, person: &str, plural: bool) -> Option<String> 
         let core = format!("{stem}{}", if plural { &pl } else { &sg });
         let (object, core) = match verb.object {
             Object::None => (String::new(), core),
-            // ki- keeps its i before a weak verb (nikijlij «le dije»); it is k-
-            // before a vowel (nikita) and after the subject's vowel
-            // (nikchiuas, tikmati); k + k is written jk (nijkua).
-            Object::Ki if verb.weak => ("ki".to_string(), core.strip_prefix('i').unwrap_or(&core).to_string()),
+            // ki- fuses with an i (nikîjlij «le dije», nikîta); it is k- before
+            // another vowel and after the subject's vowel (nikchiuas,
+            // tikmati); k + k is written jk (nijkua).
+            Object::Ki if core.starts_with('i') => (String::new(), join("ki", &core)),
             Object::Ki => {
                 let after_vowel = subj.ends_with(is_vowel);
                 let before_vowel = core.starts_with(is_vowel);
@@ -348,13 +349,13 @@ fn build(verb: &Verb, form: Form, person: &str, plural: bool) -> Option<String> 
                 // A weak i is absorbed by the prefix vowel, which takes the
                 // circumflex: ta + ijtoua → tâjtoua.
                 if verb.weak {
-                    (String::new(), crate::circumflex::absorb_weak(p, &core))
+                    (String::new(), absorb_weak(p, &core))
                 } else {
                     (p.to_string(), core)
                 }
             }
         };
-        let body = format!("{object}{core}");
+        let body = join_equal(&object, &core);
         rest_starts_with_vowel = body.starts_with(is_vowel);
         body
     };
@@ -364,7 +365,7 @@ fn build(verb: &Verb, form: Form, person: &str, plural: bool) -> Option<String> 
         subj = "am".into();
     }
     // Two k together are written jk: ni + k + kua → nijkua «lo como».
-    let word = crate::circumflex::join(&subj, &body).replace("kk", "jk");
+    let word = join(&subj, &body).replace("kk", "jk");
     // ma is written apart: ma kita «que lo vea» (xi- is a prefix: xikita).
     Some(if imperative && !second { format!("ma {word}") } else { word })
 }
@@ -575,15 +576,15 @@ mod tests {
         // Before a vowel: nasi, tasi, amasij.
         assert_eq!(forms("asi", "present", 0).0, "nâsi");
         assert_eq!(forms("asi", "present", 2), ("tâsi".into(), Some("amasij".into())));
-        // ki-: kita, nikita, tikmati, nikchiua; reflexive mo- for everyone.
-        assert_eq!(forms("kita", "present", 0).0, "nikita");
+        // ki-: nikîta, tikmati, nikchiua; reflexive mo- for everyone.
+        assert_eq!(forms("kita", "present", 0).0, "nikîta");
         assert_eq!(forms("kimati", "present", 2).0, "tikmati");
         assert_eq!(forms("kichiua", "future", 0).0, "nikchiuas");
         assert_eq!(forms("motalia", "present", 0).0, "nimotalia");
         assert_eq!(forms("motalia", "present", 2).1.unwrap(), "anmotaliaj");
-        // A weak verb keeps ki-: nikijlia; ta + ijtoua → tajtoua.
-        assert_eq!(forms("kijtoua", "present", 3).0, "kijtoua");
-        assert_eq!(forms("kijtoua", "present", 0).0, "nikijtoua");
+        // ki + ijtoua → kîjtoua.
+        assert_eq!(forms("kijtoua", "present", 3).0, "kîjtoua");
+        assert_eq!(forms("kijtoua", "present", 0).0, "nikîjtoua");
     }
 
     /// Irregular preterites (§18). The k softened to g is written k.
@@ -605,29 +606,29 @@ mod tests {
     /// Directional, imperative and desiderative (§11–12).
     #[test]
     fn moods_and_directions() {
-        assert_eq!(third("kita", "going"), ("kitati".into(), "kitatij".into()));
-        assert_eq!(third("kita", "coming"), ("kitaki".into(), "kitakij".into()));
+        assert_eq!(third("kita", "going"), ("kîtati".into(), "kîtatij".into()));
+        assert_eq!(third("kita", "coming"), ("kîtaki".into(), "kîtakij".into()));
         assert_eq!(third("maltia", "came_back").0, "maltikoya");
-        assert_eq!(forms("kita", "imperative", 2), ("xikita".into(), Some("xikitakan".into())));
-        assert_eq!(forms("kita", "imperative", 3).0, "ma kita");
-        assert_eq!(forms("kita", "imperative", 0), ("ma nikita".into(), Some("ma tikitakan".into())));
+        assert_eq!(forms("kita", "imperative", 2), ("xikîta".into(), Some("xikîtakan".into())));
+        assert_eq!(forms("kita", "imperative", 3).0, "ma kîta");
+        assert_eq!(forms("kita", "imperative", 0), ("ma nikîta".into(), Some("ma tikîtakan".into())));
         assert_eq!(forms("motalia", "imperative", 2).0, "ximotali");
         assert_eq!(forms("temoua", "imperative", 2).0, "xitemo");
-        assert_eq!(third("kita", "desiderative").0, "kitasneki");
+        assert_eq!(third("kita", "desiderative").0, "kîtasneki");
         assert_eq!(third("kimati", "desiderative").0, "kimatisneki");
-        assert_eq!(third("kilpia", "desiderative").0, "kilpijneki");
+        assert_eq!(third("kilpia", "desiderative").0, "kîlpijneki");
         assert_eq!(third("tâjtoua", "desiderative").0, "tâjtojneki");
         assert_eq!(third("takua", "desiderative").0, "takuajneki");
     }
 
     #[test]
     fn negation() {
-        assert_eq!(forms("kita", "neg-preterite", 0).0, "anikitaj");
+        assert_eq!(forms("kita", "neg-preterite", 0).0, "anikîtaj");
         assert_eq!(third("kipia", "neg-present").0, "akipia");
         assert_eq!(third("tâjtoua", "neg-preterite").0, "atâjtoj");
         assert_eq!(third("asi", "neg-present").0, "ayaj asi");
-        assert_eq!(forms("kita", "neg-imperative", 2).0, "amo xikita");
-        assert_eq!(forms("kita", "neg-imperative", 3).0, "ma amo kita");
+        assert_eq!(forms("kita", "neg-imperative", 2).0, "amo xikîta");
+        assert_eq!(forms("kita", "neg-imperative", 3).0, "ma amo kîta");
     }
 
     #[test]

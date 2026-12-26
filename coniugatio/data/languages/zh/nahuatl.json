@@ -110,7 +110,7 @@
       }
     ],
     "notes": [
-      "抑扬符不改变读音：它表示构词时这个元音吸收了另一个元音。No + iknitl → nôkniu「我的兄弟」；tla + ijtoa → tlâjtoa「说话」。",
+      "抑扬符不改变读音：它表示构词时这个元音吸收了另一个元音。No + iknitl → nôkniu「我的兄弟」；tla + ijtoa → tlâjtoa「说话」；ki + itta → kîtta「他/她看见它」。同一个元音从不连写两次。",
       "u 总是辅音，读作 w：uakax，siuatl。ku 读作 [kʷ]：kualli「好」。",
       "长元音不写出来。",
       "方括号中是国际音标（IPA）标注的发音。"
@@ -224,7 +224,7 @@
       },
       {
         "title": "合并的元音",
-        "description": "以元音结尾的前缀遇到以 i 开头的动词时，i 消失，另一个元音加上抑扬符。",
+        "description": "以元音结尾的前缀遇到以 i 开头的动词时，i 消失，另一个元音加上抑扬符，即使它也是 i。同一个元音从不连写两次。",
         "items": [
           {
             "translation": "说话"
@@ -234,6 +234,9 @@
           },
           {
             "translation": "再见"
+          },
+          {
+            "translation": "他/她看见它"
           },
           {
             "translation": "我的兄弟"

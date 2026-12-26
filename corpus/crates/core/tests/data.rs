@@ -77,6 +77,20 @@ fn no_word_is_repeated() {
     }
 }
 
+/// A doubled vowel is written once, or with the circumflex where two pieces meet (tla + ana → tlâna).
+#[test]
+fn no_vowel_is_written_twice() {
+    let doubled = |w: &str| {
+        let w: Vec<char> = corpus_core::spelling::fold(w).chars().collect();
+        w.windows(2).any(|p| p[0] == p[1] && "aeiou".contains(p[0]))
+    };
+    for e in entries() {
+        assert!(!doubled(&e.word), "{}", e.word);
+        e.forms.iter().for_each(|f| assert!(!doubled(&f.f), "{} in {}", f.f, e.word));
+        e.examples.iter().for_each(|x| assert!(!doubled(&x.nah), "{} in {}", x.nah, e.word));
+    }
+}
+
 /// Only transitive verbs are cited with tla- (instead of ki- or k-).
 #[test]
 fn verbs_are_cited_without_ki() {

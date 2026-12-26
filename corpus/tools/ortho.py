@@ -59,6 +59,48 @@ def reflexive(prefix, stem):
     return prefix + stem
 
 
+# A doubled vowel inside one stem (reduplication included): it is written once.
+ONE_STEM = [(re.compile(a), b) for a, b in (l.split() for l in r"""
+\buu ou
+ouu ou
+uuej uej
+tlaaai\b tlaai
+\b([aeo])\1 \1
+\byee ye
+\b(mo|ne|te|tla|motla)aa \1a
+\b(mo|ne|te|tla|motla)oo(?=[ml]) \1o
+\bneii nei
+ooo oo
+aaa aa
+eee ee
+\baoo ao
+chikoo chiko
+chikuee chikue
+kochaa kocha
+tenaa tena
+chichiualaa chichiuala
+omaa oma
+""".strip().splitlines())]
+DOUBLE = re.compile(r"([aeioâêîô])([aeioâêîô])")
+
+# ki-, ni-, ti- before a verb that starts with i (ijtoa, itta, its-, ixkaua,
+# ijtlakoa, ijkak): the i- is only written once, so it has to be told here.
+KI = re.compile(r"\b((?:o|ni|oni|ti|oti)?k)i(?=jto|tta|tti|ta\b|tsti|xkau|jtlako)|\b([nt])i(?=jkak\b|tstiui\b)", re.I)
+
+
+def one_vowel(text):
+    """No vowel is written twice. Two pieces of a word that meet in the same
+    vowel take the circumflex (tla + ana → tlâna, a + altia → âltia); inside
+    a stem the vowel is written once (aasini → asini).
+    ki- fuses the same way with a verb in i-: ki + ijtoa → kîjtoa."""
+    text = KI.sub(lambda m: (m[1] or m[2]) + "î", text)
+    if not re.search(r"aa|ee|ii|oo|uu", plain(text)):
+        return text
+    for pattern, by in ONE_STEM:
+        text = pattern.sub(by, text)
+    return DOUBLE.sub(lambda m: plain(m[1]).translate(HAT) if plain(m[1]) == plain(m[2]) else m[0], text)
+
+
 def ack(word):
     """The Andrews-Campbell-Karttunen spelling, without vowel length."""
     s = plain(word)
@@ -105,4 +147,8 @@ if __name__ == "__main__":
         assert ack(w) == a, (w, ack(w))
     for w, a in {"kuauitl": "kwawitl", "tlâjtoa": "tlahtoa", "neuktli": "newktli", "kalli": "kalli"}.items():
         assert inali(w) == a, (w, inali(w))
+    for w, one in {"aasini": "asini", "tlaana": "tlâna", "tlaaaxixa": "tlâxixa", "tlaajsi": "tlâjsi", "mooloa": "môloa", "moaaltia": "moaltia",
+                   "teejekatl": "têjekatl", "kuikaamatl": "kuikâmatl", "chichikoome": "chichikome", "siuatl": "siuatl",
+                   "okijtoj": "okîjtoj", "nikitta": "nikîtta", "kita": "kîta", "kitemoa": "kitemoa"}.items():
+        assert one_vowel(w) == one, (w, one_vowel(w))
     print("ok")

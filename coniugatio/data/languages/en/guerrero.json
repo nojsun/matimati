@@ -5,7 +5,7 @@
   "summary": "Nahuatl of the lower Montaña of Guerrero, the variant closest to the one we teach in class. Its speakers call it nauatl or maseualtlajtoli. Its 3rd-person reflexive is no-: notlaloua «he runs».",
   "conjugator": {
     "label": "Verb",
-    "hint": "Type the verb as in the dictionary, with its object: tlachiua «do», tlapiya «have», kochi «sleep», notlaloua «run». If you type ki- (kipiya, kijtoa), it is conjugated with «it».",
+    "hint": "Type the verb as in the dictionary, with its object: tlachiua «do», tlapiya «have», kochi «sleep», notlaloua «run». If you type ki- (kipiya, kîjtoa), it is conjugated with «it».",
     "own": {
       "hint": "Type the root of any verb, its meaning in English and whether it takes an object. We conjugate it with the rules of Guerrero Nahuatl.",
       "label": "Verb root",
@@ -38,10 +38,10 @@
   "about": [
     "Guerrero Nahuatl is spoken in the Montaña and the centre of the state. This page follows the lower Montaña variant, the one in the readings of the book Nijpoua iuan nitlajkuiloua nauatl (2024).",
     "It is the variant closest to the one we teach in the Mati Mati classes, and many of our readings come from it.",
-    "Its verb is much like the central one: the past takes o- and has four classes (okitak «he saw it», okis «he went out», onotlaloj «he ran», otlakuaj «he ate»). What changes most is the reflexive: nimo-, timo- and tito-, but no- for the 3rd person."
+    "Its verb is much like the central one: the past takes o- and has four classes (okîtak «he saw it», okis «he went out», onotlaloj «he ran», otlakuaj «he ate»). What changes most is the reflexive: nimo-, timo- and tito-, but no- for the 3rd person."
   ],
   "orthography": {
-    "intro": "We use Tlajkuilolpamitl, the SEP spelling: 4 vowels and 14 consonants. j is the saltillo and u sounds like w. The circumflex (â, ê, î, ô) marks a vowel that absorbed another where two pieces of the word meet: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. When both vowels are the same it is not marked: ki + ijtoa → kijtoa.",
+    "intro": "We use Tlajkuilolpamitl, the SEP spelling: 4 vowels and 14 consonants. j is the saltillo and u sounds like w. The circumflex (â, ê, î, ô) marks a vowel that absorbed another where two pieces of the word meet: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. The same goes for two equal vowels: ki + ijtoa → kîjtoa. A vowel is never written twice.",
     "letters": [
       {
         "letter": "a",
@@ -122,7 +122,7 @@
       }
     ],
     "notes": [
-      "The ending -oa is also written -oua: kijtoa, notlaloua. Both are read alike.",
+      "The ending -oa is also written -oua: kîjtoa, notlaloua. Both are read alike.",
       "Ki- before a consonant often sounds like j: nikpiya is heard, and sometimes written, nijpiya, as in the book's title (Nijpoua).",
       "Two k together are written jk: ti + k + kua → tijkua «you eat it». The book writes them kk (xikkita).",
       "At the end of some words i is heard as e: amoxtli and amoxtle, kuajli and kuajle.",
@@ -222,7 +222,7 @@
             ]
           }
         ],
-        "note": "Ki- is k- after a vowel or before one: nikpiya, kita. Some speakers say in- for an-: inkinekij «you all want it»."
+        "note": "Ki- is k- after a vowel (nikpiya) and fuses with an i: ki + ita → kîta. Some speakers say in- for an-: inkinekij «you all want it»."
       },
       {
         "type": "cards",

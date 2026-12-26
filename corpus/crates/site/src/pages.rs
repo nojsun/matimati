@@ -14,6 +14,10 @@ const INSTAGRAM: &str = "https://www.instagram.com/matidemati";
 /// macro-dialects instead of listing every sub-dialect first.
 const WIDESPREAD: usize = 3;
 
+/// The page about the language, beside its words. No word can take this
+/// name: Nahuatl is written without c.
+pub const ABOUT: &str = "acerca";
+
 #[derive(Clone, Copy, PartialEq)]
 pub enum Locale {
     Es,
@@ -64,6 +68,8 @@ pub struct Dictionary {
     pub entries: Vec<Entry>,
     language: Value,
     sources: Value,
+    /// The language, its spelling and its dialects, explained.
+    about: Value,
     by_id: HashMap<String, usize>,
     /// The conjugator of each dialect that has one: dialect, page, engine.
     conjugators: Vec<(String, String, Engine)>,
@@ -74,7 +80,14 @@ fn find<'a>(list: &'a Value, id: &str) -> &'a Value {
 }
 
 impl Dictionary {
-    pub fn new(slug: &str, entries: Vec<Entry>, language: Value, sources: Value, verbs: &Path) -> Result<Self, String> {
+    pub fn new(
+        slug: &str,
+        entries: Vec<Entry>,
+        language: Value,
+        sources: Value,
+        about: Value,
+        verbs: &Path,
+    ) -> Result<Self, String> {
         let mut conjugators = Vec::new();
         for v in language["variants"].as_array().into_iter().flatten() {
             if let Some(page) = v["conjugator"].as_str() {
@@ -85,8 +98,11 @@ impl Dictionary {
                 conjugators.push((v["id"].as_str().unwrap_or("").to_string(), page.to_string(), engine));
             }
         }
-        let by_id = entries.iter().enumerate().map(|(i, e)| (e.id.clone(), i)).collect();
-        Ok(Dictionary { slug: slug.into(), entries, language, sources, by_id, conjugators })
+        let by_id: HashMap<String, usize> = entries.iter().enumerate().map(|(i, e)| (e.id.clone(), i)).collect();
+        if by_id.contains_key(ABOUT) {
+            return Err(format!("a word is called {ABOUT}, like the page about the language"));
+        }
+        Ok(Dictionary { slug: slug.into(), entries, language, sources, about, by_id, conjugators })
     }
 
     fn get(&self, id: &str) -> Option<&Entry> {
@@ -377,6 +393,7 @@ impl Site {
 <p class="lead">{lead}</p>
 {search}
 <p class="prueba"><span>{try_label}</span>{tries}</p>
+<p><a href="{about}">{about_label}</a></p>
 </div></section>
 <section class="wrap explorar" id="explorar" aria-label="{results}">
 <div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}{start}</div>
@@ -402,6 +419,8 @@ impl Site {
             ),
             search = self.search_box(l, d, ""),
             try_label = l.t("Prueba con", "Try"),
+            about = self.url(l, &format!("{}/{ABOUT}/", d.slug)),
+            about_label = h(l.of(&d.about["title"])),
             results = l.t("Palabras", "Words"),
             list_label = l.t("Ver palabras en", "Show words in"),
             letters_label = l.t("Palabras por letra", "Words by letter"),
@@ -430,6 +449,117 @@ impl Site {
             script: true,
             dictionary: Some(d),
         })
+    }
+
+    /// What the language is, how we write it and how we group its dialects.
+    pub fn about(&self, l: Locale, d: &Dictionary) -> String {
+        let code = d.language["code"].as_str().unwrap_or("");
+        let list = |v: &'_ Value| v.as_array().cloned().unwrap_or_default();
+        let mut index = String::new();
+        let mut sections = String::new();
+        for s in list(&d.about["sections"]) {
+            let (id, title) = (s["id"].as_str().unwrap_or(""), h(l.of(&s["title"])));
+            let _ = write!(index, r##"<a class="chip" href="#{id}">{title}</a>"##);
+            let mut inner = String::new();
+            for b in list(&s["blocks"]) {
+                if b["p"].is_object() {
+                    let _ = write!(inner, "<p>{}</p>", h(l.of(&b["p"])));
+                } else if b["h"].is_object() {
+                    let _ = write!(inner, "<h3>{}</h3>", h(l.of(&b["h"])));
+                } else if b["list"].is_object() {
+                    let items: String = words(&b["list"][l.code()]).iter().map(|t| format!("<li>{}</li>", h(t))).collect();
+                    let _ = write!(inner, "<ul>{items}</ul>");
+                } else if b["words"].is_array() {
+                    // Each word leads to its page, when it has one.
+                    let items: String = list(&b["words"])
+                        .iter()
+                        .map(|w| {
+                            let word = w["word"].as_str().unwrap_or("");
+                            let text = format!(r#"<span class="lang" lang="{code}">{}</span><span>{}</span>"#, h(word), h(l.of(w)));
+                            match d.entries.iter().find(|e| e.word == word) {
+                                Some(e) => format!(r#"<li><a class="ficha" href="{}">{text}</a></li>"#, self.url(l, &format!("{}/{}/", d.slug, e.id))),
+                                None => format!(r#"<li><div class="ficha">{text}</div></li>"#),
+                            }
+                        })
+                        .collect();
+                    let _ = write!(inner, r#"<ul class="fichas">{items}</ul>"#);
+                } else if b["table"].is_object() {
+                    let t = &b["table"];
+                    let nahuatl: Vec<usize> = list(&t["nahuatl"]).iter().filter_map(|n| n.as_u64()).map(|n| n as usize).collect();
+                    let head: String = words(&t["head"][l.code()]).iter().map(|c| format!(r#"<th scope="col">{}</th>"#, h(c))).collect();
+                    let rows: String = list(&t["rows"])
+                        .iter()
+                        .map(|r| {
+                            let cells: String = words(&r[l.code()])
+                                .iter()
+                                .enumerate()
+                                .map(|(i, c)| if nahuatl.contains(&i) { format!("<td><strong>{}</strong></td>", h(c)) } else { format!("<td>{}</td>", h(c)) })
+                                .collect();
+                            format!("<tr>{cells}</tr>")
+                        })
+                        .collect();
+                    let _ = write!(inner, r#"<div class="tabla"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"#);
+                } else if b["macrodialects"] == true {
+                    inner += &self.macrodialects(l, d);
+                }
+            }
+            let _ = write!(sections, r#"<section class="dato" aria-labelledby="{id}"><h2 id="{id}">{title}</h2>{inner}</section>"#);
+        }
+        let title = l.of(&d.about["title"]);
+        let lead = l.of(&d.about["lead"]);
+        let body = format!(
+            r#"<div class="wrap wrap--palabra">
+<nav class="regreso" aria-label="{crumbs}"><a class="chip chip--soft" href="{back}">← {back_label}</a>{search}</nav>
+<article class="palabra acerca">
+<header class="palabra__cabeza patron"><h1>{title}</h1><p class="lead">{lead}</p></header>
+<nav class="prueba" aria-label="{contents}">{index}</nav>
+{sections}
+<footer class="palabra__pie caption"><p>{sources}</p></footer>
+</article>
+</div>"#,
+            crumbs = l.t("Volver y buscar", "Back and search"),
+            back = self.url(l, &format!("{}/", d.slug)),
+            back_label = l.t("Diccionario", "Dictionary"),
+            search = self.search_box(l, d, "buscador--corto"),
+            contents = l.t("En esta página", "On this page"),
+            title = h(title),
+            lead = h(lead),
+            sources = l.t(
+                "Fuentes: curso «Sun Central Nahuatl» de Mati Mati; INEGI, Censo de Población y Vivienda 2020; INALI, Catálogo de las lenguas indígenas nacionales; ISO 639-3.",
+                "Sources: Mati Mati's \"Sun Central Nahuatl\" course; INEGI, 2020 census; INALI, Catálogo de las lenguas indígenas nacionales; ISO 639-3."
+            ),
+        );
+        self.render(l, Page {
+            title: format!("{title} · Corpus"),
+            description: lead.into(),
+            path: format!("{}/{ABOUT}/", d.slug),
+            body,
+            script: false,
+            dictionary: Some(d),
+        })
+    }
+
+    /// The macro-dialects by historical branch, each with its sub-dialects.
+    fn macrodialects(&self, l: Locale, d: &Dictionary) -> String {
+        let mut out = String::new();
+        for branch in ["occidental", "oriental"] {
+            let mut cards = String::new();
+            for m in d.language["macrodialects"].as_array().into_iter().flatten().filter(|m| m["branch"] == branch) {
+                let items: String = d.about["subdialects"][m["id"].as_str().unwrap_or("")]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|s| {
+                        let part = |i: usize| s[i].as_str().unwrap_or("");
+                        let iso = if part(0).is_empty() { String::new() } else { format!(r#" <span class="caption">{}</span>"#, h(part(0))) };
+                        format!("<li>{}{iso}</li>", h(l.t(part(1), part(2))))
+                    })
+                    .collect();
+                let _ = write!(cards, r#"<li class="rama__macro"><h4>{}</h4><ul>{items}</ul></li>"#, h(l.of(m)));
+            }
+            let _ = write!(out, r#"<div class="rama"><h3>{}</h3><ul class="rama__lista">{cards}</ul></div>"#, h(l.of(&d.about["branches"][branch])));
+        }
+        out
     }
 
     pub fn word(&self, l: Locale, d: &Dictionary, e: &Entry) -> String {
@@ -465,8 +595,20 @@ impl Site {
             if many { "<td></td>" } else { "" },
         ));
 
-        let spellings = section("ortografias", l.t("Otras ortografías", "Other spellings"), &self.spellings(l, d, e));
-        let dialects = section("dialectos", l.t("Dónde se usa", "Where it is used"), &self.dialects(l, d, e));
+        // Each explanation is one click away, on the page about the language.
+        let more = |anchor: &str, text: &str| {
+            format!(r##"<p class="caption"><a href="{}#{anchor}">{text}</a></p>"##, self.url(l, &format!("{}/{ABOUT}/", d.slug)))
+        };
+        let spellings = section("ortografias", l.t("Otras ortografías", "Other spellings"), &format!(
+            "{}{}",
+            self.spellings(l, d, e),
+            more("ortografia", l.t("Cómo escribimos el náhuatl", "How we write Nahuatl")),
+        ));
+        let dialects = section("dialectos", l.t("Dónde se usa", "Where it is used"), &format!(
+            "{}{}",
+            self.dialects(l, d, e),
+            more("macro-dialectos", l.t("Qué es un macro-dialecto", "What a macro-dialect is")),
+        ));
 
         let mut usage: Vec<String> = Vec::new();
         if let Some(u) = &e.usage {

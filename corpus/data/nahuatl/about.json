@@ -1,0 +1,144 @@
+{
+  "title": { "es": "El náhuatl, nuestra ortografía y los macro-dialectos", "en": "Nahuatl, our spelling and the macro-dialects" },
+  "lead": {
+    "es": "Qué lengua reúne este diccionario, cómo la escribimos y por qué agrupamos sus dialectos en ocho.",
+    "en": "Which language this dictionary covers, how we write it, and why we group its dialects into eight."
+  },
+  "sections": [
+    {
+      "id": "nahuatl",
+      "title": { "es": "Qué es el náhuatl", "en": "What Nahuatl is" },
+      "blocks": [
+        { "p": {
+          "es": "El náhuatl es una lengua viva. En México lo hablan alrededor de 1.65 millones de personas (censo de 2020), más que cualquier otra lengua indígena del país. Su pariente más cercano, el pipil o nawat, se habla en El Salvador.",
+          "en": "Nahuatl is a living language. About 1.65 million people speak it in Mexico (2020 census), more than any other Indigenous language in the country. Its closest relative, Pipil or Nawat, is spoken in El Salvador."
+        } },
+        { "p": {
+          "es": "Es parte de la familia yuto-nahua, igual que el cora, el huichol, el tarahumara, el yaqui y el hopi. Llegó al centro de México con varias migraciones desde el norte y el occidente, y cada una dejó dialectos distintos.",
+          "en": "It belongs to the Uto-Aztecan family, like Cora, Huichol, Tarahumara, Yaqui and Hopi. It reached central Mexico through several migrations from the north and west, and each one left different dialects."
+        } },
+        { "p": {
+          "es": "Fue la lengua de los mexicas y la lengua común de su imperio. El «náhuatl clásico» de los libros coloniales, como el vocabulario de Molina (1571), es una etapa temprana y escrita de los dialectos del centro, no una lengua aparte.",
+          "en": "It was the language of the Mexica and the common language of their empire. The \"Classical Nahuatl\" of colonial books, such as Molina's vocabulary (1571), is an early, written stage of the central dialects, not a separate language."
+        } },
+        { "p": {
+          "es": "Muchas palabras del español y del inglés vienen de él:",
+          "en": "Many words in Spanish and English come from it:"
+        } },
+        { "words": [
+          { "word": "tomatl", "es": "tomate", "en": "tomato" },
+          { "word": "auakatl", "es": "aguacate", "en": "avocado" },
+          { "word": "chokolatl", "es": "chocolate", "en": "chocolate" },
+          { "word": "koyotl", "es": "coyote", "en": "coyote" }
+        ] }
+      ]
+    },
+    {
+      "id": "ortografia",
+      "title": { "es": "Cómo escribimos: el Tlâjkuilolpamitl", "en": "How we write: Tlâjkuilolpamitl" },
+      "blocks": [
+        { "p": {
+          "es": "El náhuatl se escribe de varias maneras. Aquí usamos el Tlâjkuilolpamitl, la escritura que educadores nahuas crearon con la SEP. Es la de muchos libros de las escuelas bilingües y la de los cursos de Mati Mati.",
+          "en": "Nahuatl is written in several ways. Here we use Tlâjkuilolpamitl, the script that Nahua educators developed with Mexico's Ministry of Education (SEP). Many bilingual school books use it, and so do the Mati Mati courses."
+        } },
+        { "p": {
+          "es": "Tiene 18 letras: las vocales a, e, i, o y las consonantes ch, j, k, l, m, n, p, s, t, tl, ts, u, x, y. Estas son las que cambian respecto al español:",
+          "en": "It has 18 letters: the vowels a, e, i, o and the consonants ch, j, k, l, m, n, p, s, t, tl, ts, u, x, y. These are the ones to watch:"
+        } },
+        { "table": {
+          "head": { "es": ["Letra", "Cómo suena", "Ejemplo"], "en": ["Letter", "How it sounds", "Example"] },
+          "nahuatl": [0, 2],
+          "rows": [
+            { "es": ["j", "h suave, o un corte breve de la voz (saltillo)", "tlajtolli «palabra»"], "en": ["j", "h in \"hello\", or a short catch in the throat (saltillo)", "tlajtolli \"word\""] },
+            { "es": ["u", "w de «web»; es siempre consonante", "siuatl «mujer»"], "en": ["u", "w in \"water\"; always a consonant", "siuatl \"woman\""] },
+            { "es": ["x", "sh de «show»", "xochitl «flor»"], "en": ["x", "sh in \"show\"", "xochitl \"flower\""] },
+            { "es": ["ts", "ts de «tsunami»", "tsontli «cabello»"], "en": ["ts", "ts in \"cats\"", "tsontli \"hair\""] },
+            { "es": ["tl", "una t que deja salir el aire por los lados de la lengua", "atl «agua»"], "en": ["tl", "a t that lets the air out along the sides of the tongue", "atl \"water\""] }
+          ]
+        } },
+        { "h": { "es": "Las reglas que seguimos", "en": "The rules we follow" } },
+        { "list": {
+          "es": [
+            "Nunca se escriben dos vocales iguales juntas: asini, no aasini.",
+            "El circunflejo (â, ê, î, ô) marca una vocal que se fundió con otra al unirse dos partes de la palabra: tla + ijtoa → tlâjtoa «hablar», no + iknitl → nôkniu «mi hermano», a + altia → âltia «no bañarse». No cambia el sonido.",
+            "Dos k seguidas se escriben jk: ni + k + kua → nijkua «lo como».",
+            "No se marcan las vocales largas.",
+            "Los verbos que necesitan un objeto aparecen con tla- («algo»): tlakua «comer». Los demás van solos: kochi «dormir»."
+          ],
+          "en": [
+            "A vowel is never written twice in a row: asini, not aasini.",
+            "The circumflex (â, ê, î, ô) marks a vowel that merged with another where two parts of a word meet: tla + ijtoa → tlâjtoa \"speak\", no + iknitl → nôkniu \"my brother\", a + altia → âltia \"not bathe\". It doesn't change the sound.",
+            "Two k's in a row are written jk: ni + k + kua → nijkua \"I eat it\".",
+            "Long vowels are not marked.",
+            "Verbs that need an object are listed with tla- (\"something\"): tlakua \"eat\". The others stand alone: kochi \"sleep\"."
+          ]
+        } },
+        { "h": { "es": "Las otras ortografías", "en": "The other spellings" } },
+        { "p": {
+          "es": "En cada palabra mostramos también las dos que más vas a encontrar. La ACK (Andrews, Campbell y Karttunen) se usa en estudios académicos y se parece a la de los libros coloniales. La del INALI, el Instituto Nacional de Lenguas Indígenas, usa w y h. El buscador entiende todas.",
+          "en": "Each word also shows the two you are most likely to meet. ACK (Andrews, Campbell and Karttunen) is used in academic work and looks like the spelling of colonial books. The one from INALI, Mexico's National Institute of Indigenous Languages, uses w and h. The search understands them all."
+        } },
+        { "table": {
+          "head": { "es": ["Tlâjkuilolpamitl", "ACK", "INALI", "Significado"], "en": ["Tlâjkuilolpamitl", "ACK", "INALI", "Meaning"] },
+          "nahuatl": [0, 1, 2],
+          "rows": [
+            { "es": ["siuatl", "cihuatl", "siwatl", "mujer"], "en": ["siuatl", "cihuatl", "siwatl", "woman"] },
+            { "es": ["kuauitl", "cuahuitl", "kwawitl", "árbol, madera"], "en": ["kuauitl", "cuahuitl", "kwawitl", "tree, wood"] },
+            { "es": ["tlajtolli", "tlahtolli", "tlahtolli", "palabra"], "en": ["tlajtolli", "tlahtolli", "tlahtolli", "word"] },
+            { "es": ["tsontli", "tzontli", "tsontli", "cabello"], "en": ["tsontli", "tzontli", "tsontli", "hair"] }
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "macro-dialectos",
+      "title": { "es": "Por qué macro-dialectos", "en": "Why macro-dialects" },
+      "blocks": [
+        { "p": {
+          "es": "El náhuatl cambia de una región a otra, a veces tanto como el español y el italiano. El INALI reconoce 30 variantes y el estándar ISO 639-3 le da un número parecido de códigos. Son útiles, pero tantas etiquetas no dejan ver qué dialectos se parecen.",
+          "en": "Nahuatl changes from region to region, sometimes as much as Spanish and Italian do. INALI recognises 30 variants and the ISO 639-3 standard gives it a similar number of codes. They are useful, but so many labels hide which dialects are alike."
+        } },
+        { "p": {
+          "es": "Por eso los agrupamos en ocho macro-dialectos: grupos de hablas vecinas cuyos hablantes se entienden con facilidad. Entre un grupo y otro, entenderse cuesta más. Cada habla dentro del grupo es un sub-dialecto.",
+          "en": "So we group them into eight macro-dialects: clusters of neighbouring varieties whose speakers understand each other easily. Between one cluster and another, understanding gets harder. Each variety inside a cluster is a sub-dialect."
+        } },
+        { "p": {
+          "es": "Es la clasificación de los cursos de Mati Mati, pensada para aprender. No es oficial, y no reemplaza el nombre que cada comunidad le da a su lengua.",
+          "en": "This is the classification of the Mati Mati courses, made for learners. It is not official, and it doesn't replace the name each community gives its language."
+        } },
+        { "macrodialects": true },
+        { "h": { "es": "Cómo se ven en el diccionario", "en": "How the dictionary shows them" } },
+        { "list": {
+          "es": [
+            "En la lista de resultados, las etiquetas son los macro-dialectos.",
+            "En la página de cada palabra ves también el sub-dialecto y la forma que usa.",
+            "Si una palabra está en tres sub-dialectos o más, primero van sus macro-dialectos y el detalle queda a un clic.",
+            "Las palabras de Molina van en el náhuatl central, sub-dialecto clásico.",
+            "Si falta un dialecto, es que nuestras fuentes no lo registran. Puede que ahí también se use."
+          ],
+          "en": [
+            "In the list of results, the tags are the macro-dialects.",
+            "Each word's page also gives the sub-dialect and the form it uses.",
+            "If a word is in three sub-dialects or more, its macro-dialects come first and the detail is one click away.",
+            "Molina's words go under Central Nahuatl, Classical sub-dialect.",
+            "If a dialect is missing, our sources don't record the word there. It may be used there too."
+          ]
+        } }
+      ]
+    }
+  ],
+  "branches": {
+    "occidental": { "es": "Rama occidental", "en": "Western branch" },
+    "oriental": { "es": "Rama oriental", "en": "Eastern branch" }
+  },
+  "subdialects": {
+    "central": [["NHN", "Ciudad de México", "Mexico City"], ["NHM", "Morelos", "Morelos"], ["NHG", "Tetelcingo", "Tetelcingo"], ["NCX", "Puebla central", "Central Puebla"], ["NAZ", "Coatepec y Estado de México", "Coatepec and Mexico State"], ["NHV", "Temascaltepec", "Temascaltepec"], ["NUZ", "Tlamacazapa", "Tlamacazapa"], ["NLV", "Orizaba", "Orizaba"], ["NCI", "Clásico", "Classical"]],
+    "sur": [["NGU", "Balsas y Montaña de Guerrero", "Balsas and Mountain Guerrero"], ["NHT", "Ometepec", "Ometepec"], ["NHY", "Teotitlán", "Teotitlán"]],
+    "occidental": [["AZD", "Mexicanero del este de Durango", "Eastern Durango Mexicanero"], ["AZN", "Mexicanero del oeste de Durango", "Western Durango Mexicanero"], ["NCL", "Michoacán", "Michoacán"], ["", "Jalisco y Bajío (extinto)", "Jalisco and Bajío (extinct)"]],
+    "huasteca": [["NCH", "Huasteca central", "Central Huasteca"], ["NHE", "Huasteca oriental", "Eastern Huasteca"], ["NHW", "Huasteca occidental", "Western Huasteca"]],
+    "sierra-norte": [["AZZ", "Sierra Norte", "Sierra Norte"], ["NHI", "Sierra Noroccidental", "Northwestern Sierra"], ["NCJ", "Norte de Puebla", "Northern Puebla"]],
+    "sierra-negra": [["NPL", "Sureste de Puebla (Tehuacán)", "Southeastern Puebla (Tehuacán)"], ["NSU", "Sierra Negra", "Sierra Negra"], ["NHZ", "Santa María la Alta", "Santa María la Alta"], ["NHQ", "Huaxcaleca", "Huaxcaleca"]],
+    "istmo": [["NHK", "Cosoleacaque", "Cosoleacaque"], ["NHX", "Mecayapan", "Mecayapan"], ["NHP", "Pajapan", "Pajapan"], ["NHC", "Tabasco", "Tabasco"]],
+    "pipil": [["PPL", "El Salvador", "El Salvador"], ["", "Guatemala (extinto)", "Guatemala (extinct)"], ["", "Honduras (extinto)", "Honduras (extinct)"]]
+  }
+}
