@@ -59,6 +59,7 @@ fn entries_are_complete() {
             assert!(variant.map_or(true, |v| variants.contains(v)), "{}: {variant:?}", e.id);
             assert!(sources.get(source).is_some(), "{}: unknown source {source}", e.id);
         }
+        assert!(!e.word.contains(' '), "{} is a phrase, not a word", e.word);
         // Tlâjkuilolpamitl: no c, q, z, w or h except in ch and foreign names.
         let plain = e.word.replace("ch", "");
         assert!(!plain.contains(['c', 'q', 'z', 'w']), "{}: {}", e.id, e.word);
@@ -85,6 +86,10 @@ fn verbs_are_cited_without_ki() {
             assert!(!e.word.starts_with('k'), "{}", e.word);
         }
     }
+    // Any other verb in ki- has it in its root: kisa, kikinaka…
+    for e in entries().iter().filter(|e| e.is_verb() && e.word.starts_with("ki")) {
+        assert!(["kis", "kiaui", "kikinaka", "kimich"].iter().any(|root| e.word.starts_with(root)), "{}", e.word);
+    }
 }
 
 #[test]
@@ -97,7 +102,7 @@ fn people_find_the_word() {
         ("kikua", "tlakua"), ("kikwa", "tlakua"), ("comer", "tlakua"), ("nikua", "tlakua"), ("kinemilia", "tlanemilia"),
         ("cuahuitl", "kuauitl"), ("kojtli", "kuauitl"), ("árbol", "kuauitl"), ("arbol", "kuauitl"), ("tree", "kuauitl"),
         ("tlahcuiloa", "tlâjkuiloa"), ("escribir", "tlâjkuiloa"), ("agua", "atl"), ("dormir", "kochi"), ("sleep", "kochi"),
-        ("cihuatl", "siuatl"), ("mujer", "siuatl"), ("correr", "motlaloa"), ("nokal", "kalli"),
+        ("cihuatl", "siuatl"), ("mujer", "siuatl"), ("correr", "motlaloa"), ("nokal", "kalli"), ("mordido por la luna", "tlakua"), ("ueyi ojtli", "ojtli"),
     ] {
         assert_eq!(first(query), word, "searching {query}");
     }
@@ -112,7 +117,7 @@ fn filters_narrow_the_list() {
     let ours = only(Filters { sources: vec!["conjugador".into(), "clase".into()], ..Default::default() });
     assert!(ours.len() > 50 && ours.len() < 1000, "{}", ours.len());
     let phrases = only(Filters { phrases: true, ..Default::default() });
-    assert!(!phrases.is_empty() && phrases.iter().all(|r| r.x));
+    assert!(!phrases.is_empty() && phrases.iter().all(|r| !r.x.is_empty()));
     assert!(only(Filters { variants: vec!["tlamacazapa".into()], ..Default::default() }).len() > 1000);
 }
 

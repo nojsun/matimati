@@ -27,9 +27,9 @@ pub struct Row {
     pub es: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub en: Vec<String>,
-    /// It has phrases.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub x: bool,
+    /// Its phrases: Nahuatl, Spanish, English.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub x: Vec<[String; 3]>,
 }
 
 impl From<&Entry> for Row {
@@ -53,7 +53,7 @@ impl From<&Entry> for Row {
             f,
             es: e.senses.iter().map(|s| s.es.clone()).collect(),
             en: e.senses.iter().filter_map(|s| s.en.clone()).collect(),
-            x: !e.examples.is_empty(),
+            x: e.examples.iter().map(|x| [x.nah.clone(), x.es.clone(), x.en.clone()]).collect(),
         }
     }
 }
@@ -77,7 +77,7 @@ impl Filters {
         (self.pos.is_empty() || r.p.iter().any(|p| *p == self.pos || (self.pos == "v" && p.starts_with('v'))))
             && (self.variants.is_empty() || r.v.iter().any(|v| self.variants.contains(v)))
             && (self.sources.is_empty() || r.s.iter().any(|s| self.sources.contains(s)))
-            && (!self.phrases || r.x)
+            && (!self.phrases || !r.x.is_empty())
     }
 }
 
@@ -111,6 +111,8 @@ struct Keyed {
     /// Each piece of the meanings («casa, hogar» has two), folded.
     es: Vec<String>,
     en: Vec<String>,
+    /// Each phrase and its translations, folded, between spaces.
+    phrases: Vec<String>,
 }
 
 /// One meaning, as a headword: its text, folded, and the rows that have it.
@@ -204,8 +206,16 @@ fn without_prefix(q: &str) -> Vec<(String, bool)> {
     out
 }
 
+/// The words of a text, folded, with a space around each one.
+fn spaced(text: &str) -> String {
+    let folded = fold(text);
+    let words: Vec<&str> = folded.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    format!(" {} ", words.join(" "))
+}
+
 struct Query {
     folded: String,
+    spaced: String,
     letters: String,
     key: String,
     /// kinemilia, kikua → tlanemilia, tlakua.
@@ -226,7 +236,7 @@ impl Query {
             cited.push(format!("tla{k}"));
         }
         let folded = fold(text).split_whitespace().collect::<Vec<_>>().join(" ");
-        Query { folded, letters: letters(text), stems: without_prefix(&k), key: k, cited }
+        Query { folded, spaced: spaced(text), letters: letters(text), stems: without_prefix(&k), key: k, cited }
     }
 }
 
@@ -282,6 +292,9 @@ fn score(r: &Keyed, q: &Query) -> Option<u32> {
     if !q.folded.is_empty() {
         gloss_score(&r.es, &q.folded).into_iter().for_each(&mut found);
         gloss_score(&r.en, &q.folded).into_iter().for_each(&mut found);
+        if q.folded.chars().count() > 2 && r.phrases.iter().any(|p| p.contains(&q.spaced)) {
+            found(48);
+        }
     }
     best
 }
@@ -299,6 +312,7 @@ impl Index {
                     forms: row.f.iter().map(|f| crate::spelling::key(f)).collect(),
                     es: glosses(&row.es),
                     en: glosses(&row.en),
+                    phrases: row.x.iter().flatten().map(|t| spaced(t)).collect(),
                     row,
                 }
             })
@@ -322,7 +336,7 @@ impl Index {
             .filter_map(|r| if all { Some((0, r)) } else { score(r, &q).map(|s| (s, r)) })
             .collect();
         hits.sort_by(|(a, x), (b, y)| {
-            let common = |r: &Keyed| (std::cmp::Reverse(r.row.x), std::cmp::Reverse(r.row.v.len()));
+            let common = |r: &Keyed| (r.row.x.is_empty(), std::cmp::Reverse(r.row.v.len()));
             let by_word = || (&x.letters, x.row.n).cmp(&(&y.letters, y.row.n));
             if all {
                 by_word()
@@ -348,7 +362,7 @@ impl Index {
                 let score = if q.is_empty() { 0 } else { gloss_score(std::slice::from_ref(&h.folded), &q)? };
                 let mut words: Vec<&Keyed> =
                     h.rows.iter().map(|i| &self.rows[*i]).filter(|r| filters.accept(&r.row)).collect();
-                words.sort_by_key(|r| (!r.row.x, std::cmp::Reverse(r.row.v.len()), r.letters.len()));
+                words.sort_by_key(|r| (r.row.x.is_empty(), std::cmp::Reverse(r.row.v.len()), r.letters.len()));
                 let length = if q.is_empty() { 0 } else { h.folded.len() };
                 (!words.is_empty())
                     .then(|| (score, length, Meaning { g: &h.text, words: words.into_iter().map(|r| &r.row).collect() }))

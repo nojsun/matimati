@@ -324,6 +324,7 @@ impl Site {
         let lists: String = [("", l.t("Náhuatl", "Nahuatl")), ("es", l.t("Español", "Spanish")), ("en", l.t("Inglés", "English"))]
             .map(|(id, name)| format!(r#"<button type="button" class="chip" data-lista="{id}" aria-pressed="{}">{name}</button>"#, id.is_empty()))
             .concat();
+        let start = format!(r#"<button type="button" class="chip" id="inicio" aria-pressed="false">{}</button>"#, l.t("Para empezar", "Start here"));
         // Only what the dictionary already has words for.
         let list = |key: &str| d.language[key].as_array().into_iter().flatten();
         let id = |v: &Value| v["id"].as_str().unwrap_or("").to_string();
@@ -345,10 +346,12 @@ impl Site {
             .filter_map(|w| d.entries.iter().find(|e| e.word == *w))
             .map(|e| {
                 format!(
-                    r#"<li><a class="ficha" href="{here}{}/"><span class="lang" lang="nah">{}</span><span>{}</span></a></li>"#,
+                    r#"<li><a class="ficha" href="{here}{}/"><span class="lang" lang="nah">{}</span><span data-es="{es}" data-en="{}">{}</span></a></li>"#,
                     e.id,
                     h(&e.word),
-                    h(meaning(l, &e.senses[0]))
+                    h(meaning(Locale::En, &e.senses[0])),
+                    h(meaning(l, &e.senses[0])),
+                    es = h(&e.senses[0].es),
                 )
             })
             .collect();
@@ -375,7 +378,7 @@ impl Site {
 <p class="prueba"><span>{try_label}</span>{tries}</p>
 </div></section>
 <section class="wrap explorar" id="explorar" aria-label="{results}">
-<div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}</div>
+<div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}{start}</div>
 <div class="letras" id="letras" role="group" aria-label="{letters_label}"></div>
 <div class="filtros">
 <label><span>{dictionary}</span><select id="diccionario"><option value="">{all}</option>{dictionaries}</select></label>
@@ -388,7 +391,7 @@ impl Site {
 <ul class="resultados" id="resultados"></ul>
 <p class="mas"><button type="button" class="pill pill--soft" id="mas" hidden>{more}</button></p>
 <noscript><p>{noscript}</p></noscript>
-<div id="destacadas"><h2>{featured_title}</h2><ul class="fichas">{featured}</ul></div>
+<ul class="fichas" id="destacadas">{featured}</ul>
 </section>
 <script type="application/json" id="config">{config}</script>"#,
             title = l.t("Diccionario náhuatl", "Nahuatl dictionary"),
@@ -413,7 +416,6 @@ impl Site {
             with_phrases = l.t("Solo con frases", "Only with phrases"),
             more = l.t("Ver más palabras", "Show more words"),
             noscript = l.t("El buscador necesita JavaScript.", "The search needs JavaScript."),
-            featured_title = l.t("Para empezar", "Start here"),
             config = config.to_string().replace("</", "<\\/"),
         );
         self.render(l, Page {

@@ -169,12 +169,13 @@ def load_vocabulary(d, raw):
             # Guerrero no-/n- for the reflexive, mo-/m- everywhere else.
             if len(heads) > 1 and head[0] == "n" and heads[-1][0] == "m" and g[-1]["variante"] == "tlamacazapa":
                 head = "m" + head[1:]
-            head = next((d.keyed[h] for h in heads if h in d.keyed), None) or central(head, r["pos"], hatted)
+            head = next((d.keyed[h] for h in heads if h in d.keyed), None) or central(head, next((i["pos"] for i in g if "pos" in i), r["pos"]), hatted)
             head = d.keyed.get(head, head)
             n = next((i["n"] for i in g if i["n"]), 0) or ("larga" if any(i["larga"] for i in g) else 0)
             if head in ("xiuitl", "kema"):
                 n = 0
-            k, e = d.entry(head, r["pos"], n)
+            pos = next((i["pos"] for i in g if "pos" in i), r["pos"])
+            k, e = d.entry(head, pos, n)
             for i in g:
                 add_form(e, hat_form(i["forma"], e["word"]), i["variante"], i["fuente"], "ngu-nuz", i["cabeza"] in d.possessed)
             strip = any(i["cabeza"] in d.possessed for i in g)
@@ -185,6 +186,60 @@ def load_vocabulary(d, raw):
             for o in keys:
                 if o != k and o not in d.entries[k]["see"]:
                     d.entries[k]["see"].append(o)
+
+
+# Words too common to file a phrase under, unless it has nothing else.
+SMALL = set("""ka san se ma mas on in amo ika sa de kej xe ye non nin nion no xok x maka para tla kemach ken pan ipan iuan ok
+    okse seki aman kine keman kampa kan ne itech niman uejka kuali kualli ueyi mochi chika uiliui miyek pero semi maski yeua sekan""".split())
+# Forms inside phrases that prefix cutting alone does not lead to their word.
+INSIDE = dict(p.split("=") for p in """
+chiua=tlachiua ajsis=ajsi insepan=sekan kajsitika=tlaajsi tlekaj=tlen kan=kanon kanion=kanon yokipoluilij=tlapolouilia
+nakaska=nakastli xueka=uejka ouejtikaj=ouijtikaj seidoj=chika totauan=tajtli xoxouik=xoxoktik tikaj=kenion kochij=kochi kich=kech
+xkaj=kuali kistij=kisa kaman=keman mouikaj=mouika tleko=tletl motlalojtikaj=motlaloa ke=kej tokaki=tlatoka
+""".split())
+
+
+def load_phrases(d):
+    """«kikua metstli» is a phrase, not a word: it goes under its words."""
+    phrases = [(k, e) for k, e in d.entries.items() if " " in e["word"]]
+    for k, _ in phrases:
+        del d.entries[k]
+    gone = {k for k, _ in phrases}
+    index = {}
+    for exact in (True, False):
+        for k, e in d.entries.items():
+            words = [e["word"]] if exact else [w for f in e["forms"] for w in [f["f"], *map(ortho.sep, f.get("as", []))]]
+            for w in words:
+                index.setdefault(ortho.plain(w), k)
+        for e in d.entries.values():
+            e["see"] = [s for s in e["see"] if s not in gone]
+
+    def find(token):
+        w = ortho.plain(INSIDE.get(token, token))
+        if w in index:
+            return index[w]
+        for p in ("xki", "x", "kin", "ki", "k", "ni", "ti", "no", "mo", "i", "te"):
+            rest = w.removeprefix(p)
+            for stem in (rest, rest.removesuffix("j")):
+                if rest != w and len(stem) > 2:
+                    for guess in ("tla" + stem, "mo" + stem, stem, stem + "tl", stem + "tli", stem + "li"):
+                        if guess in index:
+                            return index[guess]
+        return None
+
+    for _, e in phrases:
+        tokens = re.findall(r"[^\W\d_]+", e["word"].split("(")[0])
+        homes = [(t, find(t)) for t in tokens]
+        good = [k for t, k in homes if k and t not in SMALL] or [k for t, k in homes if k]
+        if not good:
+            print("phrase without a word:", e["word"])
+        phrase = {"nah": e["word"].split("(")[0].strip(), "es": "; ".join(s["es"] for s in e["senses"]),
+                  "en": "; ".join(s["en"] for s in e["senses"]), "ref": e["forms"][0]["ref"]}
+        for k in dict.fromkeys(good):
+            if phrase not in d.entries[k]["examples"]:
+                d.entries[k]["examples"].append(phrase)
+        if "-v" in sys.argv:
+            print(e["word"], "→", ", ".join(k[0] for k in dict.fromkeys(good)), "| missing:", [t for t, k in homes if not k])
 
 
 # Verbs of the conjugator whose headword is not simply their own form.
@@ -242,6 +297,7 @@ def main(path):
         old, e["senses"] = e["senses"], []
         add_senses(e, [{"es": es, "en": en}] + old)
 
+    load_phrases(d)
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()
     for k in sorted(d.entries, key=lambda k: (ortho.plain(k[0]), str(k[2]), not k[1])):
@@ -267,6 +323,8 @@ def main(path):
         if same[k[0]] > 1:       # homographs are told apart by a number
             count[k[0]] += 1
             e["n"] = count[k[0]]
+        # Whole sentences first.
+        e["examples"].sort(key=lambda x: x["ref"] == "ngu-nuz")
         e["see"] = [ids[s] for s in e["see"]][:8]
         e["forms"].sort(key=lambda f: ORDER.index(f["v"]))
         ack = ortho.ack(e["word"])

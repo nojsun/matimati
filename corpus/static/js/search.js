@@ -2,6 +2,7 @@
 // the results. The state lives in the address, so any search can be shared:
 // ?q=agua&letra=a&diccionario=mati-mati&tipo=s&macro=sur&variante=guerrero&frases=1
 // lista=es or lista=en turns the list around: Spanish or English words first.
+// inicio=1 shows a few words to start with instead of the whole list.
 const config = JSON.parse(document.getElementById("config").textContent);
 const en = document.documentElement.lang === "en";
 const t = (es, english) => (en ? english : es);
@@ -11,7 +12,7 @@ const PAGE = 40;
 const form = document.querySelector(".buscador");
 const input = $("q");
 const lists = [...document.querySelectorAll("[data-lista]")];
-const state = { lista: "", q: "", letra: "", diccionario: "", tipo: "", macro: "", variante: "", frases: "" };
+const state = { inicio: "", lista: "", q: "", letra: "", diccionario: "", tipo: "", macro: "", variante: "", frases: "" };
 let dictionary = null;
 let shown = 0;
 
@@ -94,6 +95,15 @@ function renderLetters() {
   );
 }
 
+const fold = (s) =>
+  ` ${s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(" ")} `;
+// The phrase that has the words searched for, unless the word itself has them.
+function found(r) {
+  const q = fold(state.q);
+  if (q.length < 5 || [r.w, ...r.es, ...(r.en ?? [])].some((s) => fold(s).includes(q))) return null;
+  return r.x?.find((x) => x.some((s) => fold(s).includes(q)));
+}
+
 function result(r) {
   const li = el("li");
   const a = wordLink(r, "resultado");
@@ -106,14 +116,37 @@ function result(r) {
   const [first, second] = en && english ? [english, es] : [es, english];
   a.append(head, el("span", "resultado__es", first));
   if (second) a.append(el("span", "resultado__en caption", second));
+  const phrase = found(r);
+  if (phrase) {
+    const line = el("span", "resultado__frase");
+    const nah = el("span", "lang", phrase[0]);
+    nah.lang = "nah";
+    line.append(nah, ` ${en ? phrase[2] : phrase[1]}`);
+    a.append(line);
+  }
   a.append(dialects(r));
   li.append(a);
   return li;
 }
 
+// The words to start with, in the language of the list.
+function renderStart() {
+  const gloss = state.lista || (en ? "en" : "es");
+  for (const card of $("destacadas").querySelectorAll(".ficha")) {
+    const [word, sense] = [card.querySelector(".lang"), card.querySelector("[data-es]")];
+    sense.textContent = sense.dataset[gloss];
+    sense.lang = gloss;
+    sense.classList.toggle("ficha__primera", Boolean(state.lista));
+    word.classList.toggle("ficha__segunda", Boolean(state.lista));
+    card.prepend(state.lista ? sense : word);
+  }
+}
+
 function show(more = false) {
-  const active = Object.values(state).some(Boolean);
-  $("destacadas").hidden = active;
+  const start = state.inicio === "1";
+  $("destacadas").hidden = !start;
+  $("inicio").setAttribute("aria-pressed", String(start));
+  if (start) renderStart();
   lists.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lista === state.lista)));
   if (!more) renderLetters();
   const offered = subdialects();
@@ -125,7 +158,7 @@ function show(more = false) {
   }
   $("mas").hidden = true;
   $("conteo").textContent = "";
-  if (!active) return;
+  if (start) return;
   if (!dictionary) {
     $("conteo").textContent = t("Abriendo el diccionario…", "Opening the dictionary…");
     return;
@@ -149,7 +182,8 @@ function show(more = false) {
 }
 
 function change(values, push = true) {
-  Object.assign(state, values);
+  // Any search or filter goes back to the whole list.
+  Object.assign(state, "lista" in values ? {} : { inicio: "" }, values);
   writeAddress(push);
   show();
 }
@@ -181,6 +215,7 @@ $("letras").addEventListener("click", (ev) => {
 // Each language has its own alphabet, so the letter starts over.
 lists.forEach((b) => b.addEventListener("click", () => change({ lista: b.dataset.lista, letra: "" })));
 $("diccionario").addEventListener("change", (ev) => change({ diccionario: ev.target.value }));
+$("inicio").addEventListener("click", () => change({ inicio: state.inicio ? "" : "1" }));
 $("tipo").addEventListener("change", (ev) => change({ tipo: ev.target.value }));
 $("macro").addEventListener("change", (ev) => {
   $("variante").value = "";

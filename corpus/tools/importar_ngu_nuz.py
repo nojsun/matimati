@@ -142,6 +142,14 @@ def cognate(a, b):
     return r >= (0.76 if min(len(x), len(y)) > 3 else 0.8)
 
 
+# Filed as intransitive or reflexive in the draft, but their ki- is an object.
+TRANSITIVE = {"kikwapitzowa": "vt", "kikwitia": "vt", "kilkawa": "vt", "kipopolowa": "vt", "kitlajsolwilia": "vt", "kitoka": "vt",
+              "kiyolajmana": "vt", "kitejtemolia": "vt", "kimonetlatilia": "vt vr", "kimotlatzinilia": "vt vr",
+              "kimoxijxitinilia": "vt vr", "kinoiknotlajtlanilia": "vt vr", "kinokajkayawilia": "vt vr",
+              "kinotëtzawilia": "vt vr", "kinoyolkwitia": "vt vr", "kitejtemowilia": "vt",
+              "kimotetzanwia": "vt vr", "kimokwitia": "vt vr", "keyewaj": "vt"}
+
+
 def main(pdf):
     out = []
     source = rows(pdf) if pdf.endswith(".pdf") else (r[-4:] for r in json.load(open(pdf)))
@@ -158,15 +166,19 @@ def main(pdf):
             for f, n in forms:
                 if re.search(r"[=:;¿?]", f):
                     continue
+                f = re.sub(r"\s*\(.*", "", f)
                 other = others[0][0] if others else ""
-                form, head = verb(f, kind, col, other, es) if kind.startswith("v") and kind != "ve" else (ortho.sep(f),) * 2
-                head = headword(head, kind)
+                own = TRANSITIVE.get(f, kind) if pos in ("vi", "vr", "exp") else kind
+                form, head = verb(f, own, col, other, es) if own.startswith("v") and own != "ve" else (ortho.sep(f),) * 2
+                head = headword(head, own)
                 # kitlajkwilowa next to kijkwilowa: the tla- is already there.
                 first = groups[0][0]["cabeza"] if groups else ""
                 if head.startswith("tlatla") and ortho.plain(first) == head[3:]:
                     form, head = form[3:], first
                 item = {"forma": form, "variante": col, "fuente": f, "n": n, "cabeza": head,
                         "larga": bool(re.search("[äëïö]", f))}
+                if own != kind:
+                    item["pos"] = own
                 for gr in groups:
                     if any(cognate(h["cabeza"], head) or (h["fuente"], f) in SAME for h in gr):
                         gr.append(item)
