@@ -13,7 +13,7 @@ import re
 import sys
 
 import ortho
-from glosas import base, key, pieces
+from glosas import SUFFIXES, base, key, pieces
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -28,16 +28,21 @@ def table(name):
             yield line.split("|")
 
 
-ENGLISH = {}
+ENGLISH, SPANISH = {}, {}      # the Spanish only where the source has a slip
 for f in sorted(HERE.glob("glosas_en*.tsv")):
     for line in f.read_text(encoding="utf-8").splitlines():
         if "\t" in line:
-            k, v = line.split("\t", 1)
-            ENGLISH[k] = v
+            k, en, *es = line.split("\t")
+            ENGLISH[k] = en
+            if es:
+                SPANISH[k] = es[0]
 MISSING = collections.Counter()
 
 
 def english(piece):
+    whole = piece.lower()
+    if whole in ENGLISH and key(piece)[1]:
+        return ENGLISH[whole]     # word order: «take something out», not «take out something»
     k, suffix = key(piece)
     en = ENGLISH.get(k)
     if not en:
@@ -46,15 +51,32 @@ def english(piece):
     return en + suffix
 
 
+def spanish(piece):
+    """The piece, corrected if the source has a slip."""
+    if piece.lower() in SPANISH:
+        return SPANISH[piece.lower()]
+    k, suffix = key(piece)
+    if k not in SPANISH:
+        return piece
+    return SPANISH[k] + next((s for s, e in SUFFIXES if e == suffix and piece.endswith(s)), "")
+
+
 def translate(sense):
     b, tag_es, tag_en = base(sense)
     ps = pieces(b)
-    es = ", ".join(ps) + (f" ({', '.join(tag_es)})" if tag_es else "")
+    whole = SPANISH.get(b.lower()) or ", ".join(dict.fromkeys(map(spanish, ps)))
+    es = whole + (f" ({', '.join(tag_es)})" if tag_es else "")
     en = [english(p) for p in ps]
-    en = list(dict.fromkeys(e for e in en if e)) if all(en) else []
+    if len(ps) > 1 and b.lower() in ENGLISH:      # «mango, cabo»: the handle, not the fruit
+        en = [ENGLISH[b.lower()]]
     out = {"es": es}
-    if en:
-        out["en"] = ", ".join(en) + (f" ({', '.join(tag_en)})" if tag_en else "")
+    if en and all(en):
+        text = ", ".join(dict.fromkeys(w for e in en for w in e.split(", ")))
+        if "for someone" in tag_en and text.endswith(" for"):
+            text += " someone"
+        # «build someone's house» already says for whom.
+        tag_en = [t for t in tag_en if t.split()[-1] not in text]
+        out["en"] = text + (f" ({', '.join(tag_en)})" if tag_en else "")
     return out
 
 
@@ -216,9 +238,9 @@ def main(path):
     for head, pos, es, en in table(CLASS_WORDS):
         k, e = d.entry(head, pos, 0)
         add_form(e, head, "centro", None, "clase")
-        if not e["senses"] or not all("en" in s for s in e["senses"]):
-            old, e["senses"] = e["senses"], []
-            add_senses(e, [{"es": es, "en": en}] + old)
+        # The meaning taught in class goes first.
+        old, e["senses"] = e["senses"], []
+        add_senses(e, [{"es": es, "en": en}] + old)
 
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()

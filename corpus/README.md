@@ -48,6 +48,7 @@ The tables in `tools/` are plain text:
 - `palabras_clase.tsv`: words of the Mati Mati classes
 - `frases.tsv`: phrases, with their headwords and source
 - `glosas_en.tsv`: English for each Spanish meaning (third column: the Spanish, corrected)
+- `glosas_en_frases.tsv`: the same for whole phrases, where piece by piece would come out wrong (word order, «mango, cabo»)
 
 Then, in `tools/`:
 

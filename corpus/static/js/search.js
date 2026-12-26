@@ -1,6 +1,6 @@
 // The dictionary page: runs the search (WebAssembly, crates/core) and shows
 // the results. The state lives in the address, so any search can be shared:
-// ?q=agua&letra=a&tipo=s&macro=sur&variante=guerrero&frases=1
+// ?q=agua&letra=a&diccionario=mati-mati&tipo=s&macro=sur&variante=guerrero&frases=1
 // lista=es or lista=en turns the list around: Spanish or English words first.
 const config = JSON.parse(document.getElementById("config").textContent);
 const en = document.documentElement.lang === "en";
@@ -11,7 +11,7 @@ const PAGE = 40;
 const form = document.querySelector(".buscador");
 const input = $("q");
 const lists = [...document.querySelectorAll("[data-lista]")];
-const state = { lista: "", q: "", letra: "", tipo: "", macro: "", variante: "", frases: "" };
+const state = { lista: "", q: "", letra: "", diccionario: "", tipo: "", macro: "", variante: "", frases: "" };
 let dictionary = null;
 let shown = 0;
 
@@ -19,6 +19,7 @@ function readAddress() {
   const params = new URLSearchParams(location.search);
   for (const k of Object.keys(state)) state[k] = params.get(k) ?? "";
   input.value = state.q;
+  $("diccionario").value = state.diccionario;
   $("tipo").value = state.tipo;
   $("macro").value = state.macro;
   $("variante").value = state.variante;
@@ -53,12 +54,8 @@ const nahuatl = (r) => {
   word.lang = "nah";
   return word;
 };
-// Where a word is used: its sub-dialects, or its macro-dialects when it is
-// widespread.
-const places = (r) =>
-  r.v.length < config.widespread
-    ? r.v.map((v) => config.variants[v])
-    : [...new Set(r.v.map((v) => config.macros[config.macroOf[v]]))];
+// The macro-dialects that use a word.
+const places = (r) => [...new Set(r.v.map((v) => config.macros[config.macroOf[v]]))];
 const dialects = (r) => {
   const box = el("span", "resultado__dialectos");
   places(r).forEach((name) => box.append(el("span", "tag tag--soft", name)));
@@ -134,7 +131,8 @@ function show(more = false) {
     return;
   }
   const variants = state.variante ? [state.variante] : state.macro ? subdialects().map((o) => o.value) : [];
-  const filters = { letter: state.letra, pos: state.tipo, variants, phrases: state.frases === "1" };
+  const sources = $("diccionario").selectedOptions[0]?.dataset.sources?.split(" ") ?? [];
+  const filters = { letter: state.letra, pos: state.tipo, variants, sources, phrases: state.frases === "1" };
   const page = JSON.parse(dictionary.search(state.lista, state.q, JSON.stringify(filters), shown, PAGE));
   const firstNew = list.children.length;
   list.append(...page.items.map(state.lista ? meaning : result));
@@ -182,6 +180,7 @@ $("letras").addEventListener("click", (ev) => {
 });
 // Each language has its own alphabet, so the letter starts over.
 lists.forEach((b) => b.addEventListener("click", () => change({ lista: b.dataset.lista, letra: "" })));
+$("diccionario").addEventListener("change", (ev) => change({ diccionario: ev.target.value }));
 $("tipo").addEventListener("change", (ev) => change({ tipo: ev.target.value }));
 $("macro").addEventListener("change", (ev) => {
   $("variante").value = "";

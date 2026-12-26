@@ -318,7 +318,7 @@ impl Site {
 
     pub fn dictionary(&self, l: Locale, d: &Dictionary) -> String {
         let here = self.url(l, &format!("{}/", d.slug));
-        let strings = |key: &str| -> Vec<&str> { d.language[key].as_array().into_iter().flatten().filter_map(Value::as_str).collect() };
+        let strings = |key: &str| words(&d.language[key]);
         let tries: String = strings("try").iter().map(|w| format!(r#"<a class="chip" href="{here}?q={}">{}</a>"#, q(w), h(w))).collect();
         // Náhuatl → Spanish, or the other way round.
         let lists: String = [("", l.t("Náhuatl", "Nahuatl")), ("es", l.t("Español", "Spanish")), ("en", l.t("Inglés", "English"))]
@@ -336,6 +336,9 @@ impl Site {
         let variants: String = used
             .iter()
             .map(|v| format!(r#"<option value="{}" data-macro="{}">{}</option>"#, h(&id(v)), v["macro"].as_str().unwrap_or(""), h(l.of(v))))
+            .collect();
+        let dictionaries: String = list("dictionaries")
+            .map(|v| format!(r#"<option value="{}" data-sources="{}">{}</option>"#, h(&id(v)), h(&words(&v["sources"]).join(" ")), h(l.of(v))))
             .collect();
         let featured: String = strings("featured")
             .iter()
@@ -359,12 +362,9 @@ impl Site {
             "wasmFile": format!("{}pkg/corpus_wasm_bg.wasm?v={}", self.base, self.version),
             "words": here,
             "letters": strings("letters"),
-            "widespread": WIDESPREAD,
             "macros": names("macrodialects"),
             "macroOf": list("variants").map(|v| (id(v), v["macro"].clone())).collect::<serde_json::Map<_, _>>(),
             "categories": names("categories"),
-            "variants": d.language["variants"].as_array().into_iter().flatten().filter_map(|v| v["id"].as_str())
-                .map(|id| (id.to_string(), Value::from(d.short(l, id)))).collect::<serde_json::Map<_, _>>(),
         });
         let body = format!(
             r#"<section class="wrap portada"><div class="portada__caja patron">
@@ -378,6 +378,7 @@ impl Site {
 <div class="lista" role="group" aria-labelledby="lista"><span id="lista">{list_label}</span>{lists}</div>
 <div class="letras" id="letras" role="group" aria-label="{letters_label}"></div>
 <div class="filtros">
+<label><span>{dictionary}</span><select id="diccionario"><option value="">{all}</option>{dictionaries}</select></label>
 <label><span>{category}</span><select id="tipo"><option value="">{all}</option><option value="v">{verbs}</option>{categories}</select></label>
 <label><span>{macro_label}</span><select id="macro"><option value="">{all}</option>{macros}</select></label>
 <label><span>{variant}</span><select id="variante"><option value="">{all}</option>{variants}</select></label>
@@ -400,6 +401,7 @@ impl Site {
             results = l.t("Palabras", "Words"),
             list_label = l.t("Ver palabras en", "Show words in"),
             letters_label = l.t("Palabras por letra", "Words by letter"),
+            dictionary = l.t("Diccionario", "Dictionary"),
             category = l.t("Tipo", "Type"),
             all = l.t("Todos", "All"),
             verbs = l.t("todos los verbos", "all verbs"),
@@ -440,18 +442,24 @@ impl Site {
             .collect();
         let number = e.n.map(|n| format!(r#"<sup>{n}</sup>"#)).unwrap_or_default();
 
-        let senses = |pick: &dyn Fn(&Text) -> Option<&str>| -> String {
-            let all: Vec<&str> = e.senses.iter().filter_map(pick).collect();
-            match all.as_slice() {
-                [] => format!(r#"<p class="pendiente">{}</p>"#, l.t("Traducción en camino.", "Translation on its way.")),
-                [one] => format!("<p>{}</p>", h(one)),
-                many => format!("<ol>{}</ol>", many.iter().map(|s| format!("<li>{}</li>", h(s))).collect::<String>()),
-            }
-        };
+        // One row for each meaning: Spanish on the left, its English on the right.
+        let many = e.senses.len() > 1;
+        let rows: String = e
+            .senses
+            .iter()
+            .enumerate()
+            .map(|(i, s)| {
+                let number = if many { format!(r#"<th scope="row">{}.</th>"#, i + 1) } else { String::new() };
+                let en = s.en.as_deref().map_or_else(
+                    || format!(r#"<td class="pendiente">{}</td>"#, l.t("Traducción en camino.", "Translation on its way.")),
+                    |en| format!(r#"<td lang="en">{}</td>"#, h(en)),
+                );
+                format!(r#"<tr>{number}<td lang="es">{}</td>{en}</tr>"#, h(&s.es))
+            })
+            .collect();
         let translation = section("traduccion", l.t("Traducción", "Translation"), &format!(
-            r#"<div class="idiomas"><div lang="es"><h3>Español</h3>{}</div><div lang="en"><h3>English</h3>{}</div></div>"#,
-            senses(&|s| Some(&s.es)),
-            senses(&|s| s.en.as_deref()),
+            r#"<table class="idiomas"><thead><tr>{}<th scope="col" lang="es">Español</th><th scope="col" lang="en">English</th></tr></thead><tbody>{rows}</tbody></table>"#,
+            if many { "<td></td>" } else { "" },
         ));
 
         let spellings = section("ortografias", l.t("Otras ortografías", "Other spellings"), &self.spellings(l, d, e));
@@ -628,17 +636,18 @@ impl Site {
         )
     }
 
-    /// Non-standard spellings: ACK, then the way each source writes it.
+    /// Non-standard spellings: ACK and INALI; the way each source writes the
+    /// word is one click away.
     fn spellings(&self, l: Locale, d: &Dictionary, e: &Entry) -> String {
-        let mut rows = String::new();
-        let mut row = |name: &str, words: &[String]| {
-            let _ = write!(rows, "<div><dt>{name}</dt><dd>{}</dd></div>", words.iter().map(|w| h(w)).collect::<Vec<_>>().join(", "));
+        let row = |name: &str, words: &[String]| {
+            format!("<div><dt>{name}</dt><dd>{}</dd></div>", words.iter().map(|w| h(w)).collect::<Vec<_>>().join(", "))
         };
+        let mut main = String::new();
         if let Some(ack) = &e.ack {
-            row(r#"<abbr title="Andrews-Campbell-Karttunen">ACK</abbr>"#, &[ack.clone()]);
+            main += &row(r#"<abbr title="Andrews-Campbell-Karttunen">ACK</abbr>"#, std::slice::from_ref(ack));
         }
         if let Some(inali) = &e.inali {
-            row(r#"<abbr title="Instituto Nacional de Lenguas Indígenas">INALI</abbr>"#, &[inali.clone()]);
+            main += &row(r#"<abbr title="Instituto Nacional de Lenguas Indígenas">INALI</abbr>"#, std::slice::from_ref(inali));
         }
         let mut by_variant: Vec<(&str, Vec<String>)> = Vec::new();
         for f in &e.forms {
@@ -650,16 +659,22 @@ impl Site {
                 }
             }
         }
-        for (v, list) in &by_variant {
-            row(&format!("ILV, {}", h(d.short(l, v))), list);
-        }
-        if rows.is_empty() {
+        let others: String = by_variant.iter().map(|(v, list)| row(&format!("ILV, {}", h(d.short(l, v))), list)).collect();
+        if main.is_empty() && others.is_empty() {
             return format!(r#"<p class="pendiente">{}</p>"#, l.t("Se escribe igual en todas las fuentes.", "Written the same in every source."));
         }
-        format!(
-            r#"<p class="caption">{}</p><dl class="dialectos">{rows}</dl>"#,
-            l.t("No estándar: así aparece en otros libros.", "Non-standard: how other books write it.")
-        )
+        let mut out = format!(r#"<p class="caption">{}</p>"#, l.t("No estándar: así aparece en otros libros.", "Non-standard: how other books write it."));
+        if !main.is_empty() {
+            let _ = write!(out, r#"<dl class="dialectos">{main}</dl>"#);
+        }
+        if !others.is_empty() {
+            let _ = write!(
+                out,
+                r#"<details><summary>{}</summary><dl class="dialectos">{others}</dl></details>"#,
+                l.t("Ver cómo la escribe cada fuente", "See how each source writes it"),
+            );
+        }
+        out
     }
 }
 
@@ -669,6 +684,11 @@ fn meaning(l: Locale, t: &Text) -> &str {
         Locale::Es => &t.es,
         Locale::En => t.en.as_deref().unwrap_or(&t.es),
     }
+}
+
+/// The texts of a JSON list.
+fn words(v: &Value) -> Vec<&str> {
+    v.as_array().into_iter().flatten().filter_map(Value::as_str).collect()
 }
 
 fn capital(s: &str) -> String {

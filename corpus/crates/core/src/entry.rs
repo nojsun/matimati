@@ -80,14 +80,23 @@ impl Entry {
 
     /// Its dialects, without repeats, in the order of the forms.
     pub fn variants(&self) -> Vec<&str> {
-        let mut out: Vec<&str> = Vec::new();
-        for f in &self.forms {
-            if !out.contains(&f.v.as_str()) {
-                out.push(&f.v);
-            }
-        }
-        out
+        unique(self.forms.iter().map(|f| f.v.as_str()))
     }
+
+    /// The sources that have it, without repeats.
+    pub fn sources(&self) -> Vec<&str> {
+        unique(self.forms.iter().map(|f| f.source.as_str()))
+    }
+}
+
+fn unique<'a>(all: impl Iterator<Item = &'a str>) -> Vec<&'a str> {
+    let mut out = Vec::new();
+    for x in all {
+        if !out.contains(&x) {
+            out.push(x);
+        }
+    }
+    out
 }
 
 /// Reads the entries of one `.jsonl` file.

@@ -18,6 +18,9 @@ pub struct Row {
     pub n: Option<u32>,
     pub p: Vec<String>,
     pub v: Vec<String>,
+    /// The sources that have the word.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub s: Vec<String>,
     /// Other forms: dialects and the spellings of the sources.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub f: Vec<String>,
@@ -46,6 +49,7 @@ impl From<&Entry> for Row {
             n: e.n,
             p: e.pos.clone(),
             v: e.variants().into_iter().map(String::from).collect(),
+            s: e.sources().into_iter().map(String::from).collect(),
             f,
             es: e.senses.iter().map(|s| s.es.clone()).collect(),
             en: e.senses.iter().filter_map(|s| s.en.clone()).collect(),
@@ -62,6 +66,8 @@ pub struct Filters {
     pub pos: String,
     /// Sub-dialects: one, or all those of a macro-dialect. Empty: any.
     pub variants: Vec<String>,
+    /// The sources of a dictionary. Empty: any.
+    pub sources: Vec<String>,
     pub phrases: bool,
 }
 
@@ -70,6 +76,7 @@ impl Filters {
     fn accept(&self, r: &Row) -> bool {
         (self.pos.is_empty() || r.p.iter().any(|p| *p == self.pos || (self.pos == "v" && p.starts_with('v'))))
             && (self.variants.is_empty() || r.v.iter().any(|v| self.variants.contains(v)))
+            && (self.sources.is_empty() || r.s.iter().any(|s| self.sources.contains(s)))
             && (!self.phrases || r.x)
     }
 }

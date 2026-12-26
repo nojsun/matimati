@@ -12,6 +12,10 @@
     { "id": "istmo", "es": "Náhuatl del Istmo", "en": "Isthmus Nahuatl", "branch": "oriental" },
     { "id": "pipil", "es": "Pipil (nawat)", "en": "Pipil (Nawat)", "branch": "oriental" }
   ],
+  "dictionaries": [
+    { "id": "guerrero-tlamacazapa", "es": "Guerrero y Tlamacazapa (Aburto y Mason, 2005)", "en": "Guerrero and Tlamacazapa (Aburto and Mason, 2005)", "sources": ["ngu-nuz"] },
+    { "id": "mati-mati", "es": "Mati Mati (conjugador y clases)", "en": "Mati Mati (conjugator and classes)", "sources": ["conjugador", "clase"] }
+  ],
   "variants": [
     { "id": "centro", "macro": "central", "iso": "nhn", "es": "Ciudad de México", "en": "Mexico City", "conjugator": "nahuatl" },
     { "id": "tlamacazapa", "macro": "central", "iso": "nuz", "es": "Tlamacazapa", "en": "Tlamacazapa" },

@@ -38,6 +38,13 @@ fn entries_are_complete() {
     let (variants, categories) = (list("variants"), list("categories"));
     let macros = list("macrodialects");
     assert!(language["variants"].as_array().unwrap().iter().all(|v| macros.contains(v["macro"].as_str().unwrap())));
+    let in_a_dictionary: HashSet<&str> = language["dictionaries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|d| d["sources"].as_array().unwrap())
+        .map(|s| s.as_str().unwrap())
+        .collect();
     let all = entries();
     let ids: HashSet<&str> = all.iter().map(|e| e.id.as_str()).collect();
     assert_eq!(ids.len(), all.len(), "two entries share an id");
@@ -45,7 +52,8 @@ fn entries_are_complete() {
         assert!(!e.id.is_empty() && e.id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'), "{}", e.id);
         assert!(!e.pos.is_empty() && !e.senses.is_empty() && !e.forms.is_empty(), "{} is incomplete", e.id);
         assert!(e.pos.iter().all(|p| categories.contains(p)), "{}: {:?}", e.id, e.pos);
-        assert!(e.senses.iter().all(|s| !s.es.is_empty() && s.en.as_deref() != Some("")), "{}", e.id);
+        assert!(e.senses.iter().all(|s| !s.es.is_empty() && s.en.as_deref().is_some_and(|en| !en.is_empty())), "{}", e.id);
+        assert!(e.sources().iter().all(|s| in_a_dictionary.contains(s)), "{}: not in any dictionary of the filter", e.id);
         assert!(e.see.iter().all(|s| ids.contains(s.as_str()) && *s != e.id), "{}: {:?}", e.id, e.see);
         for (variant, source) in e.forms.iter().map(|f| (Some(&f.v), &f.source)).chain(e.examples.iter().map(|x| (None, &x.source))) {
             assert!(variant.map_or(true, |v| variants.contains(v)), "{}: {variant:?}", e.id);
@@ -101,6 +109,8 @@ fn filters_narrow_the_list() {
     let only = |f: Filters| index.search("", &f);
     let verbs = only(Filters { pos: "v".into(), letter: "tl".into(), ..Default::default() });
     assert!(verbs.len() > 100 && verbs.iter().all(|r| r.w.starts_with("tl")));
+    let ours = only(Filters { sources: vec!["conjugador".into(), "clase".into()], ..Default::default() });
+    assert!(ours.len() > 50 && ours.len() < 1000, "{}", ours.len());
     let phrases = only(Filters { phrases: true, ..Default::default() });
     assert!(!phrases.is_empty() && phrases.iter().all(|r| r.x));
     assert!(only(Filters { variants: vec!["tlamacazapa".into()], ..Default::default() }).len() > 1000);
