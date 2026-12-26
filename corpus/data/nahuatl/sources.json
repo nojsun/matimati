@@ -4,6 +4,11 @@
     "es": "Pascual Aburto y David Mason P., «Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa», borrador, SIL International, 2005. CC BY-NC-SA 4.0.",
     "en": "Pascual Aburto and David Mason P., \"Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa\", draft, SIL International, 2005. CC BY-NC-SA 4.0."
   },
+  "molina": {
+    "short": "Molina 1571",
+    "es": "Alonso de Molina, «Vocabulario en lengua mexicana y castellana», México, 1571. Dominio público. El español se escribe con la ortografía de hoy; el saltillo, que Molina no anota, se repone donde se conoce.",
+    "en": "Alonso de Molina, \"Vocabulario en lengua mexicana y castellana\", Mexico, 1571. Public domain. The Spanish is given in today's spelling; the saltillo, which Molina does not write, is restored where it is known."
+  },
   "conjugador": { "short": "Mati Mati", "es": "Conjugador de Mati Mati.", "en": "The Mati Mati conjugator." },
   "clase": { "short": "Mati Mati", "es": "Clases de náhuatl de Mati Mati.", "en": "Mati Mati Nahuatl classes." },
   "gallina": { "short": "La gallina", "es": "«La gallina», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"La gallina\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." },

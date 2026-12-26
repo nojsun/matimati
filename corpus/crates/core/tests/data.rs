@@ -88,7 +88,7 @@ fn verbs_are_cited_without_ki() {
     }
     // Any other verb in ki- has it in its root: kisa, kikinaka…
     for e in entries().iter().filter(|e| e.is_verb() && e.word.starts_with("ki")) {
-        assert!(["kis", "kiaui", "kikinaka", "kimich"].iter().any(|root| e.word.starts_with(root)), "{}", e.word);
+        assert!(["kis", "kiaui", "kikinaka", "kimich", "kikilpi", "kikisoa", "kiyo"].iter().any(|root| e.word.starts_with(root)), "{}", e.word);
     }
 }
 

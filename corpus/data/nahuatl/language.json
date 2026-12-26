@@ -14,10 +14,12 @@
   ],
   "dictionaries": [
     { "id": "guerrero-tlamacazapa", "es": "Guerrero y Tlamacazapa (Aburto y Mason, 2005)", "en": "Guerrero and Tlamacazapa (Aburto and Mason, 2005)", "sources": ["ngu-nuz"] },
+    { "id": "molina", "es": "Molina (1571)", "en": "Molina (1571)", "sources": ["molina"] },
     { "id": "mati-mati", "es": "Mati Mati (conjugador y clases)", "en": "Mati Mati (conjugator and classes)", "sources": ["conjugador", "clase"] }
   ],
   "variants": [
     { "id": "centro", "macro": "central", "iso": "nhn", "es": "Ciudad de México", "en": "Mexico City", "conjugator": "nahuatl" },
+    { "id": "clasico", "macro": "central", "iso": "nci", "es": "Clásico", "en": "Classical" },
     { "id": "tlamacazapa", "macro": "central", "iso": "nuz", "es": "Tlamacazapa", "en": "Tlamacazapa" },
     { "id": "guerrero", "macro": "sur", "iso": "ngu", "es": "Balsas y Montaña de Guerrero", "en": "Balsas and Mountain Guerrero", "short": "Guerrero", "conjugator": "guerrero" },
     { "id": "bajio", "macro": "occidental", "es": "Jalisco y Bajío (extinto)", "en": "Jalisco and Bajío (extinct)", "short": "Bajío", "conjugator": "bajio" },
