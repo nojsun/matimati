@@ -15,7 +15,8 @@
   "dictionaries": [
     { "id": "guerrero-tlamacazapa", "es": "Guerrero y Tlamacazapa (Aburto y Mason, 2005)", "en": "Guerrero and Tlamacazapa (Aburto and Mason, 2005)", "sources": ["ngu-nuz"] },
     { "id": "molina", "es": "Molina (1571)", "en": "Molina (1571)", "sources": ["molina"] },
-    { "id": "mecayapan", "es": "Mecayapan y Tatahuicapan (ILV, 2002)", "en": "Mecayapan and Tatahuicapan (ILV, 2002)", "sources": ["nhx"] }
+    { "id": "mecayapan", "es": "Mecayapan y Tatahuicapan (ILV, 2002)", "en": "Mecayapan and Tatahuicapan (ILV, 2002)", "sources": ["nhx"] },
+    { "id": "michoacan", "es": "Michoacán (Sischo y Hollenbach, 2015)", "en": "Michoacán (Sischo and Hollenbach, 2015)", "sources": ["ncl"] }
   ],
   "variants": [
     { "id": "centro", "macro": "central", "iso": "nhn", "es": "Ciudad de México", "en": "Mexico City", "conjugator": "nahuatl" },
@@ -23,6 +24,7 @@
     { "id": "tlamacazapa", "macro": "central", "iso": "nuz", "es": "Tlamacazapa", "en": "Tlamacazapa" },
     { "id": "guerrero", "macro": "sur", "iso": "ngu", "es": "Balsas y Montaña de Guerrero", "en": "Balsas and Mountain Guerrero", "short": "Guerrero", "conjugator": "guerrero" },
     { "id": "bajio", "macro": "occidental", "es": "Jalisco y Bajío (extinto)", "en": "Jalisco and Bajío (extinct)", "short": "Bajío", "conjugator": "bajio" },
+    { "id": "michoacan", "macro": "occidental", "iso": "ncl", "es": "Michoacán", "en": "Michoacán" },
     { "id": "mecayapan", "macro": "istmo", "iso": "nhx", "es": "Mecayapan", "en": "Mecayapan", "conjugator": "mecayapan" }
   ],
   "categories": [
@@ -30,7 +32,7 @@
     { "id": "sp", "es": "sustantivo con dueño", "en": "possessed noun",
       "use": { "es": "Se dice siempre con dueño: el prefijo señala de quién es (no- «mi», mo- «tu», i- «su»).", "en": "Always said with an owner: the prefix says whose it is (no- \"my\", mo- \"your\", i- \"his, her\")." } },
     { "id": "vt", "es": "verbo transitivo", "en": "transitive verb",
-      "use": { "es": "Lleva objeto. Aquí aparece con tla- («algo»), o ta- en Mecayapan; con un objeto dicho, cambia por k- o ki- («lo, la»).", "en": "Takes an object. It is listed here with tla- (\"something\"), or ta- in Mecayapan; when the object is named, it becomes k- or ki- (\"it\")." } },
+      "use": { "es": "Lleva objeto. Aquí aparece con tla- («algo»), ta- en Mecayapan o ła- en el náhuatl occidental; con un objeto dicho, cambia por k- o ki- («lo, la»).", "en": "Takes an object. It is listed here with tla- (\"something\"), ta- in Mecayapan or ła- in Western Nahuatl; when the object is named, it becomes k- or ki- (\"it\")." } },
     { "id": "vi", "es": "verbo intransitivo", "en": "intransitive verb",
       "use": { "es": "No lleva objeto: solo necesita el prefijo de quien hace la acción.", "en": "Takes no object: it only needs the prefix of the person who does it." } },
     { "id": "vr", "es": "verbo reflexivo", "en": "reflexive verb",

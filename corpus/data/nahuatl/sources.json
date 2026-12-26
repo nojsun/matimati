@@ -14,6 +14,11 @@
     "es": "Carl Wolgemuth, Marilyn Minter de Wolgemuth, Plácido Hernández Pérez, Esteban Pérez Ramírez y Christopher Hurst Upton, «Diccionario náhuatl de los municipios de Mecayapan y Tatahuicapan de Juárez, Veracruz», 2.ª ed. electrónica, © Instituto Lingüístico de Verano, 2002. Sus artículos se citan sin alterarlos y sin fines de lucro, como piden sus condiciones; la ortografía Tlâjkuilolpamitl y el inglés son de Mati Mati.",
     "en": "Carl Wolgemuth, Marilyn Minter de Wolgemuth, Plácido Hernández Pérez, Esteban Pérez Ramírez and Christopher Hurst Upton, \"Diccionario náhuatl de los municipios de Mecayapan y Tatahuicapan de Juárez, Veracruz\", 2nd electronic ed., © Instituto Lingüístico de Verano, 2002. Its articles are quoted unaltered and not for profit, as its terms ask; the Tlâjkuilolpamitl spelling and the English are Mati Mati's."
   },
+  "ncl": {
+    "short": "Sischo y Hollenbach 2015",
+    "es": "Guillermo Sischo H. (compilador) y Elena Erickson de Hollenbach (editora), «Vocabulario del náhuatl de Michoacán», borrador, SIL International, 2015. CC BY-NC-SA 4.0. Adaptado: escribimos las palabras y las frases en Tlâjkuilolpamitl con ł, corregimos erratas del español y añadimos el inglés.",
+    "en": "Guillermo Sischo H. (compiler) and Elena Erickson de Hollenbach (editor), \"Vocabulario del náhuatl de Michoacán\", draft, SIL International, 2015. CC BY-NC-SA 4.0. Adapted: we write the words and phrases in Tlâjkuilolpamitl with ł, corrected slips in the Spanish and added the English."
+  },
   "conjugador": { "short": "Mati Mati", "es": "Conjugador de Mati Mati.", "en": "The Mati Mati conjugator." },
   "clase": { "short": "Mati Mati", "es": "Clases de náhuatl de Mati Mati.", "en": "Mati Mati Nahuatl classes." },
   "gallina": { "short": "La gallina", "es": "«La gallina», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"La gallina\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." },
