@@ -90,28 +90,28 @@ url = "https://nojsun.github.io/matimati/conjugator/zh/"
 [[projects]]
 id = "corpus"
 image = "img/proyectos/corpus.svg"
-url = "https://nojsun.github.io/matimati/corpus/nahuatl/"
+url = "https://nojsun.github.io/matimati/corpus/"
 tool = true
 
 [projects.text.es]
 name = "Corpus"
-tag = "Diccionario"
-description = "Busca una palabra en náhuatl, español o inglés y descubre sus ortografías, los dialectos que la usan, frases y su conjugación."
-button = "Abre el diccionario"
+tag = "Diccionarios"
+description = "Diccionarios de lenguas indígenas: elige una lengua, busca una palabra y descubre su traducción, sus dialectos, su uso y frases."
+button = "Abre los diccionarios"
 
 [projects.text.en]
 name = "Corpus"
-tag = "Dictionary"
-description = "Look up a word in Nahuatl, Spanish or English and find its spellings, the dialects that use it, phrases and its conjugation."
-button = "Open the dictionary"
-url = "https://nojsun.github.io/matimati/corpus/en/nahuatl/"
+tag = "Dictionaries"
+description = "Dictionaries of Indigenous languages: pick a language, look up a word and find its translation, dialects, use and phrases."
+button = "Open the dictionaries"
+url = "https://nojsun.github.io/matimati/corpus/en/"
 
 [projects.text.zh]
 name = "Corpus"
 tag = "词典"
-description = "用纳瓦特尔语、西班牙语或英语查词，了解它的各种拼写、使用它的方言、例句和动词变位。提供英语和西班牙语界面。"
+description = "原住民语言词典：选择一种语言，查找单词，了解它的翻译、方言、用法和例句。提供英语和西班牙语界面。"
 button = "打开词典"
-url = "https://nojsun.github.io/matimati/corpus/en/nahuatl/"
+url = "https://nojsun.github.io/matimati/corpus/en/"
 
 [[projects]]
 id = "buul"

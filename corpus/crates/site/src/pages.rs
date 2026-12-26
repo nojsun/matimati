@@ -219,7 +219,7 @@ impl Site {
 <header class="hud"><div class="wrap hud__bar">
 <a class="brand pill pill--panel" href="{home}"><span class="mati-logo logo" aria-hidden="true"></span><span>Corpus</span></a>
 <nav class="pill-group hud__nav" aria-label="{nav}"><ul>
-<li><a href="{nahuatl}"{at_nahuatl}>Náhuatl</a></li>
+<li><a href="{home}"{at_languages}>{languages_name}</a></li>
 <li><a href="{conjugator}">{conjugator_label}</a></li>
 <li><a href="{main_site}">Mati Mati</a></li>
 </ul></nav>
@@ -248,8 +248,8 @@ impl Site {
             title = h(&p.title),
             description = h(&p.description),
             home = self.url(l, ""),
-            nahuatl = self.url(l, "nahuatl/"),
-            at_nahuatl = here(p.path == "nahuatl/"),
+            languages_name = l.t("Lenguas", "Languages"),
+            at_languages = here(p.path.is_empty()),
             conjugator = self.mati(l.t("conjugator/", "conjugator/en/")),
             conjugator_label = l.t("Conjugador", "Conjugator"),
             nav = l.t("Principal", "Main"),
@@ -297,18 +297,19 @@ impl Site {
 <h1>Corpus</h1>
 <p class="lead">{}</p>
 </div>
-<ul class="lenguas">{cards}<li><div class="lengua lengua--pronto"><span class="lengua__nombre">Maya</span><strong>{}</strong><span class="caption">{}</span></div></li></ul>
+<ul class="lenguas">{cards}<li><div class="lengua lengua--pronto"><span class="lengua__nombre">{}</span><strong>{}</strong><span class="caption">{}</span></div></li></ul>
 </section>"#,
             l.t(
                 "Diccionarios en línea de lenguas indígenas: cada palabra con sus traducciones, sus dialectos, su uso y frases reales.",
                 "Online dictionaries of Indigenous languages: every word with its translations, dialects, use and real phrases."
             ),
+            l.t("Más lenguas", "More languages"),
             l.t("Más adelante", "Later on"),
-            l.t("Es la siguiente lengua que queremos sumar.", "The next language we want to add."),
+            l.t("Vamos a sumar maya y muchas otras.", "We will add Maya and many others."),
         );
         self.render(l, Page {
             title: l.t("Corpus · Diccionarios de Mati Mati", "Corpus · Mati Mati dictionaries").into(),
-            description: l.t("Diccionarios en línea de lenguas indígenas, empezando por el náhuatl.", "Online dictionaries of Indigenous languages, starting with Nahuatl.").into(),
+            description: l.t("Diccionarios en línea de lenguas indígenas, con sus dialectos, su uso y frases.", "Online dictionaries of Indigenous languages, with dialects, use and phrases.").into(),
             path: String::new(),
             body,
             script: false,
