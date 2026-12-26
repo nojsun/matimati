@@ -3,6 +3,7 @@
 //! ```text
 //! dist/index.html                the languages of Corpus
 //! dist/nahuatl/index.html        the dictionary: search and browse
+//! dist/nahuatl/acerca/           the language, the spelling and the dialects
 //! dist/nahuatl/<word>/           one page per word
 //! dist/nahuatl/index.json        what the search needs, loaded by the page
 //! dist/en/...                    the same pages in English
@@ -118,6 +119,7 @@ fn build(root: &Path, opts: &Options) -> Result<usize, String> {
             entries,
             read_json(&folder.join("language.json"))?,
             read_json(&folder.join("sources.json"))?,
+            read_json(&folder.join("about.json"))?,
             &root.join("../coniugatio/data/languages"),
         )?;
 
@@ -130,6 +132,7 @@ fn build(root: &Path, opts: &Options) -> Result<usize, String> {
             let dir = out.join(locale.folder());
             write(&dir.join("index.html"), &site.home(locale, &[&dictionary]))?;
             write(&dir.join(slug).join("index.html"), &site.dictionary(locale, &dictionary))?;
+            write(&dir.join(slug).join(pages::ABOUT).join("index.html"), &site.about(locale, &dictionary))?;
             for e in &dictionary.entries {
                 write(&dir.join(slug).join(&e.id).join("index.html"), &site.word(locale, &dictionary, e))?;
             }

@@ -219,7 +219,7 @@
       }
     ],
     "notes": [
-      "El circunflejo no cambia el sonido: indica que esa vocal absorbió a otra al formarse la palabra. No + iknitl → nôkniu «mi hermano»; tla + ijtoa → tlâjtoa «hablar».",
+      "El circunflejo no cambia el sonido: indica que esa vocal absorbió a otra al formarse la palabra. No + iknitl → nôkniu «mi hermano»; tla + ijtoa → tlâjtoa «hablar»; ki + itta → kîtta «lo ve». Nunca se escriben dos vocales iguales juntas.",
       "La u es siempre consonante, como la w: uakax, siuatl. Ku se lee [kʷ]: kualli «bueno».",
       "Las vocales largas no se escriben.",
       "La pronunciación aparece entre corchetes con el Alfabeto Fonético Internacional (AFI)."
@@ -388,7 +388,7 @@
       {
         "type": "pairs",
         "title": "Las vocales que se funden",
-        "description": "Cuando un prefijo con vocal se junta con un verbo que empieza con i, la i desaparece y la otra vocal lleva circunflejo.",
+        "description": "Cuando un prefijo con vocal se junta con un verbo que empieza con i, la i desaparece y la otra vocal lleva circunflejo, también si es otra i. Nunca se escriben dos vocales iguales juntas.",
         "items": [
           {
             "text": "tla + ijtoa → tlâjtoa",
@@ -401,6 +401,10 @@
           {
             "text": "to + itta → tôtta",
             "translation": "nos vemos"
+          },
+          {
+            "text": "ki + itta → kîtta",
+            "translation": "lo ve"
           },
           {
             "text": "no + iknitl → nôkniu",

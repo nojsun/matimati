@@ -110,7 +110,7 @@
       }
     ],
     "notes": [
-      "The circumflex doesn't change the sound: it shows that this vowel absorbed another when the word was formed. No + iknitl → nôkniu «my brother»; tla + ijtoa → tlâjtoa «speak».",
+      "The circumflex doesn't change the sound: it shows that this vowel absorbed another when the word was formed. No + iknitl → nôkniu «my brother»; tla + ijtoa → tlâjtoa «speak»; ki + itta → kîtta «he/she sees it». A vowel is never written twice.",
       "U is always a consonant, like w: uakax, siuatl. Ku is read [kʷ]: kualli «good».",
       "Long vowels are not written.",
       "Pronunciation is shown in brackets with the International Phonetic Alphabet (IPA)."
@@ -224,7 +224,7 @@
       },
       {
         "title": "Vowels that merge",
-        "description": "When a prefix ending in a vowel meets a verb that starts with i, the i disappears and the other vowel takes a circumflex.",
+        "description": "When a prefix ending in a vowel meets a verb that starts with i, the i disappears and the other vowel takes a circumflex, even if it is another i. A vowel is never written twice.",
         "items": [
           {
             "translation": "speak"
@@ -234,6 +234,9 @@
           },
           {
             "translation": "see you"
+          },
+          {
+            "translation": "he/she sees it"
           },
           {
             "translation": "my brother"

@@ -183,3 +183,22 @@
 /* Cards that start from Spanish or English. */
 .ficha .ficha__primera { font-family: var(--font-titulo); font-weight: 600; font-size: 20px; line-height: 1.3; }
 .ficha .ficha__segunda { font-size: 17px; }
+
+/* ---------- About the language ---------- */
+.acerca .palabra__cabeza h1 { font-size: clamp(32px, 5vw, 48px); color: var(--serie-titulo); }
+.acerca .dato > h2 { font-size: 30px; }
+.acerca .dato > h3, .rama > h3 { font-size: 20px; margin-top: 12px; }
+.acerca .dato > ul:not([class]) { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 68ch; }
+.acerca .fichas { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.tabla { overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { text-align: left; vertical-align: baseline; padding: 9px 16px 9px 0; }
+.tabla thead { border-bottom: 3px solid var(--serie-solido); }
+:root[data-theme="dark"] .tabla thead { border-color: var(--serie-trazo); }
+.tabla thead th { font: 600 15px/1.3 var(--font-titulo); color: var(--muted); }
+.tabla tbody tr { border-bottom: 1px solid var(--line); }
+.rama { display: grid; gap: 12px; }
+.rama__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.rama__macro { padding: 18px 22px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.rama__macro h4 { margin: 0 0 8px; font-size: 18px; }
+.rama__macro ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 16px; line-height: 1.4; }

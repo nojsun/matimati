@@ -19,6 +19,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::circumflex::{join, join_equal};
 use crate::conjugate::{Error, Options, Person, Result as Conjugated, Row, Table};
 use crate::spanish;
 
@@ -227,17 +228,20 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
     };
     let object = match verb.object {
         Object::None | Object::La => "",
-        // ki- keeps its i before two consonants: nikijtoua «lo digo».
-        Object::Ki if core.starts_with('j') => "ki",
+        // No word starts with j: here it had an i, which ki- absorbs
+        // (nikîjtoua «lo digo»).
+        Object::Ki if core.starts_with('j') => "kî",
+        // ki- fuses with an i: ki + ita → kîta.
+        Object::Ki if core.starts_with('i') => "ki",
         // nik-, tik-, ki-, ankik-: k after the subject's vowel.
         Object::Ki if subj.ends_with(is_vowel) => "k",
         Object::Ki => "ki",
         Object::Mo => "mo",
     };
     // A vowel that absorbs another takes the circumflex: ni + ajsi → nâjsi.
-    let word = crate::circumflex::join(&subj, &crate::circumflex::join(object, &core)).replace("kk", "jk");
+    let word = join(&subj, &join(object, &core)).replace("kk", "jk");
     Some(match form {
-        Form::Preterite | Form::Pluperfect => format!("o{word}"),
+        Form::Preterite | Form::Pluperfect => join_equal("o", &word),
         Form::Optative => format!("ma {word}"),
         _ => word,
     })
@@ -434,7 +438,7 @@ mod tests {
         assert_eq!(r.tables[0].rows[1].es_singular.as_deref(), Some("tú lo haces"));
         assert_eq!(forms("kichiua", "preterite", 1).0, "otikchiua");
         assert_eq!(forms("kichiua", "imperative", 1).0, "xikchiua");
-        assert_eq!(forms("kijtoua", "present", 0).0, "nikijtoua");
+        assert_eq!(forms("kijtoua", "present", 0).0, "nikîjtoua");
         assert_eq!(forms("łajtoua", "future", 0).0, "niłâjtos");
         assert_eq!(forms("kineltoka", "future", 1).0, "tikneltokas");
     }

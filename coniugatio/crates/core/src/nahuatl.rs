@@ -261,11 +261,12 @@ enum Piece {
 
 /// Joins morphemes, applying the vowel rules at each boundary:
 /// - a weak i at the start of the verb is absorbed by a preceding vowel,
-///   which takes a circumflex unless it is also i (tla + ijtoa → tlâjtoa,
-///   to + itta → tôtta, ki + itta → kitta);
+///   which takes a circumflex (tla + ijtoa → tlâjtoa, to + itta → tôtta,
+///   ki + itta → kîtta);
 /// - the i of ni-/ti-/xi- drops before a vowel, which takes the circumflex
-///   (ni + ajsi → nâjsi);
-/// - the vowel of tla-/te-/no-/mo-/to- drops before a vowel, likewise.
+///   (ni + ajsi → nâjsi, ni + itta → nîtta);
+/// - the vowel of tla-/te-/no-/mo-/to- drops before a vowel, likewise;
+/// - the o- of the past only fuses with another o (o + olin → ôlin).
 fn assemble(pieces: &[(Piece, String)], weak: bool) -> String {
     let mut out: Vec<char> = Vec::new();
     let mut prev: Option<Piece> = None;
@@ -275,19 +276,15 @@ fn assemble(pieces: &[(Piece, String)], weak: bool) -> String {
             continue;
         }
         let meet = out.last().is_some_and(|&c| is_vowel(c)) && is_vowel(next[0]);
-        if meet && prev != Some(Piece::Antecessive) {
-            let before = plain(*out.last().unwrap());
+        let before = out.last().map_or(' ', |&c| plain(c));
+        if meet && (prev != Some(Piece::Antecessive) || before == plain(next[0])) {
             if *kind == Piece::Verb && weak && next[0] == 'i' {
                 next.remove(0);
-                if before != 'i' {
-                    let last = out.len() - 1;
-                    out[last] = hat(before);
-                }
+                let last = out.len() - 1;
+                out[last] = hat(before);
             } else {
                 out.pop();
-                if plain(next[0]) != before {
-                    next[0] = hat(next[0]);
-                }
+                next[0] = hat(next[0]);
             }
         }
         out.extend(next);
@@ -336,13 +333,14 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
         subject = "am".into();
     }
 
-    // ki- is k- after a subject vowel or before a vowel (§5.1.3).
+    // ki- is k- after a subject vowel or before a vowel (§5.1.3), but it
+    // fuses with an i: ki + ijtoa → kîjtoa, ni + ki + itta → nikîtta.
     let object = match verb.object {
         Object::None => String::new(),
         Object::Ki => {
             let after_vowel = subject.ends_with(|c: char| is_vowel(c));
             let before_vowel = stem.starts_with(|c: char| is_vowel(c));
-            if after_vowel || before_vowel {
+            if !stem.starts_with('i') && (after_vowel || before_vowel) {
                 "k".into()
             } else {
                 "ki".into()
@@ -361,7 +359,8 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
     pieces.push((Piece::Object, object));
     pieces.push((Piece::Verb, stem));
     pieces.push((Piece::Suffix, if plural { pl } else { sg }.to_string()));
-    let word = assemble(&pieces, verb.weak);
+    // Two k together are written jk: ni + k + kua → nijkua.
+    let word = assemble(&pieces, verb.weak).replace("kk", "jk");
 
     Some(match form {
         Form::Optative if !second => format!("ma {word}"),
@@ -621,9 +620,9 @@ mod tests {
         assert_eq!(build(&itta, Form::Future, 0, true).unwrap(), "titôttaskej");
         assert_eq!(build(&itta, Form::Present, 0, false).unwrap(), "ninôtta");
         let see = verb("itta", Object::Ki, None, true);
-        assert_eq!(build(&see, Form::Present, 2, false).unwrap(), "kitta");
-        assert_eq!(build(&see, Form::Present, 0, false).unwrap(), "nikitta");
-        assert_eq!(build(&see, Form::Preterite, 0, false).unwrap(), "onikittak");
+        assert_eq!(build(&see, Form::Present, 2, false).unwrap(), "kîtta");
+        assert_eq!(build(&see, Form::Present, 0, false).unwrap(), "nikîtta");
+        assert_eq!(build(&see, Form::Preterite, 0, false).unwrap(), "onikîttak");
     }
 
     #[test]
@@ -661,7 +660,7 @@ mod tests {
         let ixmati = verb("ixmati", Object::Ki, None, false);
         assert_eq!(
             build(&ixmati, Form::Future, 0, false).unwrap(),
-            "nikixmatis"
+            "nikîxmatis"
         );
     }
 
@@ -753,7 +752,7 @@ mod tests {
             ..Default::default()
         };
         let r = c.conjugate_with("ijkuiloa", &opts).unwrap();
-        assert_eq!(r.tables[0].rows[0].singular, "nikijkuiloa");
+        assert_eq!(r.tables[0].rows[0].singular, "nikîjkuiloa");
     }
 
     #[test]
@@ -784,7 +783,8 @@ mod tests {
         let (ni, ye, es) = present("kichiua");
         assert_eq!((ni.as_str(), ye.as_str()), ("nikchiua", "kichiua"));
         assert_eq!(es.as_deref(), Some("yo lo hago"));
-        assert_eq!(present("kijtoa").1, "kijtoa");
-        assert_eq!(present("kitta").0, "nikitta");
+        assert_eq!(present("kijtoa").1, "kîjtoa");
+        assert_eq!(present("kitta").0, "nikîtta");
+        assert_eq!(present("kikua").0, "nijkua");
     }
 }

@@ -15,7 +15,7 @@
   "lang_code": "ngu",
   "conjugator": {
     "label": "Verbo",
-    "hint": "Escribe el verbo como en el diccionario, con su objeto: tlachiua «hacer», tlapiya «tener», kochi «dormir», notlaloua «correr». Si escribes ki- (kipiya, kijtoa), se conjuga con «lo».",
+    "hint": "Escribe el verbo como en el diccionario, con su objeto: tlachiua «hacer», tlapiya «tener», kochi «dormir», notlaloua «correr». Si escribes ki- (kipiya, kîjtoa), se conjuga con «lo».",
     "placeholder": "tlachiua",
     "keyboard": [],
     "own": {
@@ -51,10 +51,10 @@
   "about": [
     "El náhuatl de Guerrero se habla en la Montaña y el centro del estado. Esta página sigue la variante de la montaña baja, la de las lecturas del libro Nijpoua iuan nitlajkuiloua nauatl (2024).",
     "Es la variante más cercana a la que enseñamos en las clases de Mati Mati, y de ella vienen muchas de nuestras lecturas.",
-    "Su verbo se parece mucho al del centro: el pasado lleva o- y tiene cuatro clases (okitak «lo vio», okis «salió», onotlaloj «corrió», otlakuaj «comió»). Lo que más cambia es el reflexivo: nimo-, timo- y tito-, pero no- para la tercera persona."
+    "Su verbo se parece mucho al del centro: el pasado lleva o- y tiene cuatro clases (okîtak «lo vio», okis «salió», onotlaloj «corrió», otlakuaj «comió»). Lo que más cambia es el reflexivo: nimo-, timo- y tito-, pero no- para la tercera persona."
   ],
   "orthography": {
-    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: 4 vocales y 14 consonantes. La j es el saltillo y la u suena como w. El circunflejo (â, ê, î, ô) marca una vocal que absorbió a otra al juntarse dos piezas de la palabra: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. Si las dos vocales son iguales no se marca: ki + ijtoa → kijtoa.",
+    "intro": "Usamos el Tlajkuilolpamitl, la escritura de la SEP: 4 vocales y 14 consonantes. La j es el saltillo y la u suena como w. El circunflejo (â, ê, î, ô) marca una vocal que absorbió a otra al juntarse dos piezas de la palabra: tla + ijtoa → tlâjtoa, ni + ajsi → nâjsi. También cuando las dos vocales son iguales: ki + ijtoa → kîjtoa. Nunca se escriben dos vocales iguales juntas.",
     "letters": [
       {
         "letter": "a",
@@ -189,7 +189,7 @@
       }
     ],
     "notes": [
-      "La terminación -oa también se escribe -oua: kijtoa, notlaloua. Las dos formas se leen igual.",
+      "La terminación -oa también se escribe -oua: kîjtoa, notlaloua. Las dos formas se leen igual.",
       "Ki- delante de consonante suele sonar j: nikpiya se oye y a veces se escribe nijpiya, como en el título del libro (Nijpoua).",
       "Dos k juntas se escriben jk: ti + k + kua → tijkua «lo comes». En el libro aparecen como kk (xikkita).",
       "Al final de algunas palabras la i se oye e: amoxtli y amoxtle, kuajli y kuajle.",
@@ -289,7 +289,7 @@
             ]
           }
         ],
-        "note": "Ki- es k- después de una vocal o antes de una: nikpiya, kita. Algunos hablantes dicen in- por an-: inkinekij «lo quieren ustedes»."
+        "note": "Ki- es k- después de una vocal (nikpiya) y se funde con una i: ki + ita → kîta. Algunos hablantes dicen in- por an-: inkinekij «lo quieren ustedes»."
       },
       {
         "type": "cards",
@@ -307,8 +307,8 @@
                 "meaning": "se rió"
               },
               {
-                "from": "kita",
-                "to": "okitak",
+                "from": "kîta",
+                "to": "okîtak",
                 "meaning": "lo vio"
               }
             ]
@@ -374,7 +374,7 @@
             "translation": "no escribas"
           },
           {
-            "text": "ma kita",
+            "text": "ma kîta",
             "translation": "que lo vea"
           }
         ]
@@ -490,7 +490,7 @@
             "affix": "-k, -kej · Ø, -kej · -j, -jkej",
             "kind": "sufijo",
             "meaning": "Pretérito, según la clase del verbo",
-            "example": "okitak",
+            "example": "okîtak",
             "translation": "lo vio"
           },
           {

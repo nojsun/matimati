@@ -5,7 +5,7 @@
   "summary": "韦拉克鲁斯州南部圣玛尔塔山区的纳瓦特尔语。说这种语言的人称它为 melajtajtol，意思是「正直的话」。中部纳瓦特尔语说 tl 的地方它说 t，过去时也不加 o-。",
   "conjugator": {
     "label": "动词",
-    "hint": "按词典的写法输入动词：带宾语的动词以 ta- 开头，比如 taita「看」、tachiua「做」、takua「吃东西」；其他的单独写，比如 kochi「睡觉」。如果输入 ki-（kita，kikua），就会带上「它」来变位。也可以按语言学暑期学院（SIL）语法书的写法输入：tajtohua，quita，tacua。",
+    "hint": "按词典的写法输入动词：带宾语的动词以 ta- 开头，比如 taita「看」、tachiua「做」、takua「吃东西」；其他的单独写，比如 kochi「睡觉」。如果输入 ki-（kîta，kikua），就会带上「它」来变位。也可以按语言学暑期学院（SIL）语法书的写法输入：tajtohua，quita，tacua。",
     "own": {
       "hint": "输入任意动词的词根、它的中文意思，以及它是否带宾语。我们会用梅卡亚潘纳瓦特尔语的规则为它变位。",
       "label": "动词词根",
@@ -19,7 +19,7 @@
       },
       {
         "id": "ki",
-        "label": "带 ki-「它」：kita（来自 taita）"
+        "label": "带 ki-「它」：kîta（来自 taita）"
       },
       {
         "id": "ta",
@@ -123,7 +123,7 @@
       "长元音和重音不标出：SIL 写 mâltiá，我们写 maltia。",
       "元音之间的辅音往往会变软：k 读作 [ɡ]，t 读作 [d]，u 读作 [b]。所以 tamakaj「他给了」读作 [tamagaʔ]，tajtakaj「男人们」读作 [tahtagaʔ]，yekin「刚才」读作 [jegin]。纳瓦特尔语的拼写不用 g、b、d：我们写 k、u、t，如果你输入了 g、b、d，变位器会自动改过来。",
       "两个 k 连在一起写作 jk：ni + k + kua → nijkua「我吃它」。",
-      "抑扬符（â、ê、î、ô）表示词的两个部分相接时吸收了另一个元音的元音：ta + ijtoua → tâjtoua「说话」，ni + asi → nâsi「我到」。两个元音相同时不标：ki + ijtoua → kijtoua。",
+      "抑扬符（â、ê、î、ô）表示词的两个部分相接时吸收了另一个元音的元音：ta + ijtoua → tâjtoua「说话」，ni + asi → nâsi「我到」。两个元音相同时也一样：ki + ijtoua → kîjtoua。同一个元音从不连写两次。",
       "r 和 ñ 只出现在少数词里：xorpa「出声地吸」，ñeñejpa「像婴儿一样哭」。",
       "发音用国际音标（IPA）写在方括号里。"
     ]
@@ -186,7 +186,7 @@
             "label": "他们"
           }
         ],
-        "note": "元音前，ni- 和 ti- 去掉 i，后面的元音加抑扬符（nâsi「我到」，tâsi「你到」）；an- 变成 am-（amasij「你们到」）。Ki- 在元音前和主语后变成 k-：kita，nikmati；k + k 写作 jk：nijkua「我吃它」。Mo- 用于所有人称：nimotalia「我坐下」。"
+        "note": "元音前，ni- 和 ti- 去掉 i，后面的元音加抑扬符（nâsi「我到」，tâsi「你到」）；an- 变成 am-（amasij「你们到」）。Ki- 在主语后变成 k-（nikmati），遇到 i 时与它合并：ki + ita → kîta；k + k 写作 jk：nijkua「我吃它」。Mo- 用于所有人称：nimotalia「我坐下」。"
       },
       {
         "title": "五种变位",

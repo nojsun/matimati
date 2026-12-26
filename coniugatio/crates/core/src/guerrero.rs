@@ -17,6 +17,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::circumflex::{absorb_weak, join, join_equal};
 use crate::conjugate::{Error, Options, Person, Result as Conjugated, Row, Table};
 use crate::spanish;
 
@@ -264,9 +265,10 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
     let object = match verb.object {
         Object::None => String::new(),
         Object::Ki => {
-            if verb.weak && stem.starts_with('i') {
-                stem.remove(0);
-                "ki".into()
+            // ki- fuses with an i: ki + ijtoa → kîjtoa, ki + ita → kîta.
+            if stem.starts_with('i') {
+                stem = join("ki", &stem);
+                String::new()
             } else if subject.ends_with(is_vowel) || stem.starts_with(is_vowel) {
                 "k".into()
             } else {
@@ -275,7 +277,7 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
         }
         // tla + ijtoa → tlâjtoa: the a absorbs the i and takes the circumflex.
         Object::Tla if verb.weak && stem.starts_with('i') => {
-            stem = crate::circumflex::absorb_weak("tla", &stem);
+            stem = absorb_weak("tla", &stem);
             String::new()
         }
         Object::Tla => "tla".into(),
@@ -284,9 +286,9 @@ fn build(verb: &Verb, form: Form, person: usize, plural: bool) -> Option<String>
     // Two k together are written jk, as in all our Tlajkuilolpamitl pages:
     // ti + k + kua → tijkua (the booklet writes kk: xikkita).
     // A subject before a vowel fuses with it: ni + ajsi → nâjsi.
-    let word = crate::circumflex::join(subject, &format!("{object}{stem}")).replace("kk", "jk");
+    let word = join(subject, &join_equal(&object, &stem)).replace("kk", "jk");
     Some(match form {
-        Form::Preterite => format!("o{word}"),
+        Form::Preterite => join_equal("o", &word),
         Form::Optative if !second => format!("ma {word}"),
         Form::Prohibitive => format!("maka {word}"),
         _ => word,
@@ -443,8 +445,8 @@ mod tests {
         assert_eq!(forms("kipiya", "imperfect", 2).0, "kipiyaya");
         assert_eq!(forms("kipiya", "conditional", 0).0, "nikpiyaskiya");
         assert_eq!(forms("kipiya", "future", 0).1, "tikpiyaskej");
-        assert_eq!(forms("kita", "preterite", 2), ("okitak".into(), "okitakej".into()));
-        assert_eq!(forms("kita", "optative", 1).0, "xikita");
+        assert_eq!(forms("kita", "preterite", 2), ("okîtak".into(), "okîtakej".into()));
+        assert_eq!(forms("kita", "optative", 1).0, "xikîta");
         assert_eq!(forms("kisa", "preterite", 2).0, "okis");
         assert_eq!(forms("uetska", "preterite", 2).0, "ouetskak");
         assert_eq!(forms("kimaka", "preterite", 2).0, "okimakak");
@@ -459,7 +461,7 @@ mod tests {
         assert_eq!(forms("ajsi", "present", 0).0, "nâjsi");
         assert_eq!(forms("ajsi", "optative", 1).0, "xâjsi");
         assert_eq!(forms("tlajtoa", "present", 0).0, "nitlâjtoa");
-        assert_eq!(forms("kijtoa", "present", 0).0, "nikijtoa");
+        assert_eq!(forms("kijtoa", "present", 0).0, "nikîjtoa");
         assert_eq!(forms("tlapiya", "present", 0).0, "nitlapiya");
         assert_eq!(forms("tlaita", "preterite", 2).0, "otlaitak");
         assert_eq!(forms("kimakasi", "neg-present", 0).0, "amo nikmakasi");
@@ -484,9 +486,9 @@ mod tests {
         let c = guerrero();
         let r = c.conjugate("kijtoa").unwrap();
         assert!(r.known);
-        assert_eq!(r.tables[0].rows[0].singular, "nikijtoa");
+        assert_eq!(r.tables[0].rows[0].singular, "nikîjtoa");
         let pret = r.tables.iter().find(|t| t.id == "preterite").unwrap();
-        assert_eq!(pret.rows[2].singular, "okijtoj");
+        assert_eq!(pret.rows[2].singular, "okîjtoj");
         assert_eq!(c.conjugate("kikua").unwrap().tables[0].rows[1].singular, "tijkua");
         assert_eq!(to_sep("tlahtoa"), "tlajtoa");
         assert_eq!(to_sep("quipiya"), "kipiya");

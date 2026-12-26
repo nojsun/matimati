@@ -18,7 +18,7 @@ The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish an
 - The headword is the **most common form** (kuauitl, not kojtli).
 - **Transitive verbs** are cited with tla- (kikua → tlakua). Intransitive verbs keep their form, reflexive ones take mo-.
 - A circumflex marks a vowel that absorbed another one: tla + ijkuiloa → tlâjkuiloa.
-- **No vowel is written twice**, in words or phrases. Inside one piece of a word it is a single vowel (Molina's aacini → asini); where two pieces meet with the same vowel it takes the circumflex (a + altia → âltia, te + ejekatl → têjekatl). `one_vowel` in `tools/ortho.py` does this, and `unir.py` then joins the entries that become the same word. The source's own spelling stays under «other spellings» and in the search.
+- **No vowel is written twice**, in words or phrases. Inside one piece of a word it is a single vowel (Molina's aacini → asini); where two pieces meet with the same vowel it takes the circumflex (a + altia → âltia, te + ejekatl → têjekatl, ki + ijtoa → kîjtoa). `one_vowel` in `tools/ortho.py` does this, and `unir.py` then joins the entries that become the same word. The source's own spelling stays under «other spellings» and in the search.
 
 ## Folders
 
@@ -26,6 +26,7 @@ The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish an
 |---|---|
 | `data/nahuatl/entries/*.jsonl` | The words, one JSON per line. **Generated** by `tools/`: change the tables there, not these files |
 | `data/nahuatl/language.json`, `sources.json` | Dialects, categories, letters; the sources and how to cite them |
+| `data/nahuatl/about.json` | The page `/nahuatl/acerca/`: what Nahuatl is, our spelling, the macro-dialects and their sub-dialects. Written by hand |
 | `crates/core` | Entry format, spelling key and search, with the tests that check the data |
 | `crates/wasm` | The search for the browser |
 | `crates/site` | Builds the pages |
