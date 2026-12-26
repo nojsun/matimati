@@ -1,0 +1,9 @@
+[package]
+name = "corpus-core"
+description = "Corpus dictionary: the entries, the spellings and the search (shared by the site builder and the browser)"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

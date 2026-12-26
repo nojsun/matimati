@@ -1,0 +1,12 @@
+{
+  "ngu-nuz": {
+    "short": "Aburto y Mason 2005",
+    "es": "Pascual Aburto y David Mason P., «Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa», borrador, SIL International, 2005. CC BY-NC-SA 4.0.",
+    "en": "Pascual Aburto and David Mason P., \"Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa\", draft, SIL International, 2005. CC BY-NC-SA 4.0."
+  },
+  "conjugador": { "short": "Mati Mati", "es": "Conjugador de Mati Mati.", "en": "The Mati Mati conjugator." },
+  "clase": { "short": "Mati Mati", "es": "Clases de náhuatl de Mati Mati.", "en": "Mati Mati Nahuatl classes." },
+  "gallina": { "short": "La gallina", "es": "«La gallina», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"La gallina\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." },
+  "mayo": { "short": "Un día en el mes de mayo", "es": "«Un día en el mes de mayo», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"Un día en el mes de mayo\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." },
+  "accidente": { "short": "¡Otitocojcocojquej!", "es": "«¡Otitocojcocojquej!», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"¡Otitocojcocojquej!\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." }
+}

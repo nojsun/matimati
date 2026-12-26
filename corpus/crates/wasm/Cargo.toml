@@ -1,0 +1,14 @@
+[package]
+name = "corpus-wasm"
+description = "WebAssembly bindings so the dictionary search runs in the browser"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+corpus-core.workspace = true
+serde_json.workspace = true
+# Keep in sync with the wasm-bindgen version in the root .github/workflows/pages.yml
+wasm-bindgen = "=0.2.100"
