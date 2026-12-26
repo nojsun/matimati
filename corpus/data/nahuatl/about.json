@@ -114,6 +114,7 @@
             "En la página de cada palabra ves también el sub-dialecto y la forma que usa.",
             "Si una palabra está en tres sub-dialectos o más, primero van sus macro-dialectos y el detalle queda a un clic.",
             "Las palabras de Molina van en el náhuatl central, sub-dialecto clásico.",
+            "Las palabras de Mecayapan y Tatahuicapan van en el náhuatl del Istmo. Ahí se usa t donde otros dicen tl, así que tâjtoua está en la misma entrada que tlâjtoa.",
             "Si falta un dialecto, es que nuestras fuentes no lo registran. Puede que ahí también se use."
           ],
           "en": [
@@ -121,6 +122,7 @@
             "Each word's page also gives the sub-dialect and the form it uses.",
             "If a word is in three sub-dialects or more, its macro-dialects come first and the detail is one click away.",
             "Molina's words go under Central Nahuatl, Classical sub-dialect.",
+            "Words from Mecayapan and Tatahuicapan go under Isthmus Nahuatl. It has t where others have tl, so tâjtoua is in the same entry as tlâjtoa.",
             "If a dialect is missing, our sources don't record the word there. It may be used there too."
           ]
         } }

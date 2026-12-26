@@ -416,6 +416,59 @@ def single_vowels(d):
                 add_form(e, f["f"], f["v"], source, f["ref"], f.get("poss", False))
 
 
+def load_mecayapan(d):
+    """The dictionary of Mecayapan and Tatahuicapan (ILV, 2002). Its articles go whole and
+    unaltered, as a quotation («quotes»); the headword, its spelling and the English are ours.
+    A word joins its partner (tajtoa, tlâjtoa); one that only Mecayapan has gets its own entry."""
+    articles = (HERE / "nhx_articulos.txt").read_text(encoding="utf-8").splitlines()
+    by_word, by_meaning = collections.defaultdict(list), collections.defaultdict(list)
+    for k, e in d.entries.items():
+        by_word[k[0]].append(k)
+        for s in e["senses"]:
+            by_meaning[(s["es"], k[1])].append(k)
+    old, homes, new = set(d.entries), {}, []
+    for line, spelled, forms, pos, head, es, en in table("nhx_palabras.tsv"):
+        article = {"text": articles[int(line) - 1], "ref": "nhx"}
+        forms = forms.split(", ")
+        if pos == "=":
+            k = homes[line]
+        elif head:
+            text = content(es + " " + en)
+
+            def points(k):
+                e = d.entries[k]
+                return (len(text & content(" ".join(s["es"] + " " + s.get("en", "") for s in e["senses"]))), k[1] == (pos in VERBS), pos in e["pos"], k[2] == 0)
+            k = max(by_word[head], key=points)
+        else:
+            head, text = forms[0], content(es + " " + en)
+            # quepcohua and taepcohua are one verb, said with its object or without it.
+            twin = next((k for k in new if k[:2] == (head, pos in VERBS) and text & content(" ".join(s["es"] + " " + s["en"] for s in d.entries[k]["senses"]))), None)
+            k = twin or (head, pos in VERBS, 0 if not by_word[head] else f"z-nhx{line}")
+            while not twin and k in d.entries:
+                k = (*k[:2], f"z-nhx{line}{k[2]}")
+            if twin:
+                d.entries[k]["pos"] += [p for p in [pos] if p not in d.entries[k]["pos"]]
+            else:
+                d.entries[k] = {"word": head, "pos": [pos], "senses": [], "forms": [], "examples": [], "see": []}
+                new.append(k)
+        homes.setdefault(line, k)
+        e = d.entries[k]
+        for f, s in zip(forms, spelled.split(", ")):
+            add_form(e, f, "mecayapan", s, "nhx")
+            next(x for x in e["forms"] if (x["f"], x["v"]) == (f, "mecayapan"))["ref"] = "nhx"     # the conjugator has some already
+        for a, b in zip(es.split(" ; "), en.split(" ; ")):
+            if a and (k not in old or not (content(a) <= content(" ".join(s["es"] for s in e["senses"]))
+                                           or content(b) <= content(" ".join(s.get("en", "") for s in e["senses"])))):
+                e["senses"].append({"es": a, "en": b})
+        if article not in e.setdefault("quotes", []):
+            e["quotes"].append(article)
+    # Other words for the same thing point to each other.
+    for k in new:
+        for o in by_meaning.get((re.sub(r" \([^()]*\)$", "", d.entries[k]["senses"][0]["es"]), k[1]), [])[:3]:
+            d.entries[k]["see"].append(o)
+            d.entries[o]["see"].append(k)
+
+
 # Words of the Mati Mati classes that the vocabulary does not have.
 CLASS_WORDS = "palabras_clase.tsv"
 
@@ -434,6 +487,7 @@ def main(path):
     load_molina(d)
     single_vowels(d)
     load_phrases(d)
+    load_mecayapan(d)
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()
     for k in sorted(d.entries, key=lambda k: (ortho.plain(k[0]), str(k[2]), not k[1])):
@@ -472,7 +526,7 @@ def main(path):
         if use and use[0]:
             e["use"] = {"es": use[0], "en": use[1]}
         e = {x: y for x, y in e.items() if y}
-        letter = re.match(r"ch|ts|tl|.", ortho.plain(e["word"])).group(0)
+        letter = re.match(r"ch|ts|tl|.", ortho.plain(e["word"]).replace("ñ", "n")).group(0)
         out[letter].append(e)
     folder = ROOT / "data" / "nahuatl" / "entries"
     folder.mkdir(parents=True, exist_ok=True)

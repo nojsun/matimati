@@ -128,6 +128,9 @@
 .frases li { padding: 18px 22px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
 .frases .lang { font-size: 22px; line-height: 1.35; }
 .frases .caption { font-size: 15px; }
+.frases blockquote { margin: 0; }
+.frases blockquote p { margin: 0; line-height: 1.6; }
+.frases blockquote p + p { margin: 8px 0 0 20px; }
 .frases .fuente { font-size: 13px; margin-top: 6px; }
 .palabra__pie { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
 .palabra__pie p { max-width: none; }

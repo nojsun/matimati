@@ -40,6 +40,16 @@ pub struct Example {
     pub source: String,
 }
 
+/// An article of a dictionary that may only be copied unaltered, word for word:
+/// `*bold*` and `_italics_` as printed, subentries after « ¶ ».
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Quote {
+    pub text: String,
+    #[serde(rename = "ref")]
+    pub source: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Entry {
@@ -55,6 +65,8 @@ pub struct Entry {
     pub forms: Vec<Form>,
     #[serde(default)]
     pub examples: Vec<Example>,
+    #[serde(default)]
+    pub quotes: Vec<Quote>,
     /// Ids of other words with the same meaning.
     #[serde(default)]
     pub see: Vec<String>,

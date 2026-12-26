@@ -202,8 +202,8 @@ impl Site {
             l.t("Fuentes", "Sources"),
             h(l.of(&d.sources["ngu-nuz"])),
             l.t(
-                r#"El contenido de este diccionario se comparte con la misma licencia, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener">CC BY-NC-SA 4.0</a>. Adaptamos la ortografía y unimos las palabras repetidas."#,
-                r#"The contents of this dictionary are shared under the same licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a>. We adapted the spelling and joined repeated words."#
+                r#"El contenido de este diccionario se comparte con la misma licencia, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener">CC BY-NC-SA 4.0</a>. Adaptamos la ortografía y unimos las palabras repetidas. Las citas textuales de otros diccionarios conservan sus propias condiciones."#,
+                r#"The contents of this dictionary are shared under the same licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a>. We adapted the spelling and joined repeated words. Word-for-word quotations from other dictionaries keep their own terms."#
             )
         )).unwrap_or_default();
         format!(
@@ -647,7 +647,28 @@ impl Site {
                 .collect();
             format!(r#"<ul class="frases">{list}</ul>"#)
         };
-        let examples = section("frases", l.t("Frases", "Phrases"), &examples);
+        // A quoted article brings its own sentences.
+        let examples = if e.examples.is_empty() && !e.quotes.is_empty() { String::new() } else { section("frases", l.t("Frases", "Phrases"), &examples) };
+
+        let quotes = if e.quotes.is_empty() {
+            String::new()
+        } else {
+            let list: String = e
+                .quotes
+                .iter()
+                .map(|x| {
+                    let source = h(d.sources[&x.source]["short"].as_str().unwrap_or(""));
+                    format!(r#"<li><blockquote lang="es">{}</blockquote><p class="caption fuente">{source}</p></li>"#, article(&x.text, code))
+                })
+                .collect();
+            section("cita", l.t("En el diccionario original", "In the original dictionary"), &format!(
+                r#"<p class="caption">{}</p><ul class="frases">{list}</ul>"#,
+                l.t(
+                    "Cita textual, con la ortografía y las frases del original.",
+                    "Quoted word for word, in the spelling and the Spanish of the original.",
+                ),
+            ))
+        };
 
         let conjugations = d.conjugations(e);
         let conjugate = if conjugations.is_empty() {
@@ -708,7 +729,7 @@ impl Site {
 <header class="palabra__cabeza patron"><h1><span class="lang" lang="{code}">{headword}</span>{number}</h1><ul class="tag-list">{tags}</ul></header>
 {translation}{conjugate}
 <div class="pares">{spellings}{dialects}</div>
-{usage}{examples}{see}
+{usage}{examples}{quotes}{see}
 <footer class="palabra__pie caption"><p>{sources_label}: {sources}</p><p><a href="mailto:{EMAIL}?subject={subject}">{fix}</a></p></footer>
 </article>
 </div>"#,
@@ -821,6 +842,30 @@ impl Site {
         }
         out
     }
+}
+
+/// A quoted article: Nahuatl in bold and labels in italics, as printed; a paragraph for each subentry.
+fn article(text: &str, code: &str) -> String {
+    let mut out = String::new();
+    for part in text.split(" ¶ ") {
+        let (mut bold, mut italic) = (false, false);
+        out += "<p>";
+        for c in part.chars() {
+            match c {
+                '*' => {
+                    bold = !bold;
+                    out += &if bold { format!(r#"<strong lang="{code}">"#) } else { "</strong>".into() };
+                }
+                '_' => {
+                    italic = !italic;
+                    out += if italic { "<em>" } else { "</em>" };
+                }
+                c => out += &h(c.encode_utf8(&mut [0; 4])),
+            }
+        }
+        out += "</p>";
+    }
+    out
 }
 
 /// The meaning in the page's language; Spanish while the English is missing.
