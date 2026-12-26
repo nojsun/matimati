@@ -48,7 +48,8 @@ The tables in `tools/` are plain text:
 - `palabras_clase.tsv`: words of the Mati Mati classes
 - `frases.tsv`: phrases, with their headwords and source. Entries of several words in the source («kikua metstli») also become phrases of their words, never entries
 - `glosas_en.tsv`: English for each Spanish meaning (third column: the Spanish, corrected)
-- `molina.tsv`: Molina 1571, Nahuatl half: his spelling, headword, type, Spanish (today's spelling), English. A type `=word` only records that he has that word. Molina doesn't write the saltillo: `clasico.py` turns his spelling into Tlâjkuilolpamitl and puts it back in the roots it knows
+- `molina.tsv`: Molina 1571: his spelling, headword, type, Spanish (today's spelling), English. A type `=word` only records that he has that word. Molina doesn't write the saltillo: `clasico.py` turns his spelling into Tlâjkuilolpamitl and puts it back in the roots it knows
+- `molina_frases.tsv`: Molina's expressions of several words, as phrases: his spelling, Nahuatl, Spanish, English, headwords they go under
 - `glosas_en_frases.tsv`: the same for whole phrases, where piece by piece would come out wrong (word order, «mango, cabo»)
 
 Then, in `tools/`:
@@ -67,6 +68,6 @@ A new dictionary needs its own importer that writes the same JSON, and an entry 
 
 The words come from two dictionaries.
 
-Alonso de Molina, *Vocabulario en lengua mexicana y castellana* (Mexico, 1571), is in the public domain. So far it covers the simple words of the Nahuatl to Spanish half; still missing are many derived words (-liztli, -ni), expressions of several words, unclear readings and the Spanish to Nahuatl half.
+Alonso de Molina, *Vocabulario en lengua mexicana y castellana* (Mexico, 1571), is in the public domain. It covers the Nahuatl to Spanish half: words in `molina.tsv`, expressions of several words in `molina_frases.tsv`. From the Spanish to Nahuatl half it has the words that are only there and that the scan reads clearly (about 1,300); words that could be read only once with doubts are still missing.
 
 Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English. **The data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**
