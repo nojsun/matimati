@@ -43,11 +43,14 @@ def letters(s):
     s = re.sub(r"n(?=[pm])", "m", s)                       # tlanpa → tlampa
     s = re.sub(r"\byo(?=ki|k\b)", "iu", s)                 # yuhqui
     s = re.sub(r"\byi(?=[aeo])", "y", s)
+    s = re.sub(r"\byy(?=[aeo])", "iy", s)                  # yyollo → iyollo
+    s = s.replace("kk", "jk")                             # our rule: k + k = jk
     return re.sub(r"\bee", "eje", s)                      # eecatl → ejekatl
 
 
 # Roots with a saltillo that Molina leaves out (Karttunen 1983; Carochi 1645).
 SALTILLO = [(re.compile(a), b) for a, b in (l.split() for l in r"""
+\bmatlak(?=t|pa|poal|kan\b|kim|iluit|xiki|se|olo|ipil|xokpal) majtlak
 tlato(?=a|l(?!on)|ua) tlâjto
 \bito(?=a|l|ua) ijto
 (?<!a)(?<=.)ito(?=a$|li|lo) ijto
