@@ -53,8 +53,10 @@ fn entries_are_complete() {
         assert!(!e.pos.is_empty() && !e.senses.is_empty() && !e.forms.is_empty(), "{} is incomplete", e.id);
         assert!(e.pos.iter().all(|p| categories.contains(p)), "{}: {:?}", e.id, e.pos);
         assert!(e.senses.iter().all(|s| !s.es.is_empty() && s.en.as_deref().is_some_and(|en| !en.is_empty())), "{}", e.id);
-        assert!(e.sources().iter().all(|s| in_a_dictionary.contains(s)), "{}: not in any dictionary of the filter", e.id);
+        // Our own words, from the conjugator and the classes, are not a dictionary to choose.
+        assert!(e.sources().iter().all(|s| in_a_dictionary.contains(s) || ["conjugador", "clase"].contains(s)), "{}: not in any dictionary of the filter", e.id);
         assert!(e.see.iter().all(|s| ids.contains(s.as_str()) && *s != e.id), "{}: {:?}", e.id, e.see);
+        assert!(e.quotes.iter().all(|q| sources.get(&q.source).is_some()), "{}: quote without a source", e.id);
         for (variant, source) in e.forms.iter().map(|f| (Some(&f.v), &f.source)).chain(e.examples.iter().map(|x| (None, &x.source))) {
             assert!(variant.map_or(true, |v| variants.contains(v)), "{}: {variant:?}", e.id);
             assert!(sources.get(source).is_some(), "{}: unknown source {source}", e.id);
@@ -102,7 +104,9 @@ fn verbs_are_cited_without_ki() {
     }
     // Any other verb in ki- has it in its root: kisa, kikistinemi, kikinaka…
     for e in entries().iter().filter(|e| e.is_verb() && e.word.starts_with("ki")) {
-        assert!(["kis", "kikis", "kiaui", "kikinaka", "kimich", "kikilpi", "kikisoa", "kiyo"].iter().any(|root| e.word.starts_with(root)), "{}", e.word);
+        assert!(["kis", "kikis", "kiaui", "kikinaka", "kimich", "kikilpi", "kikitsika", "kikisi", "kikisoa", "kiyo",
+            // Michoacán: verbs said with someone in mind («hide from someone»), and kikixkia «itch».
+            "kikixkia", "kixkia", "kimołatilia", "kimomaxtilia", "kimoseuilia", "kimontulia"].iter().any(|root| e.word.starts_with(root)), "{}", e.word);
     }
 }
 
@@ -116,10 +120,46 @@ fn people_find_the_word() {
         ("kikua", "tlakua"), ("kikwa", "tlakua"), ("comer", "tlakua"), ("nikua", "tlakua"), ("kinemilia", "tlanemilia"),
         ("cuahuitl", "kuauitl"), ("kojtli", "kuauitl"), ("árbol", "kuauitl"), ("arbol", "kuauitl"), ("tree", "kuauitl"),
         ("tlahcuiloa", "tlâjkuiloa"), ("escribir", "tlâjkuiloa"), ("agua", "atl"), ("dormir", "kochi"), ("sleep", "kochi"),
-        ("cihuatl", "siuatl"), ("mujer", "siuatl"), ("correr", "motlaloa"), ("nokal", "kalli"), ("mordido por la luna", "tlakua"), ("ueyi ojtli", "ojtli"),
+        ("cihuatl", "siuatl"), ("mujer", "siuatl"), ("correr", "motlaloa"), ("nokal", "kalli"), ("mordido por la luna", "tlakua"), ("ueyi ojtli", "ojtli"), ("łakua", "tlakua"), ("siuał", "siuatl"),
     ] {
         assert_eq!(first(query), word, "searching {query}");
     }
+}
+
+/// The Mecayapan dictionary may be copied only unaltered: every quotation is an article, word for word.
+#[test]
+fn quotations_are_unaltered() {
+    let articles = fs::read_to_string(folder().join("../../tools/nhx_articulos.txt")).unwrap();
+    let articles: HashSet<&str> = articles.lines().collect();
+    let all = entries();
+    assert!(all.iter().filter(|e| !e.quotes.is_empty()).count() > 2000);
+    for q in all.iter().flat_map(|e| &e.quotes) {
+        assert!(articles.contains(q.text.as_str()), "{}", q.text);
+        assert!(q.text.matches('*').count() % 2 == 0 && q.text.matches('_').count() % 2 == 0, "{}", q.text);
+    }
+}
+
+/// Mecayapan has t where others have tl: tâjtoua is in tlâjtoa.
+#[test]
+fn mecayapan_words_join_their_partners() {
+    let all = entries();
+    for (form, word) in [("tâjtoua", "tlâjtoa"), ("takua", "tlakua"), ("kouaj", "kouatl"), ("metaj", "metlatl"), ("ojti", "ojtli"), ("sitalin", "sitlalin")] {
+        let e = all.iter().find(|e| e.word == word).unwrap();
+        assert!(e.forms.iter().any(|f| f.v == "mecayapan" && f.source == "nhx" && f.f == form), "{form} is not in {word}");
+    }
+}
+
+/// Michoacán has ł where others have tl: łakua is in tlakua. It is never printed as a plain l.
+#[test]
+fn michoacan_words_join_their_partners() {
+    let all = entries();
+    for (form, word) in [("łakua", "tlakua"), ("siuał", "siuatl"), ("ał", "atl"), ("łâjtua", "tlâjtoa"), ("mekał", "mekatl")] {
+        let e = all.iter().find(|e| e.word == word).unwrap();
+        assert!(e.forms.iter().any(|f| f.v == "michoacan" && f.source == "ncl" && f.f == form), "{form} is not in {word}");
+    }
+    let sentences: HashSet<&str> = all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "ncl").map(|x| x.nah.as_str()).collect();
+    assert!(sentences.len() > 1600, "{}", sentences.len());
+    assert!(all.iter().flat_map(|e| &e.examples).all(|x| !x.es.is_empty() && !x.en.is_empty()));
 }
 
 #[test]
@@ -127,7 +167,7 @@ fn filters_narrow_the_list() {
     let index = Index::new(entries().iter().map(Row::from).collect());
     let only = |f: Filters| index.search("", &f);
     let verbs = only(Filters { pos: "v".into(), letter: "tl".into(), ..Default::default() });
-    assert!(verbs.len() > 100 && verbs.iter().all(|r| r.w.starts_with("tl")));
+    assert!(verbs.len() > 100 && verbs.iter().all(|r| r.w.starts_with("tl") || r.w.starts_with('ł')));
     let ours = only(Filters { sources: vec!["conjugador".into(), "clase".into()], ..Default::default() });
     assert!(ours.len() > 50 && ours.len() < 1000, "{}", ours.len());
     let phrases = only(Filters { phrases: true, ..Default::default() });

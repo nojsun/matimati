@@ -54,6 +54,11 @@ The tables in `tools/` are plain text:
 - `molina_frases.tsv`: Molina's expressions of several words, as phrases: his spelling, Nahuatl, Spanish, English, headwords they go under
 - `glosas_en_frases.tsv`: the same for whole phrases, where piece by piece would come out wrong (word order, «mango, cabo»)
 
+- `nhx_articulos.txt`: the articles of the Mecayapan dictionary, word for word, one per line (`*bold*`, `_italics_`, subentries after ` ¶ `). **Never edit them**: their terms only allow copies without any change. `importar_nhx.py` makes this file from the PDF
+- `nhx_palabras.tsv`: the words found in those articles: line of the article, printed spelling, our spelling, type, headword it joins (when it isn't the Mecayapan form, as in tâjtoua → tlâjtoa), Spanish, English. A type `=` is a variant
+- `ncl_palabras.tsv`: the words of the Michoacán dictionary, in the same columns; the first one has the numbers of their articles in what `importar_ncl.py` writes. Its tl is written ł
+- `ncl_frases.tsv`: the sentences of that dictionary: articles they go under, sentence in our spelling, Spanish (slips corrected), English
+
 Then, in `tools/`:
 
 ```sh
@@ -68,8 +73,14 @@ A new dictionary needs its own importer that writes the same JSON, and an entry 
 
 ## Sources and licence
 
-The words come from two dictionaries.
+The words come from four dictionaries.
 
 Alonso de Molina, *Vocabulario en lengua mexicana y castellana* (Mexico, 1571), is in the public domain. It covers the Nahuatl to Spanish half: words in `molina.tsv`, expressions of several words in `molina_frases.tsv`. From the Spanish to Nahuatl half it has the words that are only there and that the scan reads clearly (about 1,300); words that could be read only once with doubts are still missing.
 
-Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English. **The data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**
+Carl Wolgemuth, Marilyn Minter de Wolgemuth, Plácido Hernández Pérez, Esteban Pérez Ramírez and Christopher Hurst Upton, *Diccionario náhuatl de los municipios de Mecayapan y Tatahuicapan de Juárez, Veracruz* (2nd electronic ed., © Instituto Lingüístico de Verano, 2002), may be reproduced not for profit and without any alteration. Its articles are quoted word for word (`quotes` in the entries), with their credit, and **stay under those terms, not under the licence below**. The spelling and the English beside them are ours.
+
+Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English.
+
+Guillermo Sischo H. (compiler) and Elena Erickson de Hollenbach (editor), *Vocabulario del Náhuatl de Michoacán* (draft, SIL International, 2015), is under the same CC BY-NC-SA 4.0. We changed the spelling, joined its words with those of the other dictionaries, corrected slips in the Spanish and added English.
+
+**The rest of the data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**
