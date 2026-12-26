@@ -19,6 +19,11 @@
     "es": "Guillermo Sischo H. (compilador) y Elena Erickson de Hollenbach (editora), «Vocabulario del náhuatl de Michoacán», borrador, SIL International, 2015. CC BY-NC-SA 4.0. Adaptado: escribimos las palabras y las frases en Tlâjkuilolpamitl con ł, corregimos erratas del español y añadimos el inglés.",
     "en": "Guillermo Sischo H. (compiler) and Elena Erickson de Hollenbach (editor), \"Vocabulario del náhuatl de Michoacán\", draft, SIL International, 2015. CC BY-NC-SA 4.0. Adapted: we write the words and phrases in Tlâjkuilolpamitl with ł, corrected slips in the Spanish and added the English."
   },
+  "nhm": {
+    "short": "Montero Baeza 2016",
+    "es": "Marcelino Montero Baeza, «Ejercicios para el aprendizaje de la lengua náhuatl de Hueyapan y diccionario español-náhuatl», ed. electrónica, 2016. Los derechos son del autor. Escribimos sus palabras en Tlâjkuilolpamitl y añadimos el inglés; su ortografía está en «otras ortografías».",
+    "en": "Marcelino Montero Baeza, \"Ejercicios para el aprendizaje de la lengua náhuatl de Hueyapan y diccionario español-náhuatl\", electronic ed., 2016. The rights are the author's. We write his words in Tlâjkuilolpamitl and added the English; his spelling is under \"other spellings\"."
+  },
   "conjugador": { "short": "Mati Mati", "es": "Conjugador de Mati Mati.", "en": "The Mati Mati conjugator." },
   "clase": { "short": "Mati Mati", "es": "Clases de náhuatl de Mati Mati.", "en": "Mati Mati Nahuatl classes." },
   "gallina": { "short": "La gallina", "es": "«La gallina», cuadernillo en náhuatl de Guerrero, ILV.", "en": "\"La gallina\", booklet in Guerrero Nahuatl, SIL Mexico (ILV)." },
