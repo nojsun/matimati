@@ -1,0 +1,280 @@
+"""Joins the raw entries of the importers into the dictionary's data files.
+
+One word is one entry, whatever its spelling or dialect; unrelated words with
+the same meaning are separate entries that point to each other.
+
+    python3 unir.py ngu_nuz.json      writes ../data/nahuatl/entries/*.jsonl
+    python3 unir.py ngu_nuz.json missing.txt      also lists what has no English
+"""
+import collections
+import json
+import pathlib
+import re
+import sys
+
+import ortho
+from glosas import base, key, pieces
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent
+CONJ = ROOT.parent / "coniugatio" / "data" / "languages"
+VERBS = {"vi", "vt", "vr"}
+ORDER = ["centro", "tlamacazapa", "guerrero", "bajio", "mecayapan"]
+
+
+def table(name):
+    for line in (HERE / name).read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            yield line.split("|")
+
+
+ENGLISH = {}
+for f in sorted(HERE.glob("glosas_en*.tsv")):
+    for line in f.read_text(encoding="utf-8").splitlines():
+        if "\t" in line:
+            k, v = line.split("\t", 1)
+            ENGLISH[k] = v
+MISSING = collections.Counter()
+
+
+def english(piece):
+    k, suffix = key(piece)
+    en = ENGLISH.get(k)
+    if not en:
+        MISSING[k] += 1
+        return None
+    return en + suffix
+
+
+def translate(sense):
+    b, tag_es, tag_en = base(sense)
+    ps = pieces(b)
+    es = ", ".join(ps) + (f" ({', '.join(tag_es)})" if tag_es else "")
+    en = [english(p) for p in ps]
+    en = list(dict.fromkeys(e for e in en if e)) if all(en) else []
+    out = {"es": es}
+    if en:
+        out["en"] = ", ".join(en) + (f" ({', '.join(tag_en)})" if tag_en else "")
+    return out
+
+
+CIRCUMFLEX = [(re.compile(r"^tlaj(?=kuil|tol|toa|toua|toan|tlako)"), "tlâj")]
+
+
+def central(w, pos, hatted):
+    """Last touches on a headword: the fusion mark and -iya → -ia in verbs."""
+    if VERBS & set(pos.split()):
+        w = re.sub(r"(?<=[a-zâ]i)ya$", "a", w)
+    for pattern, by in CIRCUMFLEX:
+        w = pattern.sub(by, w)
+    return hatted.get(w, w)
+
+
+def hat_form(form, word):
+    """tlajkuiloua under tlâjkuiloa is written tlâjkuiloua too."""
+    if word.startswith("tlâ") and form.startswith("tla") and form[3:6] == word[3:6]:
+        return "tlâ" + form[3:]
+    return form
+
+
+class Dictionary:
+    def __init__(self):
+        self.entries = {}
+        self.keyed = {}
+        self.use = {}
+        self.possessed = set()
+        for head, forms, es, en in table("palabras_clave.tsv"):
+            self.use[head] = (es, en)
+            for f in forms.split(","):
+                self.keyed[f.lstrip("*")] = head
+                if f.startswith("*"):
+                    self.possessed.add(f[1:])
+
+    def entry(self, head, pos, homonym):
+        verb = bool(VERBS & set(pos.split()))
+        k = (head, verb, homonym)
+        if head in self.use and homonym in (0, 1, "larga"):
+            k = (head, verb, 0) if homonym != "larga" else k
+        e = self.entries.get(k)
+        if not e:
+            e = self.entries[k] = {"word": head, "pos": [], "senses": [], "forms": [], "examples": [], "see": []}
+        for p in pos.split():
+            p = "s" if p == "sp" and head in self.use else p
+            if p not in e["pos"]:
+                e["pos"].append(p)
+        return k, e
+
+
+def add_form(e, form, variant, source, ref, possessed=False):
+    for f in e["forms"]:
+        if f["f"] == form and f["v"] == variant:
+            if source and source not in f.setdefault("as", []):
+                f["as"].append(source)
+            return
+    f = {"f": form, "v": variant, "ref": ref}
+    if source:
+        f["as"] = [source]
+    if possessed:
+        f["poss"] = True
+    e["forms"].append(f)
+
+
+def add_senses(e, senses):
+    """Adds the senses that say something new («comer algo» after «comer» does not)."""
+    def keys(s):
+        return {re.sub(r"[()]", "", key(p)[0]) for p in pieces(re.sub(r" \([^()]*\)$", "", s["es"]))}
+    have = set().union(*(keys(s) for s in e["senses"]))
+    for s in senses:
+        new = keys(s) - have
+        if new:
+            have |= new
+            e["senses"].append(s)
+
+
+def load_vocabulary(d, raw):
+    hatted = {}
+    for r in raw:
+        if "vt" in r["pos"]:
+            for g in r["grupos"]:
+                for i in g:
+                    if "â" in i["cabeza"][:4]:
+                        hatted.setdefault(ortho.plain(i["cabeza"]), i["cabeza"])
+    for r in raw:
+        keys = []
+        for g in r["grupos"]:
+            heads = [i["cabeza"] for i in g]
+            head = heads[0]
+            # Guerrero no-/n- for the reflexive, mo-/m- everywhere else.
+            if len(heads) > 1 and head[0] == "n" and heads[-1][0] == "m" and g[-1]["variante"] == "tlamacazapa":
+                head = "m" + head[1:]
+            head = next((d.keyed[h] for h in heads if h in d.keyed), None) or central(head, r["pos"], hatted)
+            head = d.keyed.get(head, head)
+            n = next((i["n"] for i in g if i["n"]), 0) or ("larga" if any(i["larga"] for i in g) else 0)
+            if head in ("xiuitl", "kema"):
+                n = 0
+            k, e = d.entry(head, r["pos"], n)
+            for i in g:
+                add_form(e, hat_form(i["forma"], e["word"]), i["variante"], i["fuente"], "ngu-nuz", i["cabeza"] in d.possessed)
+            strip = any(i["cabeza"] in d.possessed for i in g)
+            ss = [translate(re.sub(r"\bsus? ", "", s) if strip else s) for s in r["es"]]
+            add_senses(e, ss)
+            keys.append(k)
+        for k in keys:
+            for o in keys:
+                if o != k and o not in d.entries[k]["see"]:
+                    d.entries[k]["see"].append(o)
+
+
+# Verbs of the conjugator whose headword is not simply their own form.
+CONJUGATOR = {
+    "guerrero": {"tlaita": "tlâtta", "tlapiya": "tlapia", "tlapaleuia": "tlapaleuia", "notlaloua": "motlaloa",
+                 "nokuepa": "mokuepa", "noseuia": "moseuia", "tlâjkuiloua": "tlâjkuiloa"},
+    "mecayapan": {"taita": "tlâtta", "tapia": "tlapia", "takuika": "kuika", "asi": "ajsi", "tisi": "tesi",
+                  "maltia": "mâltia", "motalia": "motlalia", "motaloua": "motlaloa", "tekipanoua": "tekipanoa",
+                  "panoua": "pano", "tapoloua": "tlapoloa", "tâjtoua": "tlâjtoa", "temoua": "temo",
+                  "tailpia": "tlâlpia", "tilana": "tlatilana"},
+    "bajio": {"łasojła": "tlatlasojtla", "łâjtoua": "tlâjtoa", "łakakia": "tlakaki", "łaxpana": "tlâchpana", "łapoloua": "tlapoloa",
+              "kochia": "kochi", "yolia": "yoli", "pakia": "paki", "kalakia": "kalaki", "neknemia": "nejnemi",
+              "panoua": "pano", "tekipanoua": "tekipanoa", "motaloua": "motlaloa", "ueueyoka": "uiuiyoka"},
+}
+CONJ_FILES = {"centro": "nahuatl", "guerrero": "guerrero", "mecayapan": "mecayapan", "bajio": "bajio"}
+SAME_VERB = {"temo": "temoa", "pano": "panoa", "tlâlpia": "tlaijilpia", "tlatlasojtla": "tlatlajsojtla"}
+
+
+def load_conjugator(d):
+    for variant, slug in CONJ_FILES.items():
+        es = json.loads((CONJ / f"{slug}.json").read_text(encoding="utf-8"))["conjugation"]["lexicon"]
+        en = json.loads((CONJ / "en" / f"{slug}.json").read_text(encoding="utf-8"))
+        en = {x["entry"]: x["meaning"] for x in en["conjugation"]["lexicon"] if "meaning" in x}
+        for v in es:
+            form = v["entry"]
+            head = CONJUGATOR.get(variant, {}).get(form)
+            if not head:
+                head = {"mecayapan": re.sub(r"^ta", "tla", form), "bajio": form.replace("ł", "tl")}.get(variant, form)
+            pos = {"mo": "vr", None: "vi"}.get(v.get("object"), "vt")
+            alt = SAME_VERB.get(head)
+            if alt and (alt, True, 0) in d.entries and (head, True, 0) not in d.entries:
+                e = d.entries.pop((alt, True, 0))
+                e["word"] = head
+                d.entries[(head, True, 0)] = e
+                for o in d.entries.values():
+                    o["see"] = [(head, True, 0) if s == (alt, True, 0) else s for s in o["see"]]
+            _, e = d.entry(head, pos, 0)
+            add_form(e, form, variant, None, "conjugador")
+            if not e["senses"] or not any(v["es"] in s["es"] for s in e["senses"]):
+                add_senses(e, [{"es": v["meaning"], "en": en[form]}])
+
+
+# Words of the Mati Mati classes that the vocabulary does not have.
+CLASS_WORDS = "palabras_clase.tsv"
+
+
+def main(path):
+    d = Dictionary()
+    load_vocabulary(d, json.load(open(path, encoding="utf-8")))
+    load_conjugator(d)
+    for head, pos, es, en in table(CLASS_WORDS):
+        k, e = d.entry(head, pos, 0)
+        add_form(e, head, "centro", None, "clase")
+        if not e["senses"] or not all("en" in s for s in e["senses"]):
+            old, e["senses"] = e["senses"], []
+            add_senses(e, [{"es": es, "en": en}] + old)
+
+    same = collections.Counter(k[0] for k in d.entries)
+    ids, used = {}, collections.Counter()
+    for k in sorted(d.entries, key=lambda k: (ortho.plain(k[0]), str(k[2]), not k[1])):
+        slug = re.sub(r"[^a-z0-9ñ]+", "-", ortho.plain(k[0]).lower()).strip("-").replace("ñ", "n")
+        used[slug] += 1
+        ids[k] = slug if used[slug] == 1 else f"{slug}-{used[slug]}"
+    by_head = collections.defaultdict(list)
+    for k in d.entries:
+        by_head[k[0]].append(k)
+    lost = []
+    for nah, es, en, heads, src in table("frases.tsv"):
+        for h in heads.split(","):
+            ks = by_head.get(h)
+            if not ks:
+                lost.append(h)
+                continue
+            d.entries[sorted(ks, key=lambda k: str(k[2]))[0]]["examples"].append({"nah": nah, "es": es, "en": en, "ref": src})
+
+    out, count = collections.defaultdict(list), collections.Counter()
+    for k in sorted(ids, key=lambda k: (len(ids[k]), ids[k])):
+        e = d.entries[k]
+        e = {"id": ids[k], **e}
+        if same[k[0]] > 1:       # homographs are told apart by a number
+            count[k[0]] += 1
+            e["n"] = count[k[0]]
+        e["see"] = [ids[s] for s in e["see"]][:8]
+        e["forms"].sort(key=lambda f: ORDER.index(f["v"]))
+        ack = ortho.ack(e["word"])
+        if "exp" not in e["pos"] and re.fullmatch(r"[a-zñâêîô ]+", e["word"]) and not re.search(r"[bdfgrñ]", e["word"]):
+            e["ack"] = ack
+            e["inali"] = ortho.inali(e["word"])
+        use = d.use.get(k[0])
+        if use and use[0]:
+            e["use"] = {"es": use[0], "en": use[1]}
+        e = {x: y for x, y in e.items() if y}
+        letter = re.match(r"ch|ts|tl|.", ortho.plain(e["word"])).group(0)
+        out[letter].append(e)
+    folder = ROOT / "data" / "nahuatl" / "entries"
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in folder.glob("*.jsonl"):
+        f.unlink()
+    total = 0
+    for letter, es in out.items():
+        es.sort(key=lambda e: (ortho.plain(e["word"]), e["id"]))
+        total += len(es)
+        (folder / f"{letter}.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in es), encoding="utf-8")
+    print(total, "entries;", sum(1 for es in out.values() for e in es if all("en" in s for s in e.get("senses", []))), "in English;",
+          sum(1 for es in out.values() for e in es if e.get("examples")), "with phrases")
+    print(len(MISSING), "Spanish pieces without English")
+    if len(sys.argv) > 2:
+        pathlib.Path(sys.argv[2]).write_text("".join(k + "\n" for k in sorted(MISSING)), encoding="utf-8")
+    print("phrases without entry:", sorted(set(lost)))
+    unused = [h for h in d.use if h not in by_head]
+    print("key words not found:", unused)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

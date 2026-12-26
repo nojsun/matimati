@@ -1,0 +1,64 @@
+# Corpus
+
+Online dictionaries of indigenous languages, by Mati Mati. Nahuatl is the first: `/corpus/nahuatl/` (English: `/corpus/en/nahuatl/`). Every word has its own page with:
+
+1. the word in Tlâjkuilolpamitl
+2. its translation in Spanish and English
+3. other spellings (ACK, INALI and the ones in the sources)
+4. the dialects that use it: macro-dialect and sub-dialect, after the classification in Mati Mati's *Sun Central Nahuatl*
+5. how it is used
+6. phrases
+7. for verbs, links to the conjugator
+
+The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish and English. «Show words in» turns the list around, so it can start from Spanish or English words.
+
+## Rules for the entries
+
+- **One word, one entry**, whatever its spelling or dialect: kalli, kajli and kali are the same entry. Words that are unrelated get their own entries, linked to each other under «Other words with this meaning».
+- The headword is the **most common form** (kuauitl, not kojtli).
+- **Transitive verbs** are cited with tla- (kikua → tlakua). Intransitive verbs keep their form, reflexive ones take mo-.
+- A circumflex marks a vowel that absorbed another one: tla + ijkuiloa → tlâjkuiloa.
+
+## Folders
+
+| Path | What it is |
+|---|---|
+| `data/nahuatl/entries/*.jsonl` | The words, one JSON per line. **Generated** by `tools/`: change the tables there, not these files |
+| `data/nahuatl/language.json`, `sources.json` | Dialects, categories, letters; the sources and how to cite them |
+| `crates/core` | Entry format, spelling key and search, with the tests that check the data |
+| `crates/wasm` | The search for the browser |
+| `crates/site` | Builds the pages |
+| `static/` | css and js |
+| `tools/` | Importers (Python) and the hand-made tables |
+
+## Build
+
+```sh
+cargo test --workspace --exclude corpus-wasm
+cargo run -p corpus-site --release -- --serve      # http://127.0.0.1:3000/nahuatl/
+```
+
+Needs the `wasm32-unknown-unknown` target and wasm-bindgen-cli 0.2.100, like the conjugator.
+
+## Add or correct words
+
+The tables in `tools/` are plain text:
+
+- `palabras_clave.tsv`: headword, forms that belong to it, and how it is used
+- `palabras_clase.tsv`: words of the Mati Mati classes
+- `frases.tsv`: phrases, with their headwords and source
+- `glosas_en.tsv`: English for each Spanish meaning (third column: the Spanish, corrected)
+
+Then, in `tools/`:
+
+```sh
+pip install pdfplumber
+python3 importar_ngu_nuz.py vocabulario.pdf > ngu_nuz.json
+python3 unir.py ngu_nuz.json missing.txt     # missing.txt lists meanings without English
+```
+
+A new dictionary needs its own importer that writes the same JSON, and an entry in `sources.json`.
+
+## Sources and licence
+
+The words come from Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa* (draft, SIL International, 2005), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We changed the spelling, joined repeated words and added English. **The data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**

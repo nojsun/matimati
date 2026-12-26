@@ -1,0 +1,119 @@
+//! Checks every dictionary in `data/`, and searches the real data.
+
+use std::{
+    collections::{HashMap, HashSet},
+    fs,
+    path::PathBuf,
+};
+
+use corpus_core::{
+    entry::{parse, Entry},
+    search::{Filters, Gloss, Index, Row},
+};
+use serde_json::Value;
+
+fn folder() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/nahuatl")
+}
+
+fn json(name: &str) -> Value {
+    serde_json::from_str(&fs::read_to_string(folder().join(name)).unwrap()).unwrap()
+}
+
+fn entries() -> Vec<Entry> {
+    let mut files: Vec<_> = fs::read_dir(folder().join("entries")).unwrap().map(|e| e.unwrap().path()).collect();
+    files.sort();
+    files
+        .iter()
+        .flat_map(|f| parse(&fs::read_to_string(f).unwrap()).unwrap_or_else(|e| panic!("{}: {e}", f.display())))
+        .collect()
+}
+
+#[test]
+fn entries_are_complete() {
+    let (sources, language) = (json("sources.json"), json("language.json"));
+    let list = |key: &str| -> HashSet<String> {
+        language[key].as_array().unwrap().iter().map(|v| v["id"].as_str().unwrap().to_string()).collect()
+    };
+    let (variants, categories) = (list("variants"), list("categories"));
+    let macros = list("macrodialects");
+    assert!(language["variants"].as_array().unwrap().iter().all(|v| macros.contains(v["macro"].as_str().unwrap())));
+    let all = entries();
+    let ids: HashSet<&str> = all.iter().map(|e| e.id.as_str()).collect();
+    assert_eq!(ids.len(), all.len(), "two entries share an id");
+    for e in &all {
+        assert!(!e.id.is_empty() && e.id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'), "{}", e.id);
+        assert!(!e.pos.is_empty() && !e.senses.is_empty() && !e.forms.is_empty(), "{} is incomplete", e.id);
+        assert!(e.pos.iter().all(|p| categories.contains(p)), "{}: {:?}", e.id, e.pos);
+        assert!(e.senses.iter().all(|s| !s.es.is_empty() && s.en.as_deref() != Some("")), "{}", e.id);
+        assert!(e.see.iter().all(|s| ids.contains(s.as_str()) && *s != e.id), "{}: {:?}", e.id, e.see);
+        for (variant, source) in e.forms.iter().map(|f| (Some(&f.v), &f.source)).chain(e.examples.iter().map(|x| (None, &x.source))) {
+            assert!(variant.map_or(true, |v| variants.contains(v)), "{}: {variant:?}", e.id);
+            assert!(sources.get(source).is_some(), "{}: unknown source {source}", e.id);
+        }
+        // Tlâjkuilolpamitl: no c, q, z, w or h except in ch and foreign names.
+        let plain = e.word.replace("ch", "");
+        assert!(!plain.contains(['c', 'q', 'z', 'w']), "{}: {}", e.id, e.word);
+    }
+}
+
+/// The same word is never entered twice: homographs are numbered on purpose.
+#[test]
+fn no_word_is_repeated() {
+    let mut seen: HashMap<(String, Option<u32>), String> = HashMap::new();
+    for e in entries() {
+        if let Some(other) = seen.insert((e.word.clone(), e.n), e.id.clone()) {
+            panic!("{} is in {other} and {}", e.word, e.id);
+        }
+    }
+}
+
+/// Only transitive verbs are cited with tla- (instead of ki- or k-).
+#[test]
+fn verbs_are_cited_without_ki() {
+    for e in entries().iter().filter(|e| e.has_pos("vt") && !e.has_pos("vi") && !e.word.contains(' ')) {
+        let object = e.forms.iter().flat_map(|f| &f.spelled).all(|s| s.starts_with("ki") && !s.starts_with("kiaw") && !s.starts_with("kiew"));
+        if object && e.forms.iter().any(|f| !f.spelled.is_empty()) {
+            assert!(!e.word.starts_with('k'), "{}", e.word);
+        }
+    }
+}
+
+#[test]
+fn people_find_the_word() {
+    let rows: Vec<Row> = entries().iter().map(Row::from).collect();
+    let index = Index::new(rows);
+    let first = |q: &str| index.search(q, &Filters::default()).first().map(|r| r.w.clone()).unwrap_or_default();
+    for (query, word) in [
+        ("kalli", "kalli"), ("calli", "kalli"), ("Kajli", "kalli"), ("kali", "kalli"), ("casa", "kalli"), ("house", "kalli"),
+        ("kikua", "tlakua"), ("kikwa", "tlakua"), ("comer", "tlakua"), ("nikua", "tlakua"), ("kinemilia", "tlanemilia"),
+        ("cuahuitl", "kuauitl"), ("kojtli", "kuauitl"), ("árbol", "kuauitl"), ("arbol", "kuauitl"), ("tree", "kuauitl"),
+        ("tlahcuiloa", "tlâjkuiloa"), ("escribir", "tlâjkuiloa"), ("agua", "atl"), ("dormir", "kochi"), ("sleep", "kochi"),
+        ("cihuatl", "siuatl"), ("mujer", "siuatl"), ("correr", "motlaloa"), ("nokal", "kalli"),
+    ] {
+        assert_eq!(first(query), word, "searching {query}");
+    }
+}
+
+#[test]
+fn filters_narrow_the_list() {
+    let index = Index::new(entries().iter().map(Row::from).collect());
+    let only = |f: Filters| index.search("", &f);
+    let verbs = only(Filters { pos: "v".into(), letter: "tl".into(), ..Default::default() });
+    assert!(verbs.len() > 100 && verbs.iter().all(|r| r.w.starts_with("tl")));
+    let phrases = only(Filters { phrases: true, ..Default::default() });
+    assert!(!phrases.is_empty() && phrases.iter().all(|r| r.x));
+    assert!(only(Filters { variants: vec!["tlamacazapa".into()], ..Default::default() }).len() > 1000);
+}
+
+#[test]
+fn the_list_can_start_from_spanish() {
+    let index = Index::new(entries().iter().map(Row::from).collect());
+    let casa = &index.meanings(Gloss::Es, "casa", &Filters::default())[0];
+    assert_eq!((casa.g, casa.words[0].w.as_str()), ("casa", "kalli"));
+    let c = index.meanings(Gloss::Es, "", &Filters { letter: "c".into(), ..Default::default() });
+    assert!(c.len() > 100 && c.iter().all(|m| m.g.trim_start_matches(['¿', '¡']).to_lowercase().starts_with(['c', 'ç'])));
+    // A verb filter leaves only verbs under each meaning.
+    let verbs = index.meanings(Gloss::Es, "", &Filters { pos: "v".into(), ..Default::default() });
+    assert!(verbs.iter().all(|m| m.words.iter().all(|w| w.p.iter().any(|p| p.starts_with('v')))));
+}

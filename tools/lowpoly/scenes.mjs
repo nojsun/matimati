@@ -111,6 +111,35 @@ scenes.conjugador = () => {
   return s.svg({ yaw: -24, pitch: 30, title: "Conjugador" });
 };
 
+// ---------- Corpus: a dictionary with its letter tabs, books behind, a magnifying glass ----------
+scenes.corpus = () => {
+  const r = rng(9), s = new Scene();
+  // Books standing at the back.
+  const books = [[C.anil, 7, 30], [C.mostaza, 5, 26], [C.jade, 8, 33], [C.bugambilia, 5, 28], [C.cempasuchil, 6, 31], [C.jacaranda, 7, 27], [C.petroleo, 6, 32], [C.terracota, 5, 25]];
+  let x = -28;
+  for (const [color, w, h] of books) {
+    s.box(x, 20, 0, w, 16, h, color, { top: C.hueso, layer: 0.5 });
+    s.box(x - 0.05, 19.7, h * 0.68, w + 0.1, 0.4, 2, mix(color, C.papel, 0.55), { layer: 0.6 });
+    x += w + 0.7;
+  }
+  // The open dictionary: cover, pages, lines of text and coloured tabs.
+  s.box(-29, -24, 0, 58, 36, 1, C.cacao, { layer: 1 });
+  for (const side of [-28, 0.6]) {
+    s.box(side, -23, 1, 27.4, 34, 3, C.hueso, { top: C.papel, layer: 1.2 });
+    for (let i = 0; i < 6; i++) {
+      const y = 6 - i * 5;
+      s.box(side + 3, y, 4, 7, 1.8, 0.3, C.terracota, { layer: 1.6 });
+      s.box(side + 11.5, y, 4, 8 + r() * 5, 1.8, 0.3, C.lino, { layer: 1.6 });
+    }
+  }
+  [C.mostaza, C.jade, C.bugambilia, C.anil, C.cempasuchil].forEach((color, i) => s.box(28, 5 - i * 6, 2, 4, 4.4, 1.2, color, { layer: 1.4 }));
+  // The magnifying glass on the right page.
+  s.cylinder(13, -9, 4.6, 9, 1.4, 14, C.cafe, { layer: 2 });
+  s.cylinder(13, -9, 6, 7, 0.2, 14, C.espuma, { layer: 2.2, top: C.espuma });
+  s.box(19, -29, 4.6, 3.4, 14, 1.4, C.cafe, { layer: 2.1 });
+  return s.svg({ yaw: -22, pitch: 34, title: "Corpus" });
+};
+
 // ---------- Revista: an open magazine and a cup of pencils ----------
 scenes.revista = () => {
   const r = rng(3), s = new Scene();

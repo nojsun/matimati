@@ -1,0 +1,174 @@
+/* Corpus, on top of theme/mati-theme.css and theme/mati-base.css. */
+:root { scroll-padding-top: 90px; }
+[hidden] { display: none !important; }
+.brand .logo { flex: none; }
+
+/* ---------- Search box ---------- */
+.buscador {
+  display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.buscador:focus-within { outline: 3px solid var(--mati-turquesa-mar); outline-offset: 2px; }
+.buscador input {
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); outline: none;
+  font: 700 20px/1.2 var(--font-cuerpo); padding: 10px 8px 10px 20px;
+}
+.buscador input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
+.buscador .pill { box-shadow: none; min-height: 48px; }
+.buscador svg { width: 20px; height: 20px; }
+.buscador--corto { flex: 1; min-width: 0; max-width: 420px; margin-left: auto; box-shadow: none; padding: 4px; }
+.buscador--corto input { font-size: 16px; padding: 6px 4px 6px 14px; }
+.buscador--corto .pill { min-height: 36px; padding: 6px 12px; }
+.buscador--corto .pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Top of the dictionary ---------- */
+.portada { padding-top: 24px; }
+.portada__caja {
+  display: grid; gap: 16px; justify-items: start; overflow: hidden;
+  border-radius: var(--r-lg); padding: clamp(28px, 6vw, 64px);
+}
+.portada__caja h1 { color: var(--serie-titulo); }
+/* The pattern stays on the right, away from the text. */
+.portada__caja.patron::before, .palabra__cabeza.patron::before {
+  left: auto; width: min(38%, 400px);
+  -webkit-mask-image: url("../../theme/img/patron-estrella.svg"), linear-gradient(to right, transparent, #000 70%);
+  -webkit-mask-size: 40px 40px, 100% 100%; -webkit-mask-repeat: repeat, no-repeat; -webkit-mask-composite: source-in;
+  mask-image: url("../../theme/img/patron-estrella.svg"), linear-gradient(to right, transparent, #000 70%);
+  mask-size: 40px 40px, 100% 100%; mask-repeat: repeat, no-repeat; mask-composite: intersect;
+}
+.portada .buscador { width: min(720px, 100%); }
+.prueba { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Letters, filters and results ---------- */
+.explorar { padding-top: 32px; display: grid; gap: 20px; }
+.letras { display: flex; flex-wrap: wrap; gap: 6px; }
+.letras .chip { min-width: 38px; padding-inline: 8px; justify-content: center; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.filtros label { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+.filtros select {
+  font: 600 15px/1.2 var(--font-titulo); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; min-height: 40px; padding: 6px 14px; max-width: 240px;
+}
+.filtros input { width: 20px; height: 20px; accent-color: var(--mati-turquesa-mar); }
+.conteo:empty { display: none; }
+.resultados, .fichas, .lenguas, .frases { list-style: none; margin: 0; padding: 0; }
+.resultados { border-top: 1px solid var(--line); }
+.resultados:empty { display: none; }
+.resultado {
+  display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr) auto; grid-template-rows: auto 1fr; gap: 2px 24px; align-items: baseline;
+  padding: 14px 12px; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.resultado:hover { background: var(--serie-fondo); }
+.resultado__cabeza .lang { font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.resultado__cabeza .caption { display: block; }
+.resultado__cabeza sup, .palabra__cabeza sup { font: 600 0.55em var(--font-titulo); color: var(--muted); margin-left: 3px; }
+.resultado__cabeza sup { font-size: 14px; }
+.resultado__en { grid-column: 2; font-size: 15px; }
+.resultado__dialectos { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 260px; }
+.resultado .tag { font-size: 12px; padding: 5px 9px; }
+.resultado:hover .tag { background: var(--surface); color: var(--ink); }
+.mas { max-width: none; text-align: center; }
+#destacadas { display: grid; gap: 16px; }
+
+.fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ficha {
+  display: grid; gap: 2px; height: 100%; align-content: start; padding: 16px 20px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-size: 16px; line-height: 1.4;
+}
+.ficha:hover, .lengua[href]:hover { background: var(--serie-fondo); }
+.ficha .lang { font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+
+/* ---------- Languages ---------- */
+.lenguas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+.lengua {
+  display: grid; gap: 4px; height: 100%; padding: 28px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line); text-decoration: none;
+}
+.lengua__nombre { font-family: var(--font-titulo); font-weight: 700; font-size: 32px; line-height: 1.2; }
+.lengua--pronto { background: none; border-style: dashed; color: var(--muted); }
+
+/* ---------- One word ---------- */
+.wrap--palabra { width: min(960px, 100% - 32px); }
+.regreso { display: flex; align-items: center; gap: 12px; padding: 24px 0 16px; }
+.palabra { display: grid; gap: 40px; }
+.palabra__cabeza { display: grid; gap: 14px; overflow: hidden; border-radius: var(--r-lg); padding: clamp(28px, 6vw, 56px); }
+.palabra__cabeza h1 { font-size: clamp(40px, 8vw, 72px); overflow-wrap: anywhere; }
+.palabra__cabeza .lang { color: var(--serie-titulo); }
+.palabra__cabeza .tag { background: var(--surface); color: var(--ink); }
+.dato { display: grid; gap: 12px; align-content: start; }
+.dato > h2, .conjuga h2 { font-size: 24px; }
+.idiomas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.idiomas > div { border-top: 3px solid var(--serie-solido); padding-top: 12px; }
+:root[data-theme="dark"] .idiomas > div { border-color: var(--serie-trazo); }
+.idiomas h3 { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+.idiomas p, .idiomas li { font-size: 20px; }
+.idiomas ol { margin: 0; padding-left: 1.4em; }
+.idiomas li::marker { font: 600 16px var(--font-titulo); color: var(--muted); }
+.pendiente, .idiomas .pendiente { color: var(--muted); font-size: 17px; }
+.pares { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+.dialectos { margin: 0; }
+.dialectos > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.dialectos dt { color: var(--muted); font-size: 16px; }
+.dialectos dd { margin: 0; overflow-wrap: anywhere; }
+.dialectos abbr { text-decoration: none; }
+.nota { font-size: 17px; }
+.conjuga { display: grid; gap: 10px; padding: 28px; border-radius: var(--r); background: var(--serie-fondo); }
+.conjuga h2 { color: var(--serie-titulo); }
+.conjuga__botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.conjuga .pill { box-shadow: none; }
+.conjuga .pill--soft { background: var(--surface); color: var(--ink); }
+.pill__nota { font: 400 14px/1.2 var(--font-cuerpo); }
+.frases { display: grid; gap: 12px; }
+.frases li { padding: 18px 22px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.frases .lang { font-size: 22px; line-height: 1.35; }
+.frases .caption { font-size: 15px; }
+.frases .fuente { font-size: 13px; margin-top: 6px; }
+.palabra__pie { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+.palabra__pie p { max-width: none; }
+
+.footer-col { flex: 1 1 240px; }
+.footer-col .caption { font-size: 14px; }
+
+@media (max-width: 760px) {
+  .letras { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px; }
+  .portada__caja.patron::before { display: none; }
+  .palabra__cabeza.patron::before { opacity: 0.5; }
+  .resultado { grid-template-columns: 1fr; grid-template-rows: none; }
+  .resultado__en, .resultado__dialectos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+  .resultado__dialectos { margin-top: 6px; }
+  .idiomas, .pares { grid-template-columns: 1fr; }
+  .portada .buscador .pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .portada .buscador input { font-size: 17px; }
+}
+@media (max-width: 520px) { 
+  /* The name stays next to a smaller logo, all in one row. */
+  .hud .brand { gap: 7px; }
+  .hud .brand .logo { display: inline-block; width: 26px; height: 26px; }
+  .hud .brand span:not(.logo) { display: inline; font-size: 17px; } .hud .brand.pill { padding: 6px 11px 6px 9px; }
+}
+
+/* ---------- Spanish or English words first ---------- */
+.lista { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lista > span { margin-right: 4px; }
+.significado {
+  display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 6px 24px; align-items: start;
+  padding: 14px 12px; border-bottom: 1px solid var(--line);
+}
+.significado__palabra { font-family: var(--font-titulo); font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+.significado__nahuatl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.significado__nahuatl a { text-decoration: none; display: inline-block; }
+.significado__nahuatl a:hover .lang { text-decoration: underline; text-underline-offset: 4px; }
+.significado__nahuatl .lang { font-size: 20px; line-height: 1.3; }
+.significado__nahuatl sup { font: 600 13px var(--font-titulo); color: var(--muted); }
+.significado__nahuatl .caption { display: block; }
+@media (max-width: 760px) { .significado { grid-template-columns: 1fr; } }
+
+/* ---------- Macro-dialects and their sub-dialects ---------- */
+.dato--dialectos { gap: 20px; }
+.macro h3 { font: 400 16px/1.4 var(--font-cuerpo); color: var(--muted); padding-bottom: 6px; border-bottom: 3px solid var(--serie-solido); }
+.macro h3 strong { font-family: var(--font-titulo); font-weight: 600; font-size: 18px; color: var(--ink); }
+:root[data-theme="dark"] .macro h3 { border-color: var(--serie-trazo); }
+.macro dt strong { color: var(--ink); }
+.dato--dialectos details { display: block; }
+.dato--dialectos summary { cursor: pointer; font-family: var(--font-titulo); font-weight: 600; font-size: 16px; color: var(--serie-texto); }
+.dato--dialectos details .macro { margin-top: 20px; }

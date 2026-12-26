@@ -1,0 +1,46 @@
+{
+  "name": { "es": "Náhuatl", "en": "Nahuatl" },
+  "endonym": "Nauatl",
+  "code": "nah",
+  "macrodialects": [
+    { "id": "central", "es": "Náhuatl central", "en": "Central Nahuatl", "branch": "occidental" },
+    { "id": "sur", "es": "Náhuatl del sur", "en": "Southern Nahuatl", "branch": "occidental" },
+    { "id": "occidental", "es": "Náhuatl occidental", "en": "Western (Occidental) Nahuatl", "branch": "occidental" },
+    { "id": "huasteca", "es": "Náhuatl de la Huasteca", "en": "Huasteca Nahuatl", "branch": "oriental" },
+    { "id": "sierra-norte", "es": "Náhuatl de la Sierra Norte", "en": "Sierra Norte Nahuatl", "branch": "oriental" },
+    { "id": "sierra-negra", "es": "Náhuatl de la Sierra Negra", "en": "Sierra Negra Nahuatl", "branch": "oriental" },
+    { "id": "istmo", "es": "Náhuatl del Istmo", "en": "Isthmus Nahuatl", "branch": "oriental" },
+    { "id": "pipil", "es": "Pipil (nawat)", "en": "Pipil (Nawat)", "branch": "oriental" }
+  ],
+  "variants": [
+    { "id": "centro", "macro": "central", "iso": "nhn", "es": "Ciudad de México", "en": "Mexico City", "conjugator": "nahuatl" },
+    { "id": "tlamacazapa", "macro": "central", "iso": "nuz", "es": "Tlamacazapa", "en": "Tlamacazapa" },
+    { "id": "guerrero", "macro": "sur", "iso": "ngu", "es": "Balsas y Montaña de Guerrero", "en": "Balsas and Mountain Guerrero", "short": "Guerrero", "conjugator": "guerrero" },
+    { "id": "bajio", "macro": "occidental", "es": "Jalisco y Bajío (extinto)", "en": "Jalisco and Bajío (extinct)", "short": "Bajío", "conjugator": "bajio" },
+    { "id": "mecayapan", "macro": "istmo", "iso": "nhx", "es": "Mecayapan", "en": "Mecayapan", "conjugator": "mecayapan" }
+  ],
+  "categories": [
+    { "id": "s", "es": "sustantivo", "en": "noun" },
+    { "id": "sp", "es": "sustantivo con dueño", "en": "possessed noun",
+      "use": { "es": "Se dice siempre con dueño: el prefijo señala de quién es (no- «mi», mo- «tu», i- «su»).", "en": "Always said with an owner: the prefix says whose it is (no- \"my\", mo- \"your\", i- \"his, her\")." } },
+    { "id": "vt", "es": "verbo transitivo", "en": "transitive verb",
+      "use": { "es": "Lleva objeto. Aquí aparece con tla- («algo»); con un objeto dicho, tla- cambia por k- o ki- («lo, la»).", "en": "Takes an object. It is listed here with tla- (\"something\"); when the object is named, tla- becomes k- or ki- (\"it\")." } },
+    { "id": "vi", "es": "verbo intransitivo", "en": "intransitive verb",
+      "use": { "es": "No lleva objeto: solo necesita el prefijo de quien hace la acción.", "en": "Takes no object: it only needs the prefix of the person who does it." } },
+    { "id": "vr", "es": "verbo reflexivo", "en": "reflexive verb",
+      "use": { "es": "Va siempre con mo- («se»). En Guerrero ese prefijo es no-.", "en": "Always goes with mo- (\"oneself\"). In Guerrero that prefix is no-." } },
+    { "id": "ve", "es": "verbo de estado", "en": "stative verb",
+      "use": { "es": "Dice cómo está o dónde está alguien o algo.", "en": "Says what state or place someone or something is in." } },
+    { "id": "adj", "es": "adjetivo", "en": "adjective" },
+    { "id": "adv", "es": "adverbio", "en": "adverb" },
+    { "id": "pron", "es": "pronombre", "en": "pronoun" },
+    { "id": "num", "es": "número", "en": "number" },
+    { "id": "prep", "es": "preposición", "en": "preposition" },
+    { "id": "conj", "es": "conjunción", "en": "conjunction" },
+    { "id": "int", "es": "interrogativo o indefinido", "en": "question or indefinite word" },
+    { "id": "exp", "es": "expresión", "en": "expression" }
+  ],
+  "letters": ["a", "ch", "e", "i", "k", "l", "m", "n", "o", "p", "s", "t", "tl", "ts", "u", "x", "y"],
+  "try": ["kalli", "calli", "kikua", "agua", "house"],
+  "featured": ["kuauitl", "tlakua", "ejekatl", "papalotl", "kochi", "chichiltik", "tlâjtoa", "siuatl", "atl"]
+}

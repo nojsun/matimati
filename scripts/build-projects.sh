@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the four sister projects into dist/<project>/, next to the main site.
+# Builds the sister projects into dist/<project>/, next to the main site.
 # Run it after the main site's build (which empties dist/), from the repository root:
 #
 #   cargo run --release -- --base matimati
@@ -34,6 +34,9 @@ rm -rf "$dist/coniugatio"
 <p><a href="$target">Mati Mati · Conjugador</a></p>
 EOF
 done
+
+# Corpus (the dictionaries) writes absolute links too.
+(cd "$root/corpus" && cargo run -p corpus-site --release -- --base "${base:+$base/}corpus" --out "$dist/corpus")
 
 # Epi-Olmec uses relative links: build the fonts, then the site, then copy it in.
 (cd "$root/epi-olmec" && cargo run -p epi-olmec-forge --release && cargo run -p epi-olmec-site --release)
