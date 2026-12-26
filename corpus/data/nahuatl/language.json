@@ -16,12 +16,14 @@
     { "id": "guerrero-tlamacazapa", "es": "Guerrero y Tlamacazapa (Aburto y Mason, 2005)", "en": "Guerrero and Tlamacazapa (Aburto and Mason, 2005)", "sources": ["ngu-nuz"] },
     { "id": "molina", "es": "Molina (1571)", "en": "Molina (1571)", "sources": ["molina"] },
     { "id": "mecayapan", "es": "Mecayapan y Tatahuicapan (ILV, 2002)", "en": "Mecayapan and Tatahuicapan (ILV, 2002)", "sources": ["nhx"] },
-    { "id": "michoacan", "es": "Michoacán (Sischo y Hollenbach, 2015)", "en": "Michoacán (Sischo and Hollenbach, 2015)", "sources": ["ncl"] }
+    { "id": "michoacan", "es": "Michoacán (Sischo y Hollenbach, 2015)", "en": "Michoacán (Sischo and Hollenbach, 2015)", "sources": ["ncl"] },
+    { "id": "hueyapan", "es": "Hueyapan (Montero Baeza, 2016)", "en": "Hueyapan (Montero Baeza, 2016)", "sources": ["nhm"] }
   ],
   "variants": [
     { "id": "centro", "macro": "central", "iso": "nhn", "es": "Ciudad de México", "en": "Mexico City", "conjugator": "nahuatl" },
     { "id": "clasico", "macro": "central", "iso": "nci", "es": "Clásico", "en": "Classical" },
     { "id": "tlamacazapa", "macro": "central", "iso": "nuz", "es": "Tlamacazapa", "en": "Tlamacazapa" },
+    { "id": "hueyapan", "macro": "central", "iso": "nhm", "es": "Hueyapan", "en": "Hueyapan" },
     { "id": "guerrero", "macro": "sur", "iso": "ngu", "es": "Balsas y Montaña de Guerrero", "en": "Balsas and Mountain Guerrero", "short": "Guerrero", "conjugator": "guerrero" },
     { "id": "bajio", "macro": "occidental", "es": "Jalisco y Bajío (extinto)", "en": "Jalisco and Bajío (extinct)", "short": "Bajío", "conjugator": "bajio" },
     { "id": "michoacan", "macro": "occidental", "iso": "ncl", "es": "Michoacán", "en": "Michoacán" },

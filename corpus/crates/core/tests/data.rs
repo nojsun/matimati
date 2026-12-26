@@ -162,6 +162,17 @@ fn michoacan_words_join_their_partners() {
     assert!(all.iter().flat_map(|e| &e.examples).all(|x| !x.es.is_empty() && !x.en.is_empty()));
 }
 
+/// Hueyapan ends in -e where others end in -i: ojtle is in ojtli, with his spelling beside ours.
+#[test]
+fn hueyapan_words_join_their_partners() {
+    let all = entries();
+    for (spelled, word) in [("ojtle", "ojtli"), ("tlaxkalle", "tlaxkalli"), ("soatl", "siuatl"), ("güexolotl", "uexolotl")] {
+        let e = all.iter().find(|e| e.word == word).unwrap();
+        assert!(e.forms.iter().any(|f| f.v == "hueyapan" && f.source == "nhm" && f.spelled.iter().any(|s| s == spelled)), "{spelled} is not in {word}");
+    }
+    assert!(all.iter().filter(|e| e.forms.iter().any(|f| f.source == "nhm")).all(|e| e.senses.iter().all(|s| s.en.is_some())));
+}
+
 #[test]
 fn filters_narrow_the_list() {
     let index = Index::new(entries().iter().map(Row::from).collect());

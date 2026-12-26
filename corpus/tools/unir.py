@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 CONJ = ROOT.parent / "coniugatio" / "data" / "languages"
 VERBS = {"vi", "vt", "vr"}
-ORDER = ["centro", "clasico", "tlamacazapa", "guerrero", "bajio", "michoacan", "mecayapan"]
+ORDER = ["centro", "clasico", "tlamacazapa", "hueyapan", "guerrero", "bajio", "michoacan", "mecayapan"]
 
 
 def table(name):
@@ -497,6 +497,7 @@ def main(path):
     for articles, nah, es, en in table("ncl_frases.tsv"):
         for k in dict.fromkeys(homes[a] for a in articles.split(",")):
             d.entries[k]["examples"].append({"nah": nah, "es": es, "en": en, "ref": "ncl"})
+    load_variant(d, "nhm", "hueyapan")
     same = collections.Counter(k[0] for k in d.entries)
     ids, used = {}, collections.Counter()
     for k in sorted(d.entries, key=lambda k: (ortho.plain(k[0]), str(k[2]), not k[1])):
