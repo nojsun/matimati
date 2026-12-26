@@ -57,7 +57,8 @@ The tables in `tools/` are plain text:
 - `nhx_articulos.txt`: the articles of the Mecayapan dictionary, word for word, one per line (`*bold*`, `_italics_`, subentries after ` ¶ `). **Never edit them**: their terms only allow copies without any change. `importar_nhx.py` makes this file from the PDF
 - `nhx_palabras.tsv`: the words found in those articles: line of the article, printed spelling, our spelling, type, headword it joins (when it isn't the Mecayapan form, as in tâjtoua → tlâjtoa), Spanish, English. A type `=` is a variant
 - `ncl_palabras.tsv`: the words of the Michoacán dictionary, in the same columns; the first one has the numbers of their articles in what `importar_ncl.py` writes. Its tl is written ł
-- `nhm_palabras.tsv`: the words of the Hueyapan dictionary, in the same columns; the first one only numbers them. Its final -e is our -i (ojtle → ojtli) and its g is k. Its inflected forms and phrases are left out
+- `nhm_palabras.tsv`: the words of the Hueyapan dictionary, in the same columns; the first one only numbers them. Its final -e is our -i (ojtle → ojtli) and its g is k. Its inflected forms are left out
+- `nhm_frases.tsv`: the sentences of the lessons in the same book: headwords each one goes under, sentence in our spelling, Spanish, English
 
 Then, in `tools/`:
 
@@ -83,6 +84,6 @@ Pascual Aburto and David Mason P., *Vocabulario comparativo del náhuatl de Guer
 
 Guillermo Sischo H. (compiler) and Elena Erickson de Hollenbach (editor), *Vocabulario del Náhuatl de Michoacán* (draft, SIL International, 2015), is under the same CC BY-NC-SA 4.0. We changed the spelling, joined its words with those of the other dictionaries, corrected slips in the Spanish and added English.
 
-Marcelino Montero Baeza, *Ejercicios para el aprendizaje de la lengua náhuatl de Hueyapan y diccionario español-náhuatl* (electronic ed., 2016), gives no licence for reuse: **the rights are the author's, and his words are not under the licence below**. They are here with credit; if he objects, delete `nhm_palabras.tsv` and its line in `unir.py`, and run it again. The spelling and the English are ours.
+Marcelino Montero Baeza, *Ejercicios para el aprendizaje de la lengua náhuatl de Hueyapan y diccionario español-náhuatl* (electronic ed., 2016), gives no licence for reuse: **the rights are the author's, and his words and sentences are not under the licence below**. They are here with credit; if he objects, delete `nhm_palabras.tsv` and `nhm_frases.tsv` and their lines in `unir.py`, and run it again. The spelling and the English are ours.
 
 **The rest of the data in `data/nahuatl/` is shared under the same licence: credit the authors, no commercial use, so these pages must not carry ads.**

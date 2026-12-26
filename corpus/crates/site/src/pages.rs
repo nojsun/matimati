@@ -202,8 +202,8 @@ impl Site {
             l.t("Fuentes", "Sources"),
             h(l.of(&d.sources["ngu-nuz"])),
             l.t(
-                r#"El contenido de este diccionario se comparte con la misma licencia, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener">CC BY-NC-SA 4.0</a>. Adaptamos la ortografía y unimos las palabras repetidas. Las citas textuales de otros diccionarios y las palabras de Hueyapan (© Marcelino Montero Baeza) conservan sus propias condiciones."#,
-                r#"The contents of this dictionary are shared under the same licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a>. We adapted the spelling and joined repeated words. Word-for-word quotations from other dictionaries and the words from Hueyapan (© Marcelino Montero Baeza) keep their own terms."#
+                r#"El contenido de este diccionario se comparte con la misma licencia, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener">CC BY-NC-SA 4.0</a>. Adaptamos la ortografía y unimos las palabras repetidas. Las citas textuales de otros diccionarios y las palabras y oraciones de Hueyapan (© Marcelino Montero Baeza) conservan sus propias condiciones."#,
+                r#"The contents of this dictionary are shared under the same licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="license noopener">CC BY-NC-SA 4.0</a>. We adapted the spelling and joined repeated words. Word-for-word quotations from other dictionaries and the words and sentences from Hueyapan (© Marcelino Montero Baeza) keep their own terms."#
             )
         )).unwrap_or_default();
         format!(

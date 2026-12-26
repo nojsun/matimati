@@ -508,7 +508,8 @@ def main(path):
     for k in d.entries:
         by_head[k[0]].append(k)
     lost = []
-    phrases = [*table("frases.tsv"), *((nah, es, en, heads, "molina") for _, nah, es, en, heads in table("molina_frases.tsv"))]
+    phrases = [*table("frases.tsv"), *((nah, es, en, heads, "molina") for _, nah, es, en, heads in table("molina_frases.tsv")),
+               *((nah, es, en, heads, "nhm") for heads, nah, es, en in table("nhm_frases.tsv"))]
     for nah, es, en, heads, src in phrases:
         for h in heads.split(","):
             ks = by_head.get(written(h))

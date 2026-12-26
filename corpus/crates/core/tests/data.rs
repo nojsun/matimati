@@ -171,6 +171,12 @@ fn hueyapan_words_join_their_partners() {
         assert!(e.forms.iter().any(|f| f.v == "hueyapan" && f.source == "nhm" && f.spelled.iter().any(|s| s == spelled)), "{spelled} is not in {word}");
     }
     assert!(all.iter().filter(|e| e.forms.iter().any(|f| f.source == "nhm")).all(|e| e.senses.iter().all(|s| s.en.is_some())));
+    // The sentences of his lessons go under their words.
+    let tepetl = all.iter().find(|e| e.word == "tepetl").unwrap();
+    assert!(tepetl.examples.iter().any(|x| x.source == "nhm" && x.nah == "Nopali tekiti pan tepetl."));
+    let sentences: std::collections::HashSet<&str> =
+        all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "nhm").map(|x| x.nah.as_str()).collect();
+    assert!(sentences.len() > 150, "{}", sentences.len());
 }
 
 #[test]
