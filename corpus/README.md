@@ -1,18 +1,24 @@
 # Corpus
 
-Online dictionaries of indigenous languages, by Mati Mati. Nahuatl is the first: `/corpus/nahuatl/` (English: `/corpus/en/nahuatl/`). Every word has its own page with:
+Online dictionaries of indigenous languages, by Mati Mati: Nahuatl at `/corpus/nahuatl/` and Yucatec Maya at `/corpus/maya/` (English: `/corpus/en/…`). Every word has its own page with:
 
-1. the word in Tlâjkuilolpamitl
+1. the word (Nahuatl in Tlâjkuilolpamitl, Maya in the 1984 alphabet)
 2. its translation in Spanish and English
 3. other spellings (ACK, INALI and the ones in the sources)
-4. the dialects that use it: macro-dialect and sub-dialect, after the classification in Mati Mati's *Sun Central Nahuatl*
+4. the dialects that use it: macro-dialect and sub-dialect, after the classification in Mati Mati's *Sun Central Nahuatl*. Maya has no dialects here: its words show the materials that record them
 5. how it is used
 6. phrases
 7. for verbs, links to the conjugator
 
-The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish and English. «Show words in» turns the list around, so it can start from Spanish or English words.
+The search takes each language in any usual spelling (calli, kajli, kalli; ts'íib, tz'ib, dzib), Spanish and English. «Show words in» turns the list around, so it can start from Spanish or English words.
 
 ## Rules for the entries
+
+For every language:
+
+- One word, one entry. Every numbered Spanish meaning has its English on the same line.
+
+For Nahuatl:
 
 - **One word, one entry**, whatever its spelling or dialect: kalli, kajli and kali are the same entry. Words that are unrelated get their own entries, linked to each other under «Other words with this meaning».
 - The headword is the **most common form** (kuauitl, not kojtli).
@@ -20,13 +26,21 @@ The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish an
 - A circumflex marks a vowel that absorbed another one: tla + ijkuiloa → tlâjkuiloa.
 - **No vowel is written twice**, in words or phrases. Inside one piece of a word it is a single vowel (Molina's aacini → asini); where two pieces meet with the same vowel it takes the circumflex (a + altia → âltia, te + ejekatl → têjekatl, ki + ijtoa → kîjtoa). `one_vowel` in `tools/ortho.py` does this, and `unir.py` then joins the entries that become the same word. The source's own spelling stays under «other spellings» and in the search.
 
+For Maya:
+
+- No dialect filter: words are filtered by type and by material (the dictionary they come from).
+- Verbs with an object are cited with -ik (xokik); the antipassive (xook) is an entry of its own. Words of one family are linked under «Related words».
+- x- and j- are written joined to the word.
+- Example sentences come only from the 2025 dictionary; long definitions of the other two are reworded.
+- A verb links to the conjugator only when its ending says which kind of verb it is (`maya_class_is_clear` in `crates/site/src/pages.rs`).
+
 ## Folders
 
 | Path | What it is |
 |---|---|
-| `data/nahuatl/entries/*.jsonl` | The words, one JSON per line. **Generated** by `tools/`: change the tables there, not these files |
-| `data/nahuatl/language.json`, `sources.json` | Dialects, categories, letters; the sources and how to cite them |
-| `data/nahuatl/about.json` | The page `/nahuatl/acerca/`: what Nahuatl is, our spelling, the macro-dialects and their sub-dialects. Written by hand |
+| `data/<language>/entries/*.jsonl` | The words, one JSON per line. **Generated** by `tools/`: change the tables there, not these files |
+| `data/<language>/language.json`, `sources.json` | Dialects, dictionaries of the filter, categories, letters and the texts of its pages (`ui`); the sources and how to cite them |
+| `data/<language>/about.json` | The page `/<language>/acerca/`: what the language is, our spelling, its dialects or materials. Written by hand |
 | `crates/core` | Entry format, spelling key and search, with the tests that check the data |
 | `crates/wasm` | The search for the browser |
 | `crates/site` | Builds the pages |
@@ -37,12 +51,27 @@ The search takes Nahuatl in any usual spelling (calli, kajli, kalli), Spanish an
 
 ```sh
 cargo test --workspace --exclude corpus-wasm
-cargo run -p corpus-site --release -- --serve      # http://127.0.0.1:3000/nahuatl/
+cargo run -p corpus-site --release -- --serve      # http://127.0.0.1:3000/
 ```
 
 Needs the `wasm32-unknown-unknown` target and wasm-bindgen-cli 0.2.100, like the conjugator.
 
+## Add a language
+
+Make `data/<language>/` with the same files as `data/maya/`, add it to `LANGUAGES` in `crates/site/src/main.rs` and to `Language` in `crates/core/src/spelling.rs` (its letters, its search key and its alphabetical order). With an empty `macrodialects` list its pages have no dialects.
+
 ## Add or correct words
+
+### Maya
+
+- `yua_palabras.tsv`: id, word, types, family (words with the same one are linked), sources with their other spellings, Spanish, English. Meanings are separated by ` / `, as many in English as in Spanish
+- `yua_frases.tsv`: id of the word, Maya, Spanish, English, the work the 2025 dictionary quotes (its abbreviations are in `sources.json`)
+
+```sh
+python3 unir_maya.py
+```
+
+### Nahuatl
 
 The tables in `tools/` are plain text:
 
@@ -73,6 +102,16 @@ python3 unir.py ngu_nuz.json missing.txt     # missing.txt lists meanings withou
 A new dictionary needs its own importer that writes the same JSON, and an entry in `sources.json`.
 
 ## Sources and licence
+
+### Maya
+
+Shigeto Yoshida and Ángel Abraham Ucan Dzul (compilers), *Diccionario de Uso del Maya Yucateco* (Universidad Intercultural Maya de Quintana Roo, 2025), is an open educational resource: it may be shared freely at no cost and its parts reused. Its sentences are here with the work each one is quoted from, except those it quotes from the INEA dictionary.
+
+INEA, *Diccionario bilingüe maya-español-maya* (1998), forbids copying it, even in part, and Javier Abelardo Gómez Navarrete, *Diccionario introductorio español-maya, maya-español* (Universidad de Quintana Roo, 2009), states no licence. **We have no permission from either.** Only their words are here, with short meanings and credit, and none of their sentences. If one of them objects, take its code (`yua-1998` or `yua-2009`) out of the `fuentes` column of `yua_palabras.tsv`, delete the rows left without a source, and run `unir_maya.py`.
+
+The spelling choices, the joining of repeated words and the English are ours. **The CC BY-NC-SA licence below is for the Nahuatl data, not for `data/maya/`.**
+
+### Nahuatl
 
 The words come from five dictionaries.
 

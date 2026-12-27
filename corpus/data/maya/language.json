@@ -1,0 +1,49 @@
+{
+  "name": {"es": "Maya yucateco", "en": "Yucatec Maya"},
+  "endonym": "maayat'aan",
+  "code": "yua",
+  "macrodialects": [],
+  "variants": [
+    {"id": "yucateco", "iso": "yua", "es": "Maya yucateco", "en": "Yucatec Maya", "short": "Maya", "conjugator": "maya"}
+  ],
+  "dictionaries": [
+    {"id": "uso-2025", "es": "Yoshida y Ucan Dzul (2025)", "en": "Yoshida and Ucan Dzul (2025)", "sources": ["yua-2025"]},
+    {"id": "inea", "es": "INEA (1998)", "en": "INEA (1998)", "sources": ["yua-1998"]},
+    {"id": "gomez-navarrete", "es": "Gómez Navarrete (2009)", "en": "Gómez Navarrete (2009)", "sources": ["yua-2009"]}
+  ],
+  "categories": [
+    {"id": "s", "es": "sustantivo", "en": "noun"},
+    {"id": "vt", "es": "verbo transitivo", "en": "transitive verb", "use": {"es": "Lleva objeto. Se cita con -ik, la forma de lo que pasa ahora o de costumbre: xokik «leerlo», kin xokik «lo leo». En lo que ya pasó, -ik cambia por -aj.", "en": "Takes an object. It is listed with -ik, the form for what is happening or happens regularly: xokik \"read it\", kin xokik \"I read it\". For what already happened, -ik becomes -aj."}},
+    {"id": "vi", "es": "verbo intransitivo", "en": "intransitive verb", "use": {"es": "No lleva objeto: solo dice quién hace la acción o a quién le pasa.", "en": "Takes no object: it only says who does it, or whom it happens to."}},
+    {"id": "va", "es": "verbo antipasivo", "en": "antipassive verb", "use": {"es": "La acción por sí misma, sin decir su objeto: xook «leer». Para decir qué se lee, se usa el transitivo: xokik «leerlo».", "en": "The action on its own, without its object: xook \"read\". To say what is read, use the transitive verb: xokik \"read it\"."}},
+    {"id": "vm", "es": "verbo mediopasivo", "en": "mediopassive verb", "use": {"es": "Algo pasa sin decir quién lo hace, como «abrirse» o «quebrarse» en español.", "en": "Something happens, without saying who does it, like \"the door opens\" or \"the glass breaks\" in English."}},
+    {"id": "vp", "es": "verbo posicional", "en": "positional verb", "use": {"es": "Tomar una postura o un estado. Termina en -tal: kultal «sentarse».", "en": "To take a position or a state. It ends in -tal: kultal \"sit down\"."}},
+    {"id": "adj", "es": "adjetivo", "en": "adjective"},
+    {"id": "adv", "es": "adverbio", "en": "adverb"},
+    {"id": "pron", "es": "pronombre", "en": "pronoun"},
+    {"id": "prep", "es": "preposición", "en": "preposition"},
+    {"id": "conj", "es": "conjunción", "en": "conjunction"},
+    {"id": "clas", "es": "clasificador", "en": "classifier", "use": {"es": "Va pegado al número y dice qué clase de cosa se cuenta: juntúul para personas y animales, jump'éel para cosas.", "en": "Joined to the number, it says what kind of thing is counted: juntúul for people and animals, jump'éel for things."}},
+    {"id": "part", "es": "partícula", "en": "particle"},
+    {"id": "interj", "es": "interjección", "en": "interjection"},
+    {"id": "exp", "es": "expresión", "en": "expression"}
+  ],
+  "letters": ["a", "b", "ch", "ch'", "e", "i", "j", "k", "k'", "l", "m", "n", "o", "p", "p'", "s", "t", "t'", "ts", "ts'", "u", "w", "x", "y"],
+  "try": ["k'iin", "dzib", "yotoch", "agua", "house"],
+  "featured": ["ja'", "naj", "k'iin", "báalam", "ts'íib", "nikte'", "janal", "uj", "t'aan"],
+  "ui": {
+    "title": {"es": "Diccionario maya", "en": "Maya dictionary"},
+    "page_title": {"es": "Diccionario maya yucateco en línea · Corpus de Mati Mati", "en": "Online Yucatec Maya dictionary · Corpus by Mati Mati"},
+    "page_description": {"es": "Busca palabras en maya yucateco, español o inglés: traducción, tipo de palabra, materiales, frases y conjugación.", "en": "Search for words in Yucatec Maya, Spanish or English: translation, word type, materials, phrases and conjugation."},
+    "lead": {"es": "{n} palabras del maya yucateco. Escríbelas como las conozcas: ts'íib, tz'ib y dzib llegan al mismo lugar.", "en": "{n} words of Yucatec Maya. Type them the way you know them: ts'íib, tz'ib and dzib all lead to the same place."},
+    "list": {"es": "Maya", "en": "Maya"},
+    "search": {"es": "Busca una palabra en maya, español o inglés", "en": "Search for a word in Maya, Spanish or English"},
+    "placeholder": {"es": "Maya, español o inglés", "en": "Maya, Spanish or English"},
+    "about": {"es": "Conoce el maya y cómo lo escribimos", "en": "About Maya and how we write it"},
+    "spelling": {"es": "Cómo escribimos el maya", "en": "How we write Maya"},
+    "material": {"es": "Material", "en": "Material"},
+    "see": {"es": "Palabras relacionadas", "en": "Related words"},
+    "in_language": {"es": "en maya yucateco", "en": "in Yucatec Maya"},
+    "credit": {"es": "Yoshida y Ucan Dzul (Universidad Intercultural Maya de Quintana Roo, 2025), INEA (1998) y Gómez Navarrete (Universidad de Quintana Roo, 2009). Unimos las palabras repetidas, escribimos los significados breves y añadimos el inglés. Cada material conserva los derechos de sus autores.", "en": "Yoshida and Ucan Dzul (Universidad Intercultural Maya de Quintana Roo, 2025), INEA (1998) and Gómez Navarrete (Universidad de Quintana Roo, 2009). We joined repeated words, wrote the short meanings and added the English. Each material keeps its authors' rights."}
+  }
+}

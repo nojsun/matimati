@@ -1,4 +1,4 @@
-//! Checks every dictionary in `data/`, and searches the real data.
+//! Checks the Nahuatl dictionary and searches the real data. Maya: `maya.rs`.
 
 use std::{
     collections::{HashMap, HashSet},
@@ -9,6 +9,7 @@ use std::{
 use corpus_core::{
     entry::{parse, Entry},
     search::{Filters, Gloss, Index, Row},
+    spelling::Language,
 };
 use serde_json::Value;
 
@@ -89,7 +90,7 @@ fn no_vowel_is_written_twice() {
     for e in entries() {
         assert!(!doubled(&e.word), "{}", e.word);
         e.forms.iter().for_each(|f| assert!(!doubled(&f.f), "{} in {}", f.f, e.word));
-        e.examples.iter().for_each(|x| assert!(!doubled(&x.nah), "{} in {}", x.nah, e.word));
+        e.examples.iter().for_each(|x| assert!(!doubled(&x.text), "{} in {}", x.text, e.word));
     }
 }
 
@@ -112,8 +113,8 @@ fn verbs_are_cited_without_ki() {
 
 #[test]
 fn people_find_the_word() {
-    let rows: Vec<Row> = entries().iter().map(Row::from).collect();
-    let index = Index::new(rows);
+    let rows: Vec<Row> = entries().iter().map(|e| Row::new(Language::Nahuatl, e)).collect();
+    let index = Index::new(Language::Nahuatl, rows);
     let first = |q: &str| index.search(q, &Filters::default()).first().map(|r| r.w.clone()).unwrap_or_default();
     for (query, word) in [
         ("kalli", "kalli"), ("calli", "kalli"), ("Kajli", "kalli"), ("kali", "kalli"), ("casa", "kalli"), ("house", "kalli"),
@@ -157,7 +158,7 @@ fn michoacan_words_join_their_partners() {
         let e = all.iter().find(|e| e.word == word).unwrap();
         assert!(e.forms.iter().any(|f| f.v == "michoacan" && f.source == "ncl" && f.f == form), "{form} is not in {word}");
     }
-    let sentences: HashSet<&str> = all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "ncl").map(|x| x.nah.as_str()).collect();
+    let sentences: HashSet<&str> = all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "ncl").map(|x| x.text.as_str()).collect();
     assert!(sentences.len() > 1600, "{}", sentences.len());
     assert!(all.iter().flat_map(|e| &e.examples).all(|x| !x.es.is_empty() && !x.en.is_empty()));
 }
@@ -173,15 +174,15 @@ fn hueyapan_words_join_their_partners() {
     assert!(all.iter().filter(|e| e.forms.iter().any(|f| f.source == "nhm")).all(|e| e.senses.iter().all(|s| s.en.is_some())));
     // The sentences of his lessons go under their words.
     let tepetl = all.iter().find(|e| e.word == "tepetl").unwrap();
-    assert!(tepetl.examples.iter().any(|x| x.source == "nhm" && x.nah == "Nopali tekiti pan tepetl."));
+    assert!(tepetl.examples.iter().any(|x| x.source == "nhm" && x.text == "Nopali tekiti pan tepetl."));
     let sentences: std::collections::HashSet<&str> =
-        all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "nhm").map(|x| x.nah.as_str()).collect();
+        all.iter().flat_map(|e| &e.examples).filter(|x| x.source == "nhm").map(|x| x.text.as_str()).collect();
     assert!(sentences.len() > 150, "{}", sentences.len());
 }
 
 #[test]
 fn filters_narrow_the_list() {
-    let index = Index::new(entries().iter().map(Row::from).collect());
+    let index = Index::new(Language::Nahuatl, entries().iter().map(|e| Row::new(Language::Nahuatl, e)).collect());
     let only = |f: Filters| index.search("", &f);
     let verbs = only(Filters { pos: "v".into(), letter: "tl".into(), ..Default::default() });
     assert!(verbs.len() > 100 && verbs.iter().all(|r| r.w.starts_with("tl") || r.w.starts_with('ł')));
@@ -194,7 +195,7 @@ fn filters_narrow_the_list() {
 
 #[test]
 fn the_list_can_start_from_spanish() {
-    let index = Index::new(entries().iter().map(Row::from).collect());
+    let index = Index::new(Language::Nahuatl, entries().iter().map(|e| Row::new(Language::Nahuatl, e)).collect());
     let casa = &index.meanings(Gloss::Es, "casa", &Filters::default())[0];
     assert_eq!((casa.g, casa.words[0].w.as_str()), ("casa", "kalli"));
     let c = index.meanings(Gloss::Es, "", &Filters { letter: "c".into(), ..Default::default() });

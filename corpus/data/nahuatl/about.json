@@ -4,6 +4,10 @@
     "es": "Qué lengua reúne este diccionario, cómo la escribimos y por qué agrupamos sus dialectos en ocho.",
     "en": "Which language this dictionary covers, how we write it, and why we group its dialects into eight."
   },
+  "sources": {
+    "es": "Fuentes: curso «Sun Central Nahuatl» de Mati Mati; INEGI, Censo de Población y Vivienda 2020; INALI, Catálogo de las lenguas indígenas nacionales; ISO 639-3.",
+    "en": "Sources: Mati Mati's \"Sun Central Nahuatl\" course; INEGI, 2020 census; INALI, Catálogo de las lenguas indígenas nacionales; ISO 639-3."
+  },
   "sections": [
     {
       "id": "nahuatl",
@@ -47,7 +51,7 @@
         } },
         { "table": {
           "head": { "es": ["Letra", "Cómo suena", "Ejemplo"], "en": ["Letter", "How it sounds", "Example"] },
-          "nahuatl": [0, 2],
+          "lang": [0, 2],
           "rows": [
             { "es": ["j", "h suave, o un corte breve de la voz (saltillo)", "tlajtolli «palabra»"], "en": ["j", "h in \"hello\", or a short catch in the throat (saltillo)", "tlajtolli \"word\""] },
             { "es": ["u", "w de «web»; es siempre consonante", "siuatl «mujer»"], "en": ["u", "w in \"water\"; always a consonant", "siuatl \"woman\""] },
@@ -80,7 +84,7 @@
         } },
         { "table": {
           "head": { "es": ["Tlâjkuilolpamitl", "ACK", "INALI", "Significado"], "en": ["Tlâjkuilolpamitl", "ACK", "INALI", "Meaning"] },
-          "nahuatl": [0, 1, 2],
+          "lang": [0, 1, 2],
           "rows": [
             { "es": ["siuatl", "cihuatl", "siwatl", "mujer"], "en": ["siuatl", "cihuatl", "siwatl", "woman"] },
             { "es": ["kuauitl", "cuahuitl", "kwawitl", "árbol, madera"], "en": ["kuauitl", "cuahuitl", "kwawitl", "tree, wood"] },

@@ -172,12 +172,12 @@
   padding: 14px 12px; border-bottom: 1px solid var(--line);
 }
 .significado__palabra { font-family: var(--font-titulo); font-weight: 600; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
-.significado__nahuatl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.significado__nahuatl a { text-decoration: none; display: inline-block; }
-.significado__nahuatl a:hover .lang { text-decoration: underline; text-underline-offset: 4px; }
-.significado__nahuatl .lang { font-size: 20px; line-height: 1.3; }
-.significado__nahuatl sup { font: 600 13px var(--font-titulo); color: var(--muted); }
-.significado__nahuatl .caption { display: block; }
+.significado__palabras { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.significado__palabras a { text-decoration: none; display: inline-block; }
+.significado__palabras a:hover .lang { text-decoration: underline; text-underline-offset: 4px; }
+.significado__palabras .lang { font-size: 20px; line-height: 1.3; }
+.significado__palabras sup { font: 600 13px var(--font-titulo); color: var(--muted); }
+.significado__palabras .caption { display: block; }
 @media (max-width: 760px) { .significado { grid-template-columns: 1fr; } }
 
 /* ---------- Macro-dialects and their sub-dialects ---------- */
