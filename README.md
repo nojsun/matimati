@@ -104,7 +104,7 @@ The site's sister projects now live here too, each in its own folder with its fu
 | `buul/` | Buul, the board game, with online play (Firebase) | Rust (rules, bots and interface in WebAssembly with Leptos), a small JavaScript bridge to Firebase |
 | `chinamitl/` | Chinamitl, a 3D chinampa explorer | JavaScript (three.js, Vite) |
 | `coniugatio/` | Coniugatio, learn indigenous languages and conjugate their verbs | Rust (core, WebAssembly, site generator), JavaScript in the page |
-| `corpus/` | Corpus, online dictionaries of indigenous languages (Nahuatl first) | Rust (search, WebAssembly, site generator), Python importers, JavaScript in the page |
+| `corpus/` | Corpus, online dictionaries of indigenous languages (Nahuatl, Yucatec Maya) | Rust (search, WebAssembly, site generator), Python importers, JavaScript in the page |
 | `epi-olmec/` | Fonts and an online keyboard for the Epi-Olmec script | Rust (font forge, WebAssembly, site), JavaScript in the page |
 
 Each folder keeps its own README, `Cargo.toml` or `package.json`; build it from inside that folder. They are all published with this site, each under its own address: `/matimati/buul/`, `/matimati/chinamitl/`, `/matimati/conjugator/` (from `coniugatio/`; the old `/matimati/coniugatio/` addresses redirect there), `/matimati/corpus/` and `/matimati/epi-olmec/`. `scripts/build-projects.sh` builds them into `dist/<project>/` after the main site, and `.github/workflows/subprojects.yml` builds and tests them on every pull request.

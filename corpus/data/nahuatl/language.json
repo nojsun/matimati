@@ -52,5 +52,20 @@
   ],
   "letters": ["a", "ch", "e", "i", "k", "l", "m", "n", "o", "p", "s", "t", "tl", "ts", "u", "x", "y"],
   "try": ["kalli", "calli", "kikua", "agua", "house"],
-  "featured": ["kuauitl", "tlakua", "ejekatl", "papalotl", "kochi", "chichiltik", "tlâjtoa", "siuatl", "atl"]
+  "featured": ["kuauitl", "tlakua", "ejekatl", "papalotl", "kochi", "chichiltik", "tlâjtoa", "siuatl", "atl"],
+  "ui": {
+    "title": {"es": "Diccionario náhuatl", "en": "Nahuatl dictionary"},
+    "page_title": {"es": "Diccionario náhuatl en línea · Corpus de Mati Mati", "en": "Online Nahuatl dictionary · Corpus by Mati Mati"},
+    "page_description": {"es": "Busca palabras en náhuatl, español o inglés: traducción, ortografías, dialectos, uso, frases y conjugación.", "en": "Search for words in Nahuatl, Spanish or English: translation, spellings, dialects, use, phrases and conjugation."},
+    "lead": {"es": "{n} palabras. Escríbelas como las conozcas: calli, kajli y kalli llegan al mismo lugar.", "en": "{n} words. Type them the way you know them: calli, kajli and kalli all lead to the same place."},
+    "list": {"es": "Náhuatl", "en": "Nahuatl"},
+    "search": {"es": "Busca una palabra en náhuatl, español o inglés", "en": "Search for a word in Nahuatl, Spanish or English"},
+    "placeholder": {"es": "Náhuatl, español o inglés", "en": "Nahuatl, Spanish or English"},
+    "about": {"es": "Conoce el náhuatl y cómo lo escribimos", "en": "About Nahuatl and how we write it"},
+    "spelling": {"es": "Cómo escribimos el náhuatl", "en": "How we write Nahuatl"},
+    "material": {"es": "Diccionario", "en": "Dictionary"},
+    "see": {"es": "Otras palabras con este significado", "en": "Other words with this meaning"},
+    "in_language": {"es": "en náhuatl", "en": "in Nahuatl"},
+    "credit": {"es": "Pascual Aburto y David Mason P., «Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa», borrador, SIL International, 2005. CC BY-NC-SA 4.0. El contenido de este diccionario se comparte con la misma licencia, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es\" rel=\"license noopener\">CC BY-NC-SA 4.0</a>. Adaptamos la ortografía y unimos las palabras repetidas. Las citas textuales de otros diccionarios y las palabras y oraciones de Hueyapan (© Marcelino Montero Baeza) conservan sus propias condiciones.", "en": "Pascual Aburto and David Mason P., &quot;Vocabulario comparativo del náhuatl de Guerrero y del náhuatl de Tlamacazapa&quot;, draft, SIL International, 2005. CC BY-NC-SA 4.0. The contents of this dictionary are shared under the same licence, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\" rel=\"license noopener\">CC BY-NC-SA 4.0</a>. We adapted the spelling and joined repeated words. Word-for-word quotations from other dictionaries and the words and sentences from Hueyapan (© Marcelino Montero Baeza) keep their own terms."}
+  }
 }

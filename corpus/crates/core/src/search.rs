@@ -1,4 +1,4 @@
-//! The search: one box for Nahuatl in any spelling, Spanish and English.
+//! The search: one box for the language in any spelling, Spanish and English.
 
 use std::collections::BTreeMap;
 
@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     entry::Entry,
-    spelling::{fold, initial, key, letters},
+    spelling::{fold, Language},
 };
 
 /// What the results list needs of an entry; `index.json` is a list of these.
@@ -27,13 +27,14 @@ pub struct Row {
     pub es: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub en: Vec<String>,
-    /// Its phrases: Nahuatl, Spanish, English.
+    /// Its phrases: the language, Spanish, English.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub x: Vec<[String; 3]>,
 }
 
-impl From<&Entry> for Row {
-    fn from(e: &Entry) -> Row {
+impl Row {
+    pub fn new(language: Language, e: &Entry) -> Row {
+        let key = |w: &str| language.key(w);
         let mut f: Vec<String> = Vec::new();
         for form in &e.forms {
             for s in std::iter::once(&form.f).chain(&form.spelled) {
@@ -53,7 +54,7 @@ impl From<&Entry> for Row {
             f,
             es: e.senses.iter().map(|s| s.es.clone()).collect(),
             en: e.senses.iter().filter_map(|s| s.en.clone()).collect(),
-            x: e.examples.iter().map(|x| [x.nah.clone(), x.es.clone(), x.en.clone()]).collect(),
+            x: e.examples.iter().map(|x| [x.text.clone(), x.es.clone(), x.en.clone()]).collect(),
         }
     }
 }
@@ -87,7 +88,7 @@ pub struct Page<T> {
     pub items: Vec<T>,
 }
 
-/// A Spanish or English word with the Nahuatl words that mean it.
+/// A Spanish or English word with the words that mean it.
 #[derive(Debug, Serialize)]
 pub struct Meaning<'a> {
     pub g: &'a str,
@@ -103,6 +104,11 @@ pub enum Gloss {
 
 struct Keyed {
     row: Row,
+    /// The word in lower case, as written.
+    written: String,
+    /// For the alphabetical order.
+    order: String,
+    initial: String,
     letters: String,
     key: String,
     /// The key without tla-/mo- and the absolutive, to find nikneki, nokal…
@@ -123,6 +129,7 @@ struct Heading {
 }
 
 pub struct Index {
+    language: Language,
     rows: Vec<Keyed>,
     es: Vec<Heading>,
     en: Vec<Heading>,
@@ -168,8 +175,11 @@ fn glosses(senses: &[String]) -> Vec<String> {
         .collect()
 }
 
-fn stem(word: &str, pos: &[String]) -> String {
-    let (letters, key) = (letters(word), key(word));
+fn stem(language: Language, word: &str, pos: &[String]) -> String {
+    let (letters, key) = (language.letters(word), language.key(word));
+    if language == Language::Maya {
+        return key;
+    }
     let verb = pos.iter().any(|p| matches!(p.as_str(), "vi" | "vt" | "vr"));
     if verb {
         let cut = if pos.iter().any(|p| p == "vt") { "tla" } else { "mo" };
@@ -179,7 +189,7 @@ fn stem(word: &str, pos: &[String]) -> String {
         .iter()
         .find_map(|end| letters.strip_suffix(end))
         .filter(|s| s.chars().count() > 1)
-        .map_or(key, crate::spelling::key)
+        .map_or(key, |s| language.key(s))
 }
 
 /// nikneki, tikneki, kineki… → neki; nokal, mokal, ikal → kal.
@@ -206,6 +216,23 @@ fn without_prefix(q: &str) -> Vec<(String, bool)> {
     out
 }
 
+/// in wotoch, u yotoch, yich → otoch, ich: Maya puts w or y between the
+/// owner, or who does it, and a vowel.
+fn without_owner(text: &str) -> Vec<String> {
+    let folded = fold(text);
+    let words: Vec<&str> = folded.split_whitespace().collect();
+    let (owner, rest) = match words.split_first() {
+        Some((first, rest)) if !rest.is_empty() && ["in", "a", "u", "k"].contains(first) => (true, rest.join(" ")),
+        _ => (false, words.join(" ")),
+    };
+    let linked = rest.strip_prefix(['w', 'y']).filter(|r| r.chars().count() > 2 && r.starts_with(['a', 'e', 'i', 'o', 'u']));
+    let mut out: Vec<String> = linked.map(String::from).into_iter().collect();
+    if owner {
+        out.push(rest);
+    }
+    out
+}
+
 /// The words of a text, folded, with a space around each one.
 fn spaced(text: &str) -> String {
     let folded = fold(text);
@@ -213,7 +240,13 @@ fn spaced(text: &str) -> String {
     format!(" {} ", words.join(" "))
 }
 
+/// As written, in lower case, with straight apostrophes.
+fn written(text: &str) -> String {
+    text.trim().to_lowercase().replace(['’', '‘', 'ʼ'], "'")
+}
+
 struct Query {
+    written: String,
     folded: String,
     spaced: String,
     letters: String,
@@ -224,8 +257,14 @@ struct Query {
 }
 
 impl Query {
-    fn new(text: &str) -> Query {
-        let k = key(text);
+    fn new(language: Language, text: &str) -> Query {
+        let k = language.key(text);
+        let folded = fold(text).split_whitespace().collect::<Vec<_>>().join(" ");
+        let (written, letters, spaced) = (written(text), language.letters(text), spaced(text));
+        if language == Language::Maya {
+            let stems = without_owner(text).iter().flat_map(|w| [true, false].map(|verb| (language.key(w), verb))).collect();
+            return Query { written, folded, spaced, letters, key: k, cited: Vec::new(), stems };
+        }
         let mut cited = Vec::new();
         for p in ["ki", "k"] {
             if let Some(rest) = k.strip_prefix(p).filter(|r| r.chars().count() > 1) {
@@ -235,8 +274,7 @@ impl Query {
         if k.starts_with("ku") {
             cited.push(format!("tla{k}"));
         }
-        let folded = fold(text).split_whitespace().collect::<Vec<_>>().join(" ");
-        Query { folded, spaced: spaced(text), letters: letters(text), stems: without_prefix(&k), key: k, cited }
+        Query { written, folded, spaced, letters, stems: without_prefix(&k), key: k, cited }
     }
 }
 
@@ -267,8 +305,10 @@ fn score(r: &Keyed, q: &Query) -> Option<u32> {
     let mut found = |s: u32| best = Some(best.map_or(s, |b| b.min(s)));
     if !q.key.is_empty() {
         let long = q.key.chars().count() > 1;
-        if r.letters == q.letters {
+        if r.written == q.written {
             found(0);
+        } else if r.letters == q.letters {
+            found(1);
         } else if r.key == q.key {
             found(2);
         } else if r.forms.contains(&q.key) {
@@ -300,16 +340,18 @@ fn score(r: &Keyed, q: &Query) -> Option<u32> {
 }
 
 impl Index {
-    pub fn new(rows: Vec<Row>) -> Index {
+    pub fn new(language: Language, rows: Vec<Row>) -> Index {
         let rows = rows
             .into_iter()
             .map(|row| {
-                let key = key(&row.w);
                 Keyed {
-                    letters: letters(&row.w),
-                    stem: stem(&row.w, &row.p),
-                    key,
-                    forms: row.f.iter().map(|f| crate::spelling::key(f)).collect(),
+                    written: written(&row.w),
+                    order: language.order(&row.w),
+                    initial: language.initial(&row.w),
+                    letters: language.letters(&row.w),
+                    stem: stem(language, &row.w, &row.p),
+                    key: language.key(&row.w),
+                    forms: row.f.iter().map(|f| language.key(f)).collect(),
                     es: glosses(&row.es),
                     en: glosses(&row.en),
                     phrases: row.x.iter().flatten().map(|t| spaced(t)).collect(),
@@ -318,26 +360,26 @@ impl Index {
             })
             .collect::<Vec<_>>();
         let (es, en) = (headings(&rows, |r| &r.es), headings(&rows, |r| &r.en));
-        Index { rows, es, en }
+        Index { language, rows, es, en }
     }
 
-    pub fn from_json(json: &str) -> Result<Index, serde_json::Error> {
-        serde_json::from_str(json).map(Index::new)
+    pub fn from_json(language: Language, json: &str) -> Result<Index, serde_json::Error> {
+        serde_json::from_str(json).map(|rows| Index::new(language, rows))
     }
 
     /// The matching words, best first; with no query, in alphabetical order.
     pub fn search(&self, query: &str, filters: &Filters) -> Vec<&Row> {
-        let q = Query::new(query);
+        let q = Query::new(self.language, query);
         let all = q.folded.is_empty();
         let mut hits: Vec<(u32, &Keyed)> = self
             .rows
             .iter()
-            .filter(|r| filters.accept(&r.row) && (filters.letter.is_empty() || initial(&r.row.w) == filters.letter))
+            .filter(|r| filters.accept(&r.row) && (filters.letter.is_empty() || r.initial == filters.letter))
             .filter_map(|r| if all { Some((0, r)) } else { score(r, &q).map(|s| (s, r)) })
             .collect();
         hits.sort_by(|(a, x), (b, y)| {
-            let common = |r: &Keyed| (r.row.x.is_empty(), std::cmp::Reverse(r.row.v.len()));
-            let by_word = || (&x.letters, x.row.n).cmp(&(&y.letters, y.row.n));
+            let common = |r: &Keyed| (r.row.x.is_empty(), std::cmp::Reverse((r.row.v.len(), r.row.s.len())));
+            let by_word = || (&x.order, &x.written, x.row.n).cmp(&(&y.order, &y.written, y.row.n));
             if all {
                 by_word()
             } else {
@@ -351,7 +393,7 @@ impl Index {
     }
 
     /// The same list turned around: Spanish or English words, each with the
-    /// Nahuatl words that mean it.
+    /// words that mean it.
     pub fn meanings(&self, gloss: Gloss, query: &str, filters: &Filters) -> Vec<Meaning<'_>> {
         let q = fold(query).split_whitespace().collect::<Vec<_>>().join(" ");
         let list = if gloss == Gloss::Es { &self.es } else { &self.en };
@@ -362,7 +404,7 @@ impl Index {
                 let score = if q.is_empty() { 0 } else { gloss_score(std::slice::from_ref(&h.folded), &q)? };
                 let mut words: Vec<&Keyed> =
                     h.rows.iter().map(|i| &self.rows[*i]).filter(|r| filters.accept(&r.row)).collect();
-                words.sort_by_key(|r| (r.row.x.is_empty(), std::cmp::Reverse(r.row.v.len()), r.letters.len()));
+                words.sort_by_key(|r| (r.row.x.is_empty(), std::cmp::Reverse((r.row.v.len(), r.row.s.len())), r.letters.len()));
                 let length = if q.is_empty() { 0 } else { h.folded.len() };
                 (!words.is_empty())
                     .then(|| (score, length, Meaning { g: &h.text, words: words.into_iter().map(|r| &r.row).collect() }))

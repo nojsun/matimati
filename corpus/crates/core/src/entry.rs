@@ -15,7 +15,7 @@ pub struct Text {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Form {
-    /// In Tlâjkuilolpamitl.
+    /// In the spelling of the dictionary (Tlâjkuilolpamitl for Nahuatl).
     pub f: String,
     /// Dialect, one of the `variants` of `language.json`.
     pub v: String,
@@ -33,11 +33,16 @@ pub struct Form {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Example {
-    pub nah: String,
+    /// In the language of the dictionary.
+    #[serde(alias = "nah")]
+    pub text: String,
     pub es: String,
     pub en: String,
     #[serde(rename = "ref")]
     pub source: String,
+    /// The work the source quotes, with its own abbreviation.
+    #[serde(default)]
+    pub cite: Option<String>,
 }
 
 /// An article of a dictionary that may only be copied unaltered, word for word:
@@ -53,9 +58,9 @@ pub struct Quote {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Entry {
-    /// Its address: `/corpus/nahuatl/<id>/`.
+    /// Its address: `/corpus/<language>/<id>/`.
     pub id: String,
-    /// The headword: the most common form, in Tlâjkuilolpamitl.
+    /// The headword: the most common form.
     pub word: String,
     /// Tells apart different words that are written the same.
     #[serde(default)]
@@ -67,7 +72,7 @@ pub struct Entry {
     pub examples: Vec<Example>,
     #[serde(default)]
     pub quotes: Vec<Quote>,
-    /// Ids of other words with the same meaning.
+    /// Ids of other words: with the same meaning in Nahuatl, of the same family in Maya.
     #[serde(default)]
     pub see: Vec<String>,
     /// Andrews-Campbell-Karttunen spelling, without vowel length.
@@ -87,7 +92,7 @@ impl Entry {
     }
 
     pub fn is_verb(&self) -> bool {
-        ["vi", "vt", "vr"].iter().any(|p| self.has_pos(p))
+        ["vi", "vt", "vr", "va", "vm", "vp"].iter().any(|p| self.has_pos(p))
     }
 
     /// Its dialects, without repeats, in the order of the forms.

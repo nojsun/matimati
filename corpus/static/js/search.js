@@ -22,8 +22,8 @@ function readAddress() {
   input.value = state.q;
   $("diccionario").value = state.diccionario;
   $("tipo").value = state.tipo;
-  $("macro").value = state.macro;
-  $("variante").value = state.variante;
+  if ($("macro")) $("macro").value = state.macro;
+  if ($("variante")) $("variante").value = state.variante;
   $("frases").checked = state.frases === "1";
 }
 
@@ -34,9 +34,10 @@ function writeAddress(push) {
   history[push ? "pushState" : "replaceState"](null, "", url);
 }
 
+// Languages without dialects have neither of their two filters.
 // The sub-dialects of the chosen macro-dialect; all of them without one.
 const subdialects = () =>
-  [...$("variante").options].filter((o) => o.value && (!state.macro || o.dataset.macro === state.macro));
+  [...($("variante")?.options ?? [])].filter((o) => o.value && (!state.macro || o.dataset.macro === state.macro));
 
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -50,28 +51,29 @@ const wordLink = (r, cls) => {
   a.href = `${config.words}${r.id}/`;
   return a;
 };
-const nahuatl = (r) => {
+const headword = (r) => {
   const word = el("span", "lang", r.w);
-  word.lang = "nah";
+  word.lang = config.code;
   return word;
 };
-// The macro-dialects that use a word.
-const places = (r) => [...new Set(r.v.map((v) => config.macros[config.macroOf[v]]))];
+// The macro-dialects that use a word or, without dialects, the materials that have it.
+const places = (r) =>
+  config.materials ? r.s.map((s) => config.materials[s]) : [...new Set(r.v.map((v) => config.macros[config.macroOf[v]]))];
 const dialects = (r) => {
   const box = el("span", "resultado__dialectos");
   places(r).forEach((name) => box.append(el("span", "tag tag--soft", name)));
   return box;
 };
 
-// A Spanish or English word and the Nahuatl words that mean it.
+// A Spanish or English word and the words that mean it.
 function meaning(m) {
   const li = el("li", "significado");
   const title = el("p", "significado__palabra", m.g);
   title.lang = state.lista;
-  const words = el("ul", "significado__nahuatl");
+  const words = el("ul", "significado__palabras");
   m.words.forEach((r) => {
     const a = wordLink(r, "");
-    a.append(nahuatl(r));
+    a.append(headword(r));
     if (r.n) a.append(el("sup", "", r.n));
     a.append(el("span", "caption", places(r).join(", ")));
     const item = el("li");
@@ -108,7 +110,7 @@ function result(r) {
   const li = el("li");
   const a = wordLink(r, "resultado");
   const head = el("span", "resultado__cabeza");
-  head.append(nahuatl(r));
+  head.append(headword(r));
   if (r.n) head.append(el("sup", "", r.n));
   head.append(el("span", "caption", r.p.map((p) => config.categories[p]).join(", ")));
   const es = r.es.slice(0, 3).join("; ");
@@ -119,9 +121,9 @@ function result(r) {
   const phrase = found(r);
   if (phrase) {
     const line = el("span", "resultado__frase");
-    const nah = el("span", "lang", phrase[0]);
-    nah.lang = "nah";
-    line.append(nah, ` ${en ? phrase[2] : phrase[1]}`);
+    const text = el("span", "lang", phrase[0]);
+    text.lang = config.code;
+    line.append(text, ` ${en ? phrase[2] : phrase[1]}`);
     a.append(line);
   }
   a.append(dialects(r));
@@ -150,7 +152,7 @@ function show(more = false) {
   lists.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lista === state.lista)));
   if (!more) renderLetters();
   const offered = subdialects();
-  for (const o of $("variante").options) o.hidden = o.disabled = Boolean(o.value) && !offered.includes(o);
+  for (const o of $("variante")?.options ?? []) o.hidden = o.disabled = Boolean(o.value) && !offered.includes(o);
   const list = $("resultados");
   if (!more) {
     shown = 0;
@@ -217,11 +219,11 @@ lists.forEach((b) => b.addEventListener("click", () => change({ lista: b.dataset
 $("diccionario").addEventListener("change", (ev) => change({ diccionario: ev.target.value }));
 $("inicio").addEventListener("click", () => change({ inicio: state.inicio ? "" : "1" }));
 $("tipo").addEventListener("change", (ev) => change({ tipo: ev.target.value }));
-$("macro").addEventListener("change", (ev) => {
+$("macro")?.addEventListener("change", (ev) => {
   $("variante").value = "";
   change({ macro: ev.target.value, variante: "" });
 });
-$("variante").addEventListener("change", (ev) => change({ variante: ev.target.value }));
+$("variante")?.addEventListener("change", (ev) => change({ variante: ev.target.value }));
 $("frases").addEventListener("change", (ev) => change({ frases: ev.target.checked ? "1" : "" }));
 $("mas").addEventListener("click", () => show(true));
 window.addEventListener("popstate", () => {
@@ -236,7 +238,7 @@ try {
     import(config.wasm).then(async (m) => (await m.default({ module_or_path: config.wasmFile }), m)),
     fetch(config.index).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))),
   ]);
-  dictionary = new wasm.Dictionary(index);
+  dictionary = new wasm.Dictionary(index, config.code);
   show();
 } catch (error) {
   console.error(error);

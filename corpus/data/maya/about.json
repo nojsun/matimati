@@ -1,0 +1,415 @@
+{
+  "title": {
+    "es": "El maya yucateco, su escritura y los materiales",
+    "en": "Yucatec Maya, its spelling and the materials"
+  },
+  "lead": {
+    "es": "Qué lengua reúne este diccionario, cómo la escribimos y de dónde vienen sus palabras.",
+    "en": "Which language this dictionary covers, how we write it, and where its words come from."
+  },
+  "sources": {
+    "es": "Fuentes: INEGI, Censo de Población y Vivienda 2020; INALI, Catálogo de las lenguas indígenas nacionales (2008) y Normas de escritura para la lengua maya (2014); ISO 639-3.",
+    "en": "Sources: INEGI, 2020 census; INALI, Catálogo de las lenguas indígenas nacionales (2008) and Normas de escritura para la lengua maya (2014); ISO 639-3."
+  },
+  "sections": [
+    {
+      "id": "maya",
+      "title": {
+        "es": "Qué es el maya yucateco",
+        "en": "What Yucatec Maya is"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "El maya yucateco es una lengua viva de la península de Yucatán: se habla en Yucatán, Quintana Roo y Campeche, y también en el norte de Belice. Con unas 775 mil personas (censo de 2020), es la segunda lengua indígena más hablada de México, después del náhuatl.",
+            "en": "Yucatec Maya is a living language of the Yucatan peninsula: it is spoken in Yucatán, Quintana Roo and Campeche, and also in northern Belize. With about 775,000 speakers (2020 census), it is the second most spoken Indigenous language in Mexico, after Nahuatl."
+          }
+        },
+        {
+          "p": {
+            "es": "Sus hablantes la llaman maayat'aan, «lengua maya», o simplemente maya. Los lingüistas le dicen maya yucateco para distinguirla de las otras lenguas de la familia maya, como el tseltal, el tsotsil, el k'iche' o el q'eqchi'. Sus parientes más cercanos son el lacandón, el itza' y el mopán.",
+            "en": "Its speakers call it maayat'aan, \"Maya language\", or simply Maya. Linguists say Yucatec Maya to tell it apart from the other languages of the Mayan family, such as Tseltal, Tsotsil, K'iche' or Q'eqchi'. Its closest relatives are Lacandon, Itza' and Mopan."
+          }
+        },
+        {
+          "p": {
+            "es": "Aquí no hay filtro de dialectos. El maya cambia un poco de una región a otra, en algunas palabras y en la pronunciación, pero sus hablantes se entienden en toda la península. El INALI lo registra como una sola variante.",
+            "en": "There is no dialect filter here. Maya changes a little from region to region, in some words and in pronunciation, but its speakers understand each other across the whole peninsula. INALI records it as a single variant."
+          }
+        },
+        {
+          "p": {
+            "es": "Algunas palabras para empezar:",
+            "en": "Some words to start with:"
+          }
+        },
+        {
+          "words": [
+            {
+              "word": "ja'",
+              "es": "agua",
+              "en": "water"
+            },
+            {
+              "word": "k'iin",
+              "es": "sol, día",
+              "en": "sun, day"
+            },
+            {
+              "word": "báalam",
+              "es": "jaguar",
+              "en": "jaguar"
+            },
+            {
+              "word": "janal",
+              "es": "comida; comer",
+              "en": "food; eat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ortografia",
+      "title": {
+        "es": "Cómo escribimos el maya",
+        "en": "How we write Maya"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "Usamos el alfabeto de 1984, el que acordaron maestros, escritores e instituciones y que hoy siguen las escuelas y el INALI. Los tres materiales de este diccionario también lo usan.",
+            "en": "We use the 1984 alphabet, agreed by teachers, writers and institutions, which schools and INALI follow today. The three materials of this dictionary use it too."
+          }
+        },
+        {
+          "table": {
+            "head": {
+              "es": [
+                "Letra",
+                "Cómo suena",
+                "Ejemplo"
+              ],
+              "en": [
+                "Letter",
+                "How it sounds",
+                "Example"
+              ]
+            },
+            "lang": [
+              0,
+              2
+            ],
+            "rows": [
+              {
+                "es": [
+                  "'",
+                  "corte breve de la voz, como en «a-á» al negar",
+                  "ja' «agua»"
+                ],
+                "en": [
+                  "'",
+                  "a short catch in the throat, as in \"uh-oh\"",
+                  "ja' \"water\""
+                ]
+              },
+              {
+                "es": [
+                  "ch', k', p', t', ts'",
+                  "la misma consonante con un golpe de la garganta; son letras distintas de ch, k, p, t y ts",
+                  "k'aay «canto»"
+                ],
+                "en": [
+                  "ch', k', p', t', ts'",
+                  "the same consonant with a pop from the throat; they are different letters from ch, k, p, t and ts",
+                  "k'aay \"song\""
+                ]
+              },
+              {
+                "es": [
+                  "j",
+                  "h suave, como la de «hello» en inglés",
+                  "janal «comida»"
+                ],
+                "en": [
+                  "j",
+                  "h in \"hello\"",
+                  "janal \"food\""
+                ]
+              },
+              {
+                "es": [
+                  "x",
+                  "sh de «show»",
+                  "xook «leer»"
+                ],
+                "en": [
+                  "x",
+                  "sh in \"show\"",
+                  "xook \"read\""
+                ]
+              },
+              {
+                "es": [
+                  "w",
+                  "w de «web»",
+                  "wakax «ganado»"
+                ],
+                "en": [
+                  "w",
+                  "w in \"water\"",
+                  "wakax \"cattle\""
+                ]
+              },
+              {
+                "es": [
+                  "ts",
+                  "ts de «tsunami»",
+                  "tsíimin «caballo»"
+                ],
+                "en": [
+                  "ts",
+                  "ts in \"cats\"",
+                  "tsíimin \"horse\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "h": {
+            "es": "Las vocales",
+            "en": "The vowels"
+          }
+        },
+        {
+          "p": {
+            "es": "Cada vocal se dice de cuatro maneras, y el cambio puede dar otra palabra:",
+            "en": "Each vowel is said in four ways, and the change can make another word:"
+          }
+        },
+        {
+          "table": {
+            "head": {
+              "es": [
+                "Vocal",
+                "Cómo suena",
+                "Ejemplo"
+              ],
+              "en": [
+                "Vowel",
+                "How it sounds",
+                "Example"
+              ]
+            },
+            "lang": [
+              0,
+              2
+            ],
+            "rows": [
+              {
+                "es": [
+                  "a",
+                  "corta",
+                  "chak «rojo»"
+                ],
+                "en": [
+                  "a",
+                  "short",
+                  "chak \"red\""
+                ]
+              },
+              {
+                "es": [
+                  "aa",
+                  "larga, de tono bajo",
+                  "kaan «serpiente»"
+                ],
+                "en": [
+                  "aa",
+                  "long, low tone",
+                  "kaan \"snake\""
+                ]
+              },
+              {
+                "es": [
+                  "áa",
+                  "larga, empieza alta y baja",
+                  "k'áan «hamaca»"
+                ],
+                "en": [
+                  "áa",
+                  "long, starts high and falls",
+                  "k'áan \"hammock\""
+                ]
+              },
+              {
+                "es": [
+                  "a'a",
+                  "partida en dos por un corte de la voz",
+                  "ka'an «cielo»"
+                ],
+                "en": [
+                  "a'a",
+                  "split in two by a catch in the throat",
+                  "ka'an \"sky\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "h": {
+            "es": "Las reglas que seguimos",
+            "en": "The rules we follow"
+          }
+        },
+        {
+          "list": {
+            "es": [
+              "La misma palabra tiene una sola entrada, aunque los materiales la escriban distinto (naj y naaj). La forma principal es la más común.",
+              "Los verbos con objeto se citan con -ik: xokik «leerlo». El que nombra la acción sola, xook «leer», tiene su propia entrada, y las dos se enlazan en «Palabras relacionadas».",
+              "Los prefijos x- y j-, que señalan mujer u hombre, se escriben unidos a la palabra.",
+              "Las palabras que se escriben igual y no tienen que ver llevan un número."
+            ],
+            "en": [
+              "The same word has a single entry, even when the materials spell it differently (naj and naaj). The main form is the most common one.",
+              "Verbs with an object are listed with -ik: xokik \"read it\". The one that names the action alone, xook \"read\", has its own entry, and both are linked under \"Related words\".",
+              "The prefixes x- and j-, which mark a woman or a man, are written joined to the word.",
+              "Words that are spelled the same but are not related carry a number."
+            ]
+          }
+        },
+        {
+          "h": {
+            "es": "Las otras ortografías",
+            "en": "The other spellings"
+          }
+        },
+        {
+          "p": {
+            "es": "Los libros antiguos escriben el maya con las letras coloniales. El buscador entiende las dos, con acentos y apóstrofos o sin ellos.",
+            "en": "Older books write Maya with the colonial letters. The search understands both, with or without accents and apostrophes."
+          }
+        },
+        {
+          "table": {
+            "head": {
+              "es": [
+                "Aquí",
+                "Ortografía colonial",
+                "Significado"
+              ],
+              "en": [
+                "Here",
+                "Colonial spelling",
+                "Meaning"
+              ]
+            },
+            "lang": [
+              0,
+              1
+            ],
+            "rows": [
+              {
+                "es": [
+                  "ts'íib",
+                  "dzib",
+                  "escritura"
+                ],
+                "en": [
+                  "ts'íib",
+                  "dzib",
+                  "writing"
+                ]
+              },
+              {
+                "es": [
+                  "naj",
+                  "nah",
+                  "casa"
+                ],
+                "en": [
+                  "naj",
+                  "nah",
+                  "house"
+                ]
+              },
+              {
+                "es": [
+                  "t'aan",
+                  "than",
+                  "palabra, lengua"
+                ],
+                "en": [
+                  "t'aan",
+                  "than",
+                  "word, language"
+                ]
+              },
+              {
+                "es": [
+                  "p'aak",
+                  "ppac",
+                  "tomate"
+                ],
+                "en": [
+                  "p'aak",
+                  "ppac",
+                  "tomato"
+                ]
+              },
+              {
+                "es": [
+                  "kaaj",
+                  "cah",
+                  "pueblo"
+                ],
+                "en": [
+                  "kaaj",
+                  "cah",
+                  "town"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "materiales",
+      "title": {
+        "es": "De dónde vienen las palabras",
+        "en": "Where the words come from"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "Reunimos tres diccionarios. Con el filtro «Material» puedes ver las palabras de uno solo, y cada página dice cuáles la registran.",
+            "en": "We brought together three dictionaries. The \"Material\" filter shows the words of just one, and each page says which of them record it."
+          }
+        },
+        {
+          "list": {
+            "es": [
+              "«Diccionario de Uso del Maya Yucateco», de Shigeto Yoshida y Ángel Abraham Ucan Dzul (Universidad Intercultural Maya de Quintana Roo, 2025). Es un recurso educativo abierto. De él vienen las frases, muchas tomadas de cuentos, poemas, canciones y otros diccionarios; debajo de cada una se dice de cuál.",
+              "«Diccionario bilingüe maya-español-maya», del INEA (1998).",
+              "«Diccionario introductorio español-maya, maya-español», de Javier Abelardo Gómez Navarrete (Universidad de Quintana Roo, 2009)."
+            ],
+            "en": [
+              "\"Diccionario de Uso del Maya Yucateco\", by Shigeto Yoshida and Ángel Abraham Ucan Dzul (Universidad Intercultural Maya de Quintana Roo, 2025). It is an open educational resource. The phrases come from it, many of them taken from stories, poems, songs and other dictionaries; the work is named under each one.",
+              "\"Diccionario bilingüe maya-español-maya\", by INEA (1998).",
+              "\"Diccionario introductorio español-maya, maya-español\", by Javier Abelardo Gómez Navarrete (Universidad de Quintana Roo, 2009)."
+            ]
+          }
+        },
+        {
+          "p": {
+            "es": "De los dos últimos tomamos las palabras, con significados breves escritos por nosotros, y ninguna de sus oraciones. El inglés es de Mati Mati.",
+            "en": "From the last two we took the words, with short meanings in our own wording, and none of their sentences. The English is Mati Mati's."
+          }
+        }
+      ]
+    }
+  ]
+}

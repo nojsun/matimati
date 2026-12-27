@@ -2,10 +2,10 @@
 //!
 //! ```text
 //! dist/index.html                the languages of Corpus
-//! dist/nahuatl/index.html        the dictionary: search and browse
-//! dist/nahuatl/acerca/           the language, the spelling and the dialects
-//! dist/nahuatl/<word>/           one page per word
-//! dist/nahuatl/index.json        what the search needs, loaded by the page
+//! dist/<language>/index.html     the dictionary: search and browse
+//! dist/<language>/acerca/        the language, how we write it and its sources
+//! dist/<language>/<word>/        one page per word
+//! dist/<language>/index.json     what the search needs, loaded by the page
 //! dist/en/...                    the same pages in English
 //! dist/static, theme, pkg        css, js, shared theme, WebAssembly
 //! ```
@@ -20,6 +20,9 @@
 
 mod pages;
 
+/// One folder in `data/` each, in the order of the home page.
+const LANGUAGES: [&str; 2] = ["nahuatl", "maya"];
+
 use std::{
     collections::hash_map::DefaultHasher,
     fs,
@@ -28,7 +31,7 @@ use std::{
     process::Command,
 };
 
-use corpus_core::{entry, search::Row};
+use corpus_core::{entry, search::Row, spelling::Language};
 use pages::{Dictionary, Locale, Site};
 
 struct Options {
@@ -64,7 +67,7 @@ fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let opts = parse_args(&root);
     match build(&root, &opts) {
-        Ok(words) => println!("Corpus: {words} words, built in {}", opts.out.display()),
+        Ok(words) => println!("Corpus: {words}, built in {}", opts.out.display()),
         Err(e) => {
             eprintln!("error: {e}");
             std::process::exit(1);
@@ -85,7 +88,7 @@ fn write(path: &Path, text: &str) -> Result<(), String> {
     fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-fn build(root: &Path, opts: &Options) -> Result<usize, String> {
+fn build(root: &Path, opts: &Options) -> Result<String, String> {
     let out = &opts.out;
     if out.exists() {
         for item in fs::read_dir(out).map_err(|e| e.to_string())? {
@@ -102,44 +105,51 @@ fn build(root: &Path, opts: &Options) -> Result<usize, String> {
         build_wasm(root, out)?;
     }
 
-    // One folder per language in data/; Nahuatl is the first.
-    let mut words = 0;
-    for slug in ["nahuatl"] {
-        let folder = root.join("data").join(slug);
-        let mut files: Vec<PathBuf> =
-            fs::read_dir(folder.join("entries")).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).collect();
-        files.sort();
-        let mut entries = Vec::new();
-        for f in files.iter().filter(|f| f.extension().is_some_and(|e| e == "jsonl")) {
-            let text = fs::read_to_string(f).map_err(|e| e.to_string())?;
-            entries.extend(entry::parse(&text).map_err(|e| format!("{}: {e}", f.display()))?);
-        }
-        let dictionary = Dictionary::new(
-            slug,
-            entries,
-            read_json(&folder.join("language.json"))?,
-            read_json(&folder.join("sources.json"))?,
-            read_json(&folder.join("about.json"))?,
-            &root.join("../coniugatio/data/languages"),
-        )?;
-
-        let rows: Vec<Row> = dictionary.entries.iter().map(Row::from).collect();
+    let dictionaries: Vec<Dictionary> = LANGUAGES.iter().map(|slug| read(root, slug)).collect::<Result<_, _>>()?;
+    for d in &dictionaries {
+        let rows: Vec<Row> = d.entries.iter().map(|e| Row::new(d.spelling, e)).collect();
         let index = serde_json::to_string(&rows).map_err(|e| e.to_string())?;
-        write(&out.join(slug).join("index.json"), &index)?;
+        write(&out.join(&d.slug).join("index.json"), &index)?;
+    }
 
-        let site = Site { base: opts.base.clone(), version: version(out) };
-        for locale in [Locale::Es, Locale::En] {
-            let dir = out.join(locale.folder());
-            write(&dir.join("index.html"), &site.home(locale, &[&dictionary]))?;
-            write(&dir.join(slug).join("index.html"), &site.dictionary(locale, &dictionary))?;
-            write(&dir.join(slug).join(pages::ABOUT).join("index.html"), &site.about(locale, &dictionary))?;
-            for e in &dictionary.entries {
-                write(&dir.join(slug).join(&e.id).join("index.html"), &site.word(locale, &dictionary, e))?;
+    let site = Site { base: opts.base.clone(), version: version(out) };
+    for locale in [Locale::Es, Locale::En] {
+        let dir = out.join(locale.folder());
+        write(&dir.join("index.html"), &site.home(locale, &dictionaries))?;
+        for d in &dictionaries {
+            let dir = dir.join(&d.slug);
+            write(&dir.join("index.html"), &site.dictionary(locale, d))?;
+            write(&dir.join(pages::ABOUT).join("index.html"), &site.about(locale, d))?;
+            for e in &d.entries {
+                write(&dir.join(&e.id).join("index.html"), &site.word(locale, d, e))?;
             }
         }
-        words += dictionary.entries.len();
     }
-    Ok(words)
+    Ok(dictionaries.iter().map(|d| format!("{} words in {}", d.entries.len(), d.slug)).collect::<Vec<_>>().join(", "))
+}
+
+/// Everything in `data/<slug>/`.
+fn read(root: &Path, slug: &str) -> Result<Dictionary, String> {
+    let folder = root.join("data").join(slug);
+    let mut files: Vec<PathBuf> =
+        fs::read_dir(folder.join("entries")).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).collect();
+    files.sort();
+    let mut entries = Vec::new();
+    for f in files.iter().filter(|f| f.extension().is_some_and(|e| e == "jsonl")) {
+        let text = fs::read_to_string(f).map_err(|e| e.to_string())?;
+        entries.extend(entry::parse(&text).map_err(|e| format!("{}: {e}", f.display()))?);
+    }
+    let language = read_json(&folder.join("language.json"))?;
+    let spelling = language["code"].as_str().and_then(Language::from_code).ok_or(format!("{slug}: unknown language code"))?;
+    Dictionary::new(
+        slug,
+        spelling,
+        entries,
+        language,
+        read_json(&folder.join("sources.json"))?,
+        read_json(&folder.join("about.json"))?,
+        &root.join("../coniugatio/data/languages"),
+    )
 }
 
 /// Changes with the css, the js, the WebAssembly and the data, so browsers
@@ -210,7 +220,7 @@ fn content_type(path: &Path) -> &'static str {
 
 fn serve(dir: &Path, base: &str, port: u16) {
     let server = tiny_http::Server::http(("127.0.0.1", port)).expect("could not bind port");
-    println!("Corpus → http://127.0.0.1:{port}{base}nahuatl/");
+    println!("Corpus → http://127.0.0.1:{port}{base}");
     for request in server.incoming_requests() {
         let url = request.url().split(['?', '#']).next().unwrap_or("/").to_string();
         let inside = url.strip_prefix(base).filter(|p| !p.split('/').any(|s| s == ".."));

@@ -1,5 +1,73 @@
-//! One key for every usual spelling of a Nahuatl word, so that calli, kalli,
-//! kajli and kali, or cuahuitl, kwawitl and kuauitl, find each other.
+//! One key for every usual spelling of a word, so that calli, kalli, kajli and
+//! kali (Nahuatl), or dzib, tz'ib and ts'íib (Maya), find each other.
+
+/// A language of Corpus: how its words are compared, listed and searched.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Language {
+    Nahuatl,
+    /// Yucatec Maya.
+    Maya,
+}
+
+impl Language {
+    /// From the `code` of `language.json`.
+    pub fn from_code(code: &str) -> Option<Language> {
+        match code {
+            "nah" => Some(Language::Nahuatl),
+            "yua" => Some(Language::Maya),
+            _ => None,
+        }
+    }
+
+    /// The word in plain letters, from any usual spelling.
+    pub fn letters(self, word: &str) -> String {
+        match self {
+            Language::Nahuatl => letters(word),
+            Language::Maya => maya_letters(word),
+        }
+    }
+
+    /// The search key: the letters without what changes from one spelling to the next.
+    pub fn key(self, word: &str) -> String {
+        match self {
+            Language::Nahuatl => key(word),
+            Language::Maya => maya_key(word),
+        }
+    }
+
+    /// The letter a word is listed under: ch, tl or k' are letters of their own.
+    pub fn initial(self, word: &str) -> String {
+        let l = self.letters(word);
+        let long: &[&str] = match self {
+            Language::Nahuatl => &["ch", "tl", "ts"],
+            Language::Maya => &["ch'", "ts'", "ch", "ts", "k'", "p'", "t'"],
+        };
+        match long.iter().find(|x| l.starts_with(**x)) {
+            Some(x) => x.to_string(),
+            None => l.chars().next().map(String::from).unwrap_or_default(),
+        }
+    }
+
+    /// What puts words in alphabetical order.
+    pub fn order(self, word: &str) -> String {
+        match self {
+            Language::Nahuatl => letters(word),
+            // k' goes after every k; the glottal stop between vowels doesn't count.
+            Language::Maya => {
+                let l: Vec<char> = maya_letters(word).chars().collect();
+                let mut out = String::with_capacity(l.len());
+                for (i, &c) in l.iter().enumerate() {
+                    match c {
+                        '\'' if i > 0 && "hskpt".contains(l[i - 1]) => out.push('~'),
+                        '\'' => {}
+                        c => out.push(c),
+                    }
+                }
+                out
+            }
+        }
+    }
+}
 
 /// Without accents, circumflexes or marks, in lower case; ñ becomes n.
 /// Used for Spanish and English, and as the first step for Nahuatl.
@@ -22,7 +90,7 @@ pub fn fold(text: &str) -> String {
 }
 
 /// The word in plain Tlajkuilolpamitl letters, from any usual spelling.
-pub fn letters(word: &str) -> String {
+fn letters(word: &str) -> String {
     let s: Vec<char> = fold(word).chars().filter(|c| c.is_alphabetic() || *c == ' ' || *c == '\'').collect();
     let vowel = |c: Option<&char>| c.is_some_and(|c| "aeiou".contains(*c));
     let mut out = String::with_capacity(s.len());
@@ -69,7 +137,7 @@ pub fn letters(word: &str) -> String {
 
 /// The search key: [`letters`] without what changes from one spelling or
 /// dialect to the next (the saltillo, double letters, iya/ia, oua/oa).
-pub fn key(word: &str) -> String {
+fn key(word: &str) -> String {
     let mut out: Vec<char> = Vec::new();
     let l: Vec<char> = letters(word).chars().filter(|c| *c != 'j').collect();
     for (i, &c) in l.iter().enumerate() {
@@ -84,20 +152,61 @@ pub fn key(word: &str) -> String {
     out.into_iter().collect()
 }
 
-/// The letter a word is listed under: ch, tl and ts are letters of their own.
-pub fn initial(word: &str) -> String {
-    let l = letters(word);
-    for two in ["ch", "tl", "ts"] {
-        if l.starts_with(two) {
-            return two.into();
+/// The word in the letters of 1984, from any usual spelling, colonial ones
+/// included (dz, tz, c, h, pp, th); without tones, in lower case.
+fn maya_letters(word: &str) -> String {
+    let s: Vec<char> = fold(word)
+        .chars()
+        .map(|c| if matches!(c, '’' | '‘' | 'ʼ' | 'ʔ' | '`' | '´') { '\'' } else { c })
+        .filter(|c| c.is_alphabetic() || *c == ' ' || *c == '\'')
+        .collect();
+    let mut out = String::with_capacity(s.len());
+    let mut i = 0;
+    while i < s.len() {
+        let next = s.get(i + 1);
+        let (text, used) = match (s[i], next) {
+            ('c', Some('h')) => ("ch", 2),
+            ('d', Some('z')) => ("ts'", 2),
+            ('t', Some('z')) => ("ts", 2),
+            ('t', Some('h')) => ("t'", 2),
+            ('p', Some('p')) => ("p'", 2),
+            ('q', Some('u')) => ("k", 2),
+            ('c' | 'q', _) => ("k", 1),
+            ('z', _) => ("s", 1),
+            ('h', _) => ("j", 1),
+            // uay, uinic: the w of the colonial books.
+            ('u', Some('a' | 'e' | 'i' | 'o')) if i == 0 || s[i - 1] == ' ' => ("w", 1),
+            (c, _) => {
+                out.push(c);
+                i += 1;
+                continue;
+            }
+        };
+        out.push_str(text);
+        i += used;
+    }
+    out
+}
+
+/// Without glottal marks, spaces or double letters: k'iin, kin and kiin are
+/// the same key; the best match is told apart by [`Language::letters`].
+fn maya_key(word: &str) -> String {
+    let mut out = String::new();
+    for c in maya_letters(word).chars().filter(|c| c.is_alphabetic()) {
+        if out.chars().last() != Some(c) {
+            out.push(c);
         }
     }
-    l.chars().next().map(String::from).unwrap_or_default()
+    out
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn initial(word: &str) -> String {
+        Language::Nahuatl.initial(word)
+    }
 
     #[test]
     fn spellings_of_a_word_share_a_key() {
@@ -130,5 +239,36 @@ mod tests {
         assert_eq!(initial("cualli"), "k");
         assert_eq!(initial("huipilli"), "u");
         assert_eq!(initial("Chalchiuitl"), "ch");
+    }
+
+    #[test]
+    fn spellings_of_a_maya_word_share_a_key() {
+        for group in [
+            &["ts'íib", "dzib", "tz'ib", "ts’íib", "tsiib"][..],
+            &["wíinik", "uinic", "winik"],
+            &["k'iin", "kin", "K’iin", "k'in"],
+            &["naj", "nah", "naaj"],
+            &["ja'", "ha", "ja"],
+            &["otoch", "otoch"],
+            &["p'aak", "ppac", "paak"],
+            &["t'aan", "than", "t'an"],
+            &["ko'olel", "colel", "koolel"],
+            &["jak' óol", "jak'óol", "hak ol"],
+        ] {
+            for w in group {
+                assert_eq!(maya_key(w), maya_key(group[0]), "{w} and {}", group[0]);
+            }
+        }
+        assert_ne!(maya_letters("k'aan"), maya_letters("ka'an"));
+    }
+
+    #[test]
+    fn maya_glottalised_letters_are_letters() {
+        for (word, letter) in [("k'iin", "k'"), ("ka'an", "k"), ("ch'íich'", "ch'"), ("che'", "ch"), ("dzib", "ts'"), ("Tsíimin", "ts"), ("a'al", "a")] {
+            assert_eq!(Language::Maya.initial(word), letter, "{word}");
+        }
+        let mut words = ["k'aay", "ko'olel", "kay", "k'an", "láak'"];
+        words.sort_by_key(|w| Language::Maya.order(w));
+        assert_eq!(words, ["kay", "ko'olel", "k'aay", "k'an", "láak'"]);
     }
 }
