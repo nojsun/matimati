@@ -21,7 +21,7 @@
 mod pages;
 
 /// One folder in `data/` each, in the order of the home page.
-const LANGUAGES: [&str; 2] = ["nahuatl", "maya"];
+const LANGUAGES: [&str; 3] = ["nahuatl", "maya", "wixarika"];
 
 use std::{
     collections::hash_map::DefaultHasher,

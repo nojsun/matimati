@@ -177,7 +177,7 @@ fn glosses(senses: &[String]) -> Vec<String> {
 
 fn stem(language: Language, word: &str, pos: &[String]) -> String {
     let (letters, key) = (language.letters(word), language.key(word));
-    if language == Language::Maya {
+    if language != Language::Nahuatl {
         return key;
     }
     let verb = pos.iter().any(|p| matches!(p.as_str(), "vi" | "vt" | "vr"));
@@ -264,6 +264,9 @@ impl Query {
         if language == Language::Maya {
             let stems = without_owner(text).iter().flat_map(|w| [true, false].map(|verb| (language.key(w), verb))).collect();
             return Query { written, folded, spaced, letters, key: k, cited: Vec::new(), stems };
+        }
+        if language == Language::Wixarika {
+            return Query { written, folded, spaced, letters, key: k, cited: Vec::new(), stems: Vec::new() };
         }
         let mut cited = Vec::new();
         for p in ["ki", "k"] {

@@ -81,6 +81,9 @@ pub struct Entry {
     /// INALI spelling (2014).
     #[serde(default)]
     pub inali: Option<String>,
+    /// The verb of the conjugator this one is, where it is cited in another form.
+    #[serde(default)]
+    pub conj: Option<String>,
     /// How it is used.
     #[serde(default, rename = "use")]
     pub usage: Option<Text>,
@@ -92,7 +95,7 @@ impl Entry {
     }
 
     pub fn is_verb(&self) -> bool {
-        ["vi", "vt", "vr", "va", "vm", "vp"].iter().any(|p| self.has_pos(p))
+        ["v", "vi", "vt", "vr", "va", "vm", "vp"].iter().any(|p| self.has_pos(p))
     }
 
     /// Its dialects, without repeats, in the order of the forms.
