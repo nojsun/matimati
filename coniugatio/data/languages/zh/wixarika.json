@@ -2,7 +2,7 @@
   "name": "维沙里卡语",
   "variant": "维沙里卡语（惠乔尔语）",
   "region": "墨西哥哈利斯科州、纳亚里特州和杜兰戈州",
-  "summary": "西马德雷山脉的一种犹他-阿兹特克语。说这种语言的人称它为 wixárika 或 wixaritari niukiyari；西班牙语称为惠乔尔语（huichol）。",
+  "summary": "西马德雷山脉的一种犹他-阿兹特克语。说这种语言的人称它为 wixárika 或 Wiixáarika Níukiyáari；西班牙语称为惠乔尔语（huichol）。",
   "conjugator": {
     "label": "动词",
     "hint": "按列表中的写法输入动词：'uximaya「工作」，kwika「唱歌」，mie「去」。ɨ 也可以输入为 +。",
@@ -40,7 +40,7 @@
   },
   "about": [
     "维沙里卡语，即惠乔尔语，属于犹他-阿兹特克语系，与纳耶里语（科拉语）关系密切。它通行于西马德雷山脉，在哈利斯科州北部以及纳亚里特州、杜兰戈州和萨卡特卡斯州的部分地区，约有 6 万人使用。",
-    "说这种语言的人自称 wixaritari（单数 wixárika），称自己的语言为 wixárika 或 wixaritari niukiyari。主要社区有圣安德烈斯科阿米亚塔（Tateikie）、圣卡塔琳娜（Tuapuritari）和圣塞瓦斯蒂安（Wautia）。他们每年都会前往圣路易斯波托西州的维里库塔朝圣。",
+    "说这种语言的人自称 wixaritari（单数 wixárika），称自己的语言为 wixárika 或 Wiixáarika Níukiyáari。主要社区有圣安德烈斯科阿米亚塔（Tateikie）、圣卡塔琳娜（Tuapuritari）和圣塞瓦斯蒂安（Wautia）。他们每年都会前往圣路易斯波托西州的维里库塔朝圣。",
     "这是一种高度多式综合的语言：一个动词可以聚集二十多个部分，表示谁做、对谁做、在哪里、怎样做、做几次，以及有多确定。许多动词会随主语的数或动作是否完成而换用词根：mie「去」，hu「他们去」，tɨa「去了」，kɨ「他们去了」。"
   ],
   "orthography": {

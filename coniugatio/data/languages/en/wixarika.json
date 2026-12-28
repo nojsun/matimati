@@ -2,7 +2,7 @@
   "name": "Wixárika",
   "variant": "Wixárika (Huichol)",
   "region": "Jalisco, Nayarit and Durango, Mexico",
-  "summary": "A Uto-Aztecan language of the Sierra Madre Occidental. Its speakers call it wixárika or wixaritari niukiyari; in Spanish it is called huichol.",
+  "summary": "A Uto-Aztecan language of the Sierra Madre Occidental. Its speakers call it wixárika or Wiixáarika Níukiyáari; in Spanish it is called huichol.",
   "conjugator": {
     "label": "Verb",
     "hint": "Type the verb as it appears in the list: 'uximaya «work», kwika «sing», mie «go». You can also type ɨ as +.",
@@ -40,7 +40,7 @@
   },
   "about": [
     "Wixárika, or Huichol, is a language of the Uto-Aztecan family, closely related to Náyeri (Cora). It is spoken in the Sierra Madre Occidental, in northern Jalisco and parts of Nayarit, Durango and Zacatecas, by about 60,000 people.",
-    "Its speakers call themselves wixaritari (singular wixárika) and their language wixárika or wixaritari niukiyari. The main communities are San Andrés Cohamiata (Tateikie), Santa Catarina (Tuapuritari) and San Sebastián (Wautia). Every year they make a pilgrimage to Wirikuta, in San Luis Potosí.",
+    "Its speakers call themselves wixaritari (singular wixárika) and their language wixárika or Wiixáarika Níukiyáari. The main communities are San Andrés Cohamiata (Tateikie), Santa Catarina (Tuapuritari) and San Sebastián (Wautia). Every year they make a pilgrimage to Wirikuta, in San Luis Potosí.",
     "It is a highly polysynthetic language: a single verb can gather more than twenty pieces, saying who does it, to whom, where, how, how many times and with what certainty. Many verbs change root with the number of the subject or when the action is finished: mie «goes», hu «they go», tɨa «went», kɨ «they went»."
   ],
   "orthography": {
