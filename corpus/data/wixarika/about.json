@@ -1,0 +1,369 @@
+{
+  "title": {
+    "es": "El wixárika, su escritura y los materiales",
+    "en": "Wixárika, its spelling and the materials"
+  },
+  "lead": {
+    "es": "Qué lengua reúne este diccionario, cómo la escribimos y de dónde vienen sus palabras.",
+    "en": "Which language this dictionary covers, how we write it, and where its words come from."
+  },
+  "sources": {
+    "es": "Fuentes: INEGI, Censo de Población y Vivienda 2020; ISO 639-3; Iturrioz, Gómez y Ramírez de la Cruz, «La morfología verbal»; Ramos Bierge, Clause Types and Transitivity in Wixárika (2016).",
+    "en": "Sources: INEGI, 2020 census; ISO 639-3; Iturrioz, Gómez and Ramírez de la Cruz, \"La morfología verbal\"; Ramos Bierge, Clause Types and Transitivity in Wixárika (2016)."
+  },
+  "sections": [
+    {
+      "id": "wixarika",
+      "title": {
+        "es": "Qué es el wixárika",
+        "en": "What Wixárika is"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "El wixárika es una lengua viva de la Sierra Madre Occidental. Lo hablan unas 60 mil personas (censo de 2020) en el norte de Jalisco y en partes de Nayarit, Durango y Zacatecas.",
+            "en": "Wixárika is a living language of the Sierra Madre Occidental. About 60,000 people speak it (2020 census) in northern Jalisco and in parts of Nayarit, Durango and Zacatecas."
+          }
+        },
+        {
+          "p": {
+            "es": "Sus hablantes se llaman wixaritari, en singular wixárika, y a su lengua le dicen wixárika o wixaritari niukiyari, «la palabra de los wixaritari». «Huichol» es el nombre que se le ha dado en español.",
+            "en": "Its speakers call themselves wixaritari, wixárika in the singular, and their language wixárika or wixaritari niukiyari, \"the word of the wixaritari\". \"Huichol\" is the name it has been given in Spanish."
+          }
+        },
+        {
+          "p": {
+            "es": "Pertenece a la familia yuto-nahua, como el náhuatl. Su pariente más cercano es el náayeri, o cora.",
+            "en": "It belongs to the Uto-Aztecan family, like Nahuatl. Its closest relative is Náayeri, or Cora."
+          }
+        },
+        {
+          "p": {
+            "es": "El habla cambia de una comunidad a otra. Aquí no hay filtro de dialectos porque los materiales casi nunca dicen en qué comunidad se usa cada palabra: si en la tuya se dice de otra forma, cuéntanos.",
+            "en": "Speech changes from one community to the next. There is no dialect filter here because the materials hardly ever say which community uses each word: if yours says it another way, tell us."
+          }
+        },
+        {
+          "p": {
+            "es": "Algunas palabras para empezar:",
+            "en": "Some words to start with:"
+          }
+        },
+        {
+          "words": [
+            {
+              "word": "tau",
+              "es": "sol",
+              "en": "sun"
+            },
+            {
+              "word": "haa",
+              "es": "agua",
+              "en": "water"
+            },
+            {
+              "word": "maxa",
+              "es": "venado",
+              "en": "deer"
+            },
+            {
+              "word": "niuki",
+              "es": "palabra, idioma",
+              "en": "word, language"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ortografia",
+      "title": {
+        "es": "Cómo escribimos el wixárika",
+        "en": "How we write Wixárika"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "Usamos la misma ortografía que en el conjugador de Mati Mati, cercana a la que usan hoy los maestros wixaritari: cinco vocales y trece consonantes.",
+            "en": "We use the same spelling as the Mati Mati conjugator, close to the one Wixárika teachers use today: five vowels and thirteen consonants."
+          }
+        },
+        {
+          "table": {
+            "head": {
+              "es": [
+                "Letra",
+                "Cómo suena",
+                "Ejemplo"
+              ],
+              "en": [
+                "Letter",
+                "How it sounds",
+                "Example"
+              ]
+            },
+            "lang": [
+              0,
+              2
+            ],
+            "rows": [
+              {
+                "es": [
+                  "ɨ",
+                  "entre la i y la u, con los labios estirados",
+                  "'ɨrɨ «flecha»"
+                ],
+                "en": [
+                  "ɨ",
+                  "between ee and oo, with the lips spread",
+                  "'ɨrɨ \"arrow\""
+                ]
+              },
+              {
+                "es": [
+                  "'",
+                  "corte breve de la voz, como en «a-á» al negar",
+                  "'uka «mujer»"
+                ],
+                "en": [
+                  "'",
+                  "a short catch in the throat, as in \"uh-oh\"",
+                  "'uka \"woman\""
+                ]
+              },
+              {
+                "es": [
+                  "x",
+                  "parecida a una r suave con la lengua hacia atrás, casi como sh",
+                  "maxa «venado»"
+                ],
+                "en": [
+                  "x",
+                  "like a buzzing r with the tongue curled back, close to the s in \"measure\"",
+                  "maxa \"deer\""
+                ]
+              },
+              {
+                "es": [
+                  "kw",
+                  "cu de «cuatro»",
+                  "kwie «tierra»"
+                ],
+                "en": [
+                  "kw",
+                  "qu in \"queen\"",
+                  "kwie \"earth\""
+                ]
+              },
+              {
+                "es": [
+                  "ts",
+                  "ts de «tsunami»",
+                  "tsɨkɨ «perro»"
+                ],
+                "en": [
+                  "ts",
+                  "ts in \"cats\"",
+                  "tsɨkɨ \"dog\""
+                ]
+              },
+              {
+                "es": [
+                  "w",
+                  "u de «hueso»",
+                  "werika «águila»"
+                ],
+                "en": [
+                  "w",
+                  "w in \"water\"",
+                  "werika \"eagle\""
+                ]
+              },
+              {
+                "es": [
+                  "h",
+                  "j suave, como la h de «hello» en inglés",
+                  "haa «agua»"
+                ],
+                "en": [
+                  "h",
+                  "h in \"hello\"",
+                  "haa \"water\""
+                ]
+              },
+              {
+                "es": [
+                  "r",
+                  "r de «cara», también al principio",
+                  "tukari «día»"
+                ],
+                "en": [
+                  "r",
+                  "a quick tap, like the tt in American \"butter\"",
+                  "tukari \"day\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "h": {
+            "es": "Vocales largas y acento",
+            "en": "Long vowels and stress"
+          }
+        },
+        {
+          "p": {
+            "es": "Una vocal larga se escribe doble, y el cambio puede dar otra palabra: tuutú «flor», tutu «antepasado». El acento solo se escribe cuando no cae en la penúltima sílaba. No hay o: la u a veces suena como o.",
+            "en": "A long vowel is written double, and the change can make another word: tuutú \"flower\", tutu \"ancestor\". Stress is only written when it is not on the second-to-last syllable. There is no o: u sometimes sounds like o."
+          }
+        },
+        {
+          "h": {
+            "es": "Las reglas que seguimos",
+            "en": "The rules we follow"
+          }
+        },
+        {
+          "list": {
+            "es": [
+              "La misma palabra tiene una sola entrada, aunque los materiales la escriban distinto. La forma principal es la más común; las demás están en «Otras ortografías».",
+              "Las palabras que parecen empezar con vocal empiezan con '. En la lista están bajo su vocal: 'uka está en la U.",
+              "Un guion al final, como en wiwiye-, marca una raíz que no se usa sola.",
+              "Las palabras que se escriben igual y no tienen que ver llevan un número."
+            ],
+            "en": [
+              "The same word has a single entry, even when the materials spell it differently. The main form is the most common one; the rest are under \"Other spellings\".",
+              "Words that seem to start with a vowel start with '. In the list they are under that vowel: 'uka is under U.",
+              "A hyphen at the end, as in wiwiye-, marks a root that is not used on its own.",
+              "Words that are spelled the same but are not related carry a number."
+            ]
+          }
+        },
+        {
+          "h": {
+            "es": "Las otras ortografías",
+            "en": "The other spellings"
+          }
+        },
+        {
+          "p": {
+            "es": "Los libros de los lingüistas de 1950 a 1981 escriben ï, c, qu, v y s donde hoy se escribe ɨ, k, w y ts. El buscador entiende las dos formas, con acentos, saltillos y vocales dobles o sin ellos.",
+            "en": "The linguists' books from 1950 to 1981 write ï, c, qu, v and s where ɨ, k, w and ts are written today. The search understands both, with or without accents, glottal stops and double vowels."
+          }
+        },
+        {
+          "table": {
+            "head": {
+              "es": [
+                "Aquí",
+                "Libros de 1950 a 1981",
+                "Significado"
+              ],
+              "en": [
+                "Here",
+                "Books from 1950 to 1981",
+                "Meaning"
+              ]
+            },
+            "lang": [
+              0,
+              1
+            ],
+            "rows": [
+              {
+                "es": [
+                  "kwie",
+                  "cuíe",
+                  "tierra"
+                ],
+                "en": [
+                  "kwie",
+                  "cuíe",
+                  "earth"
+                ]
+              },
+              {
+                "es": [
+                  "tsɨkɨ",
+                  "sḯïcï",
+                  "perro"
+                ],
+                "en": [
+                  "tsɨkɨ",
+                  "sḯïcï",
+                  "dog"
+                ]
+              },
+              {
+                "es": [
+                  "niuki",
+                  "niúqui",
+                  "palabra"
+                ],
+                "en": [
+                  "niuki",
+                  "niúqui",
+                  "word"
+                ]
+              },
+              {
+                "es": [
+                  "witari",
+                  "viitári",
+                  "lluvia"
+                ],
+                "en": [
+                  "witari",
+                  "viitári",
+                  "rain"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "materiales",
+      "title": {
+        "es": "De dónde vienen las palabras",
+        "en": "Where the words come from"
+      },
+      "blocks": [
+        {
+          "p": {
+            "es": "Reunimos seis materiales. Con el filtro «Material» puedes ver las palabras de uno solo, y cada página dice cuáles la registran.",
+            "en": "We brought together six materials. The \"Material\" filter shows the words of just one, and each page says which of them record it."
+          }
+        },
+        {
+          "list": {
+            "es": [
+              "«Niuqui 'Iquisicayari. Vocabulario huichol-castellano, castellano-huichol», de Juan B. McIntosh y José Grimes (ILV, 1954; reedición de 1995-96). Licencia CC BY-NC-SA 4.0. De él vienen casi todas las frases.",
+              "«Vocabulario médico», de Juan McIntosh (La Piedra Gorda, Nayarit, c. 1950). Licencia CC BY-NC-SA 4.0. También da frases.",
+              "«El huichol: apuntes sobre el léxico», de José E. Grimes con Pedro de la Cruz Avila, José Carrillo Vicente, Filiberto Díaz, Román Díaz, Antonio de la Rosa y Toribio Rentería (Cornell University, 1981).",
+              "«Matɨari niukitɨarika. Mi primer vocabulario wixárika-español», compilado por Francisco Benítez De la Cruz y Gabino Medina Carrillo (Universidad Pedagógica Nacional, Unidad 145 Zapopan, y Secretaría de Educación Jalisco, 2007).",
+              "«El origen de la mujer: un relato de la cosmogonía huichol (wixárika)», de Stefanie Ramos Bierge y Félix López, narrado por Julián Carrillo Díaz (Tlalocan XXIII, UNAM, 2018).",
+              "«Cuitïrica Není, Wixárika, Glosario», sin autor. Sus palabras están también en el vocabulario de 1954."
+            ],
+            "en": [
+              "\"Niuqui 'Iquisicayari. Vocabulario huichol-castellano, castellano-huichol\", by Juan B. McIntosh and José Grimes (SIL, 1954; re-edited 1995-96). CC BY-NC-SA 4.0 licence. Nearly all the phrases come from it.",
+              "\"Vocabulario médico\", by Juan McIntosh (La Piedra Gorda, Nayarit, c. 1950). CC BY-NC-SA 4.0 licence. It lends phrases too.",
+              "\"El huichol: apuntes sobre el léxico\", by José E. Grimes with Pedro de la Cruz Avila, José Carrillo Vicente, Filiberto Díaz, Román Díaz, Antonio de la Rosa and Toribio Rentería (Cornell University, 1981).",
+              "\"Matɨari niukitɨarika. Mi primer vocabulario wixárika-español\", compiled by Francisco Benítez De la Cruz and Gabino Medina Carrillo (Universidad Pedagógica Nacional, Unidad 145 Zapopan, and Secretaría de Educación Jalisco, 2007).",
+              "\"El origen de la mujer: un relato de la cosmogonía huichol (wixárika)\", by Stefanie Ramos Bierge and Félix López, told by Julián Carrillo Díaz (Tlalocan XXIII, UNAM, 2018).",
+              "\"Cuitïrica Není, Wixárika, Glosario\", no author given. Its words are also in the 1954 vocabulary."
+            ]
+          }
+        },
+        {
+          "p": {
+            "es": "De los materiales sin licencia abierta tomamos solo las palabras, con significados breves, y ninguna de sus oraciones. El inglés es de Mati Mati.",
+            "en": "From the materials without an open licence we took only the words, with short meanings, and none of their sentences. The English is Mati Mati's."
+          }
+        }
+      ]
+    }
+  ]
+}

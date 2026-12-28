@@ -18,7 +18,7 @@ const INSTAGRAM: &str = "https://www.instagram.com/matidemati";
 const WIDESPREAD: usize = 3;
 
 /// The page about the language, beside its words. No word can take this
-/// name: neither Nahuatl nor Maya has a c without h.
+/// name: none of these languages has a c without h.
 pub const ABOUT: &str = "acerca";
 
 #[derive(Clone, Copy, PartialEq)]
@@ -160,6 +160,16 @@ impl Dictionary {
     fn conjugations<'a>(&'a self, e: &'a Entry) -> Vec<(&'a str, &'a str, &'a str)> {
         if !e.is_verb() || e.word.contains(' ') {
             return Vec::new();
+        }
+        if self.spelling == Language::Wixarika {
+            // Its conjugator needs the prefixes of each verb, so only the ones it knows have a link.
+            let known = |c: &&Conjugator| e.conj.as_ref().is_some_and(|v| c.known.contains(v));
+            return self
+                .conjugators
+                .iter()
+                .filter(known)
+                .filter_map(|c| Some((c.variant.as_str(), c.page.as_str(), e.conj.as_deref()?)))
+                .collect();
         }
         self.conjugators
             .iter()
@@ -389,7 +399,7 @@ impl Site {
         let list = |key: &str| d.language[key].as_array().into_iter().flatten();
         let id = |v: &Value| v["id"].as_str().unwrap_or("").to_string();
         let option = |v: &Value| format!(r#"<option value="{}">{}</option>"#, h(&id(v)), h(l.of(v)));
-        let categories: String = list("categories").filter(|v| d.entries.iter().any(|e| e.has_pos(&id(v)))).map(option).collect();
+        let categories: String = list("categories").filter(|v| id(v) != "v" && d.entries.iter().any(|e| e.has_pos(&id(v)))).map(option).collect();
         let used: Vec<&Value> =
             list("variants").filter(|v| d.entries.iter().any(|e| e.forms.iter().any(|f| f.v == id(v)))).collect();
         let macros: String =

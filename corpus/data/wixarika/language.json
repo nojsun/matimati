@@ -1,0 +1,225 @@
+{
+  "name": {
+    "es": "Wixárika (huichol)",
+    "en": "Wixárika (Huichol)"
+  },
+  "endonym": "wixaritari niukiyari",
+  "code": "hch",
+  "macrodialects": [],
+  "variants": [
+    {
+      "id": "wixarika",
+      "iso": "hch",
+      "es": "Wixárika",
+      "en": "Wixárika",
+      "short": "Wixárika",
+      "conjugator": "wixarika"
+    }
+  ],
+  "dictionaries": [
+    {
+      "id": "mcintosh-grimes",
+      "es": "McIntosh y Grimes (1954)",
+      "en": "McIntosh and Grimes (1954)",
+      "sources": [
+        "hch-1954"
+      ]
+    },
+    {
+      "id": "mcintosh-medico",
+      "es": "McIntosh, vocabulario médico (c. 1950)",
+      "en": "McIntosh, medical vocabulary (c. 1950)",
+      "sources": [
+        "hch-1950"
+      ]
+    },
+    {
+      "id": "grimes-1981",
+      "es": "Grimes y otros (1981)",
+      "en": "Grimes and others (1981)",
+      "sources": [
+        "hch-1981"
+      ]
+    },
+    {
+      "id": "primer-vocabulario",
+      "es": "Mi primer vocabulario (2007)",
+      "en": "Mi primer vocabulario (2007)",
+      "sources": [
+        "hch-2007"
+      ]
+    },
+    {
+      "id": "origen-mujer",
+      "es": "El origen de la mujer (2018)",
+      "en": "El origen de la mujer (2018)",
+      "sources": [
+        "hch-2018"
+      ]
+    },
+    {
+      "id": "glosario",
+      "es": "Glosario «Cuitïrica Není»",
+      "en": "\"Cuitïrica Není\" glossary",
+      "sources": [
+        "hch-glosario"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "s",
+      "es": "sustantivo",
+      "en": "noun"
+    },
+    {
+      "id": "v",
+      "es": "verbo",
+      "en": "verb",
+      "use": {
+        "es": "Los diccionarios citan muchos verbos con una terminación, como -ya o -rika: kwaiyá «comer». Al hablar, la raíz lleva delante quién lo hace y otros prefijos: nepɨ- «yo», pepɨ- «tú». Un guion al final, como en wiwiye-, marca una raíz que no se usa sola.",
+        "en": "The dictionaries list many verbs with an ending, such as -ya or -rika: kwaiyá \"eat\". In speech the root takes prefixes that say who does it, among other things: nepɨ- \"I\", pepɨ- \"you\". A hyphen at the end, as in wiwiye-, marks a root that is not used on its own."
+      }
+    },
+    {
+      "id": "adj",
+      "es": "adjetivo",
+      "en": "adjective"
+    },
+    {
+      "id": "adv",
+      "es": "adverbio",
+      "en": "adverb"
+    },
+    {
+      "id": "pron",
+      "es": "pronombre",
+      "en": "pronoun"
+    },
+    {
+      "id": "num",
+      "es": "número",
+      "en": "number"
+    },
+    {
+      "id": "prep",
+      "es": "posposición",
+      "en": "postposition",
+      "use": {
+        "es": "Hace lo que en español hacen las preposiciones, pero va después de la palabra.",
+        "en": "It does the work of an English preposition, but it goes after the word."
+      }
+    },
+    {
+      "id": "conj",
+      "es": "conjunción",
+      "en": "conjunction"
+    },
+    {
+      "id": "part",
+      "es": "partícula",
+      "en": "particle"
+    },
+    {
+      "id": "interj",
+      "es": "interjección",
+      "en": "interjection"
+    },
+    {
+      "id": "np",
+      "es": "nombre propio",
+      "en": "proper name"
+    }
+  ],
+  "letters": [
+    "a",
+    "e",
+    "h",
+    "i",
+    "ɨ",
+    "k",
+    "kw",
+    "m",
+    "n",
+    "p",
+    "r",
+    "t",
+    "ts",
+    "u",
+    "w",
+    "x",
+    "y"
+  ],
+  "try": [
+    "maxa",
+    "cuíe",
+    "tuutú",
+    "agua",
+    "deer"
+  ],
+  "featured": [
+    "haa",
+    "tau",
+    "maxa",
+    "híkuri",
+    "tuutú",
+    "'ikú",
+    "tai",
+    "niuki",
+    "yaawi"
+  ],
+  "ui": {
+    "title": {
+      "es": "Diccionario wixárika",
+      "en": "Wixárika dictionary"
+    },
+    "page_title": {
+      "es": "Diccionario wixárika (huichol) en línea · Corpus de Mati Mati",
+      "en": "Online Wixárika (Huichol) dictionary · Corpus by Mati Mati"
+    },
+    "page_description": {
+      "es": "Busca palabras en wixárika (huichol), español o inglés: traducción, tipo de palabra, materiales, frases y conjugación.",
+      "en": "Search for words in Wixárika (Huichol), Spanish or English: translation, word type, materials, phrases and conjugation."
+    },
+    "lead": {
+      "es": "{n} palabras del wixárika, o huichol. Escríbelas como las conozcas: kwie, cuíe y kwíe llegan al mismo lugar, y puedes poner i o + si no tienes la ɨ.",
+      "en": "{n} words of Wixárika, or Huichol. Type them the way you know them: kwie, cuíe and kwíe all lead to the same place, and you can type i or + if you don't have ɨ."
+    },
+    "list": {
+      "es": "Wixárika",
+      "en": "Wixárika"
+    },
+    "search": {
+      "es": "Busca una palabra en wixárika, español o inglés",
+      "en": "Search for a word in Wixárika, Spanish or English"
+    },
+    "placeholder": {
+      "es": "Wixárika, español o inglés",
+      "en": "Wixárika, Spanish or English"
+    },
+    "about": {
+      "es": "Conoce el wixárika y cómo lo escribimos",
+      "en": "About Wixárika and how we write it"
+    },
+    "spelling": {
+      "es": "Cómo escribimos el wixárika",
+      "en": "How we write Wixárika"
+    },
+    "material": {
+      "es": "Material",
+      "en": "Material"
+    },
+    "see": {
+      "es": "Palabras relacionadas",
+      "en": "Related words"
+    },
+    "in_language": {
+      "es": "en wixárika",
+      "en": "in Wixárika"
+    },
+    "credit": {
+      "es": "McIntosh y Grimes (ILV, 1954) y McIntosh (c. 1950), con licencia CC BY-NC-SA 4.0; Grimes y otros (Cornell, 1981), Mi primer vocabulario (UPN 145 y Secretaría de Educación Jalisco, 2007), y Ramos Bierge, López y Carrillo Díaz (UNAM, 2018). Unimos las palabras repetidas, pusimos al día la ortografía y añadimos el inglés. Cada material conserva los derechos de sus autores.",
+      "en": "McIntosh and Grimes (SIL, 1954) and McIntosh (c. 1950), under the CC BY-NC-SA 4.0 licence; Grimes and others (Cornell, 1981), Mi primer vocabulario (UPN 145 and Secretaría de Educación Jalisco, 2007), and Ramos Bierge, López and Carrillo Díaz (UNAM, 2018). We joined repeated words, updated the spelling and added the English. Each material keeps its authors' rights."
+    }
+  }
+}

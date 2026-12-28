@@ -1,0 +1,19 @@
+{"id": "ramate", "word": "ramate", "pos": ["v"], "senses": [{"es": "sabes", "en": "you know"}], "forms": [{"f": "ramate", "v": "wixarika", "ref": "hch-2007"}]}
+{"id": "rameetsa", "word": "Rameetsa", "pos": ["np"], "senses": [{"es": "la Mesa del Nayar", "en": "La Mesa del Nayar"}], "forms": [{"f": "Rameetsa", "v": "wixarika", "ref": "hch-1981", "as": ["Raméesa"]}]}
+{"id": "ramina", "word": "rámina", "pos": ["s"], "senses": [{"es": "lámina", "en": "metal sheet"}], "forms": [{"f": "rámina", "v": "wixarika", "ref": "hch-1981"}]}
+{"id": "raniati", "word": "ranɨ'atɨ", "pos": ["v"], "senses": [{"es": "manejando", "en": "driving"}], "forms": [{"f": "ranɨ'atɨ", "v": "wixarika", "ref": "hch-2007"}]}
+{"id": "ranukaaatu", "word": "ranuka'aatu", "pos": ["adv"], "senses": [{"es": "el día antes de anteayer", "en": "the day before the day before yesterday"}], "forms": [{"f": "ranuka'aatu", "v": "wixarika", "ref": "hch-1954", "as": ["ranuca'áatu"]}]}
+{"id": "ranutiyeimana", "word": "ranutiyeimana", "pos": ["adv"], "senses": [{"es": "el quinto día en adelante", "en": "from the fifth day on"}], "forms": [{"f": "ranutiyeimana", "v": "wixarika", "ref": "hch-1954", "as": ["ranutiyeimána"]}]}
+{"id": "rapi", "word": "rapi", "pos": ["s"], "senses": [{"es": "lápiz", "en": "pencil"}], "forms": [{"f": "rapi", "v": "wixarika", "ref": "hch-1954", "as": ["rápi"]}, {"f": "rapi", "v": "wixarika", "ref": "hch-1981", "as": ["rápi"]}]}
+{"id": "rayuawime", "word": "rayuawime", "pos": ["s"], "senses": [{"es": "charco profundo", "en": "deep pool"}], "forms": [{"f": "rayuawime", "v": "wixarika", "ref": "hch-1981", "as": ["ráyúavíme"]}]}
+{"id": "reetsi", "word": "reetsi", "pos": ["s"], "senses": [{"es": "leche", "en": "milk"}], "forms": [{"f": "reetsi", "v": "wixarika", "ref": "hch-1954", "as": ["réesi"]}, {"f": "reetsi", "v": "wixarika", "ref": "hch-glosario", "as": ["réesi"]}], "see": ["tsitsi"]}
+{"id": "repi", "word": "repí", "n": 1, "pos": ["v"], "senses": [{"es": "ya torteó", "en": "he or she has patted out tortillas"}], "forms": [{"f": "repí", "v": "wixarika", "ref": "hch-2007"}], "see": ["repi-2"]}
+{"id": "repi-2", "word": "repí", "n": 2, "pos": ["v"], "senses": [{"es": "los llevó", "en": "took them"}], "forms": [{"f": "repí", "v": "wixarika", "ref": "hch-2007"}], "see": ["repi"]}
+{"id": "retimai", "word": "retimai", "pos": ["v"], "senses": [{"es": "aprendió", "en": "he or she learned"}], "forms": [{"f": "retimai", "v": "wixarika", "ref": "hch-2007"}]}
+{"id": "rima", "word": "rima", "pos": ["s"], "senses": [{"es": "lima para afilar", "en": "metal file"}], "forms": [{"f": "rima", "v": "wixarika", "ref": "hch-1954", "as": ["ríma"]}]}
+{"id": "rua", "word": "ru'á", "pos": ["adv"], "senses": [{"es": "atrás de la casa", "en": "behind the house"}], "forms": [{"f": "ru'á", "v": "wixarika", "ref": "hch-1981"}]}
+{"id": "ruixi", "word": "Ruixi", "pos": ["np"], "senses": [{"es": "nombre de hombre y de mujer", "en": "a man's or woman's name"}], "forms": [{"f": "Ruixi", "v": "wixarika", "ref": "hch-2007"}]}
+{"id": "ruku", "word": "ruku", "pos": ["adj"], "senses": [{"es": "loco", "en": "crazy"}], "forms": [{"f": "ruku", "v": "wixarika", "ref": "hch-2007"}], "see": ["mayexiakame"]}
+{"id": "rukuyaniuki", "word": "rúkúyaniuki", "pos": ["s"], "senses": [{"es": "habla vulgar", "en": "vulgar speech"}], "forms": [{"f": "rúkúyaniuki", "v": "wixarika", "ref": "hch-1981", "as": ["rúcúyaniuqui"]}]}
+{"id": "runitsi", "word": "runitsi", "pos": ["s"], "senses": [{"es": "lunes", "en": "Monday"}], "forms": [{"f": "runitsi", "v": "wixarika", "ref": "hch-2007"}]}
+{"id": "ruritse", "word": "ruritse", "pos": ["s"], "senses": [{"es": "dulce (golosina)", "en": "candy"}], "forms": [{"f": "ruritse", "v": "wixarika", "ref": "hch-1981", "as": ["rúríse"]}, {"f": "ruritse", "v": "wixarika", "ref": "hch-2007"}], "see": ["kaka"]}

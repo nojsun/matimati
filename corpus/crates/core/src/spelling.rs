@@ -1,5 +1,6 @@
 //! One key for every usual spelling of a word, so that calli, kalli, kajli and
-//! kali (Nahuatl), or dzib, tz'ib and ts'íib (Maya), find each other.
+//! kali (Nahuatl), dzib, tz'ib and ts'íib (Maya), or cuïsí and kwɨtsí
+//! (Wixárika), find each other.
 
 /// A language of Corpus: how its words are compared, listed and searched.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -7,6 +8,8 @@ pub enum Language {
     Nahuatl,
     /// Yucatec Maya.
     Maya,
+    /// Wixárika, or Huichol.
+    Wixarika,
 }
 
 impl Language {
@@ -15,6 +18,7 @@ impl Language {
         match code {
             "nah" => Some(Language::Nahuatl),
             "yua" => Some(Language::Maya),
+            "hch" => Some(Language::Wixarika),
             _ => None,
         }
     }
@@ -24,6 +28,7 @@ impl Language {
         match self {
             Language::Nahuatl => letters(word),
             Language::Maya => maya_letters(word),
+            Language::Wixarika => wixarika_letters(word),
         }
     }
 
@@ -32,15 +37,20 @@ impl Language {
         match self {
             Language::Nahuatl => key(word),
             Language::Maya => maya_key(word),
+            Language::Wixarika => wixarika_key(word),
         }
     }
 
     /// The letter a word is listed under: ch, tl or k' are letters of their own.
+    /// Every Wixárika word that seems to begin with a vowel begins with a
+    /// glottal stop: 'iku goes under i.
     pub fn initial(self, word: &str) -> String {
         let l = self.letters(word);
+        let l = if self == Language::Wixarika { l.trim_start_matches('\'') } else { &l };
         let long: &[&str] = match self {
             Language::Nahuatl => &["ch", "tl", "ts"],
             Language::Maya => &["ch'", "ts'", "ch", "ts", "k'", "p'", "t'"],
+            Language::Wixarika => &["kw", "ts"],
         };
         match long.iter().find(|x| l.starts_with(**x)) {
             Some(x) => x.to_string(),
@@ -65,6 +75,8 @@ impl Language {
                 }
                 out
             }
+            // ɨ goes after every i; the glottal stop doesn't count.
+            Language::Wixarika => wixarika_letters(word).replace('\'', "").replace('ɨ', "i~"),
         }
     }
 }
@@ -200,6 +212,67 @@ fn maya_key(word: &str) -> String {
     out
 }
 
+/// The word in today's letters, from the ones linguists and teachers have used
+/// for Wixárika (c, qu, cu, v, s for ts; ï, ü or + for ɨ); without accents, in
+/// lower case.
+fn wixarika_letters(word: &str) -> String {
+    // Before folding, which would turn ï into i.
+    let barred: String = word
+        .chars()
+        .flat_map(char::to_lowercase)
+        .map(|c| if matches!(c, 'ï' | 'ḯ' | 'ü' | 'ǘ' | 'ʉ' | '+') { 'ɨ' } else { c })
+        .collect();
+    let s: Vec<char> = fold(&barred)
+        .chars()
+        .map(|c| if matches!(c, '’' | '‘' | 'ʼ' | 'ʔ' | '`' | '´') { '\'' } else { c })
+        .filter(|c| c.is_alphabetic() || *c == ' ' || *c == '\'')
+        .collect();
+    let vowel = |c: Option<&char>| c.is_some_and(|c| "aeiɨu".contains(*c));
+    let mut out = String::with_capacity(s.len());
+    let mut i = 0;
+    while i < s.len() {
+        let (text, used) = match (s[i], s.get(i + 1)) {
+            ('c', Some('u')) if vowel(s.get(i + 2)) => ("kw", 2),
+            ('q', Some('u')) => ("k", 2),
+            ('c' | 'q', _) => ("k", 1),
+            ('t', Some('s' | 'z')) => ("ts", 2),
+            ('s' | 'z', _) => ("ts", 1),
+            ('v', _) => ("w", 1),
+            ('j', _) => ("h", 1),
+            ('l', _) => ("r", 1),
+            ('o', _) => ("u", 1),
+            (c, _) => {
+                out.push(c);
+                i += 1;
+                continue;
+            }
+        };
+        out.push_str(text);
+        i += used;
+    }
+    out
+}
+
+/// Without glottal stops, spaces or double vowels, and with i for ɨ, which few
+/// keyboards have. Double consonants stay, since Wixárika has none: perro is
+/// Spanish, not peru; the best match is told apart by [`Language::letters`].
+fn wixarika_key(word: &str) -> String {
+    let l: Vec<char> = wixarika_letters(word).chars().filter(|c| c.is_alphabetic()).collect();
+    let mut out = String::new();
+    for (i, &c) in l.iter().enumerate() {
+        let c = match c {
+            'ɨ' => 'i',
+            // kuaxa and kwaxa.
+            'u' if i > 0 && l[i - 1] == 'k' && l.get(i + 1).is_some_and(|n| "aeiɨ".contains(*n)) => 'w',
+            c => c,
+        };
+        if !"aeiu".contains(c) || out.chars().last() != Some(c) {
+            out.push(c);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -270,5 +343,33 @@ mod tests {
         let mut words = ["k'aay", "ko'olel", "kay", "k'an", "láak'"];
         words.sort_by_key(|w| Language::Maya.order(w));
         assert_eq!(words, ["kay", "ko'olel", "k'aay", "k'an", "láak'"]);
+    }
+
+    #[test]
+    fn spellings_of_a_wixarika_word_share_a_key() {
+        for group in [
+            &["tuutú", "tutú", "tuutu"][..],
+            &["kwɨtsí", "cuïsí", "kuïtsí", "kw+tsi", "kwitsi", "Kwɨɨtsi"],
+            &["kepai", "quepái", "que'pai"],
+            &["'ɨrɨ", "'ïrḯ", "ɨrɨ", "+r+", "’ürü", "iri"],
+            &["wixárika", "Viixáarica", "wixarika", "vixárica"],
+            &["hikuri", "hícuri", "jikuri"],
+            &["tsikɨri", "sicḯri"],
+        ] {
+            for w in group {
+                assert_eq!(wixarika_key(w), wixarika_key(group[0]), "{w} and {}", group[0]);
+            }
+        }
+        assert_ne!(wixarika_letters("'iku"), wixarika_letters("'ɨku"));
+    }
+
+    #[test]
+    fn wixarika_words_are_listed_by_their_first_sound() {
+        for (word, letter) in [("'iku", "i"), ("'ɨrɨ", "ɨ"), ("kwie", "kw"), ("cuié", "kw"), ("kutsi", "k"), ("tsɨkɨ", "ts"), ("sicḯri", "ts"), ("Tatewarí", "t")] {
+            assert_eq!(Language::Wixarika.initial(word), letter, "{word}");
+        }
+        let mut words = ["kɨrapu", "'iku", "kiekari", "'ɨrɨ", "haa"];
+        words.sort_by_key(|w| Language::Wixarika.order(w));
+        assert_eq!(words, ["haa", "'iku", "'ɨrɨ", "kiekari", "kɨrapu"]);
     }
 }

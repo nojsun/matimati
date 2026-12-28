@@ -1,16 +1,16 @@
 # Corpus
 
-Online dictionaries of indigenous languages, by Mati Mati: Nahuatl at `/corpus/nahuatl/` and Yucatec Maya at `/corpus/maya/` (English: `/corpus/en/…`). Every word has its own page with:
+Online dictionaries of indigenous languages, by Mati Mati: Nahuatl at `/corpus/nahuatl/`, Yucatec Maya at `/corpus/maya/` and Wixárika (Huichol) at `/corpus/wixarika/` (English: `/corpus/en/…`). Every word has its own page with:
 
-1. the word (Nahuatl in Tlâjkuilolpamitl, Maya in the 1984 alphabet)
+1. the word (Nahuatl in Tlâjkuilolpamitl, Maya in the 1984 alphabet, Wixárika in the spelling of the conjugator)
 2. its translation in Spanish and English
 3. other spellings (ACK, INALI and the ones in the sources)
-4. the dialects that use it: macro-dialect and sub-dialect, after the classification in Mati Mati's *Sun Central Nahuatl*. Maya has no dialects here: its words show the materials that record them
+4. the dialects that use it: macro-dialect and sub-dialect, after the classification in Mati Mati's *Sun Central Nahuatl*. Maya and Wixárika have no dialects here: their words show the materials that record them
 5. how it is used
 6. phrases
 7. for verbs, links to the conjugator
 
-The search takes each language in any usual spelling (calli, kajli, kalli; ts'íib, tz'ib, dzib), Spanish and English. «Show words in» turns the list around, so it can start from Spanish or English words.
+The search takes each language in any usual spelling (calli, kajli, kalli; ts'íib, tz'ib, dzib; kwie, cuíe), Spanish and English. «Show words in» turns the list around, so it can start from Spanish or English words.
 
 ## Rules for the entries
 
@@ -33,6 +33,15 @@ For Maya:
 - x- and j- are written joined to the word.
 - Example sentences come only from the 2025 dictionary; long definitions of the other two are reworded.
 - A verb links to the conjugator only when its ending says which kind of verb it is (`maya_class_is_clear` in `crates/site/src/pages.rs`).
+
+For Wixárika:
+
+- No dialect filter: the materials hardly ever say which community uses a word. Words are filtered by type and by material.
+- The spelling is the conjugator's: ɨ, k, kw, ts, w, ', long vowels doubled, and an accent only when the stress is not on the second-to-last syllable. The linguists' ï, c, qu, cu, s and v stay under «other spellings» and in the search.
+- Words that seem to begin with a vowel begin with ' and are listed under that vowel.
+- A final hyphen (wiwiye-) marks a root that the 1981 study gives on its own.
+- Example sentences come only from the two vocabularies under CC BY-NC-SA.
+- A verb links to the conjugator only when `hch_palabras.tsv` names the conjugator's verb for it, because that conjugator needs the prefixes of each verb.
 
 ## Folders
 
@@ -69,6 +78,15 @@ Make `data/<language>/` with the same files as `data/maya/`, add it to `LANGUAGE
 
 ```sh
 python3 unir_maya.py
+```
+
+### Wixárika
+
+- `hch_palabras.tsv`: id, word, types, plural (an ending or the whole word), verb of the conjugator, sources with their other spellings, Spanish, English. Meanings are separated by ` / `, as many in English as in Spanish
+- `hch_frases.tsv`: id of the word, Wixárika, Spanish, English, source
+
+```sh
+python3 unir_wixarika.py
 ```
 
 ### Nahuatl
@@ -110,6 +128,19 @@ Shigeto Yoshida and Ángel Abraham Ucan Dzul (compilers), *Diccionario de Uso de
 INEA, *Diccionario bilingüe maya-español-maya* (1998), forbids copying it, even in part, and Javier Abelardo Gómez Navarrete, *Diccionario introductorio español-maya, maya-español* (Universidad de Quintana Roo, 2009), states no licence. **We have no permission from either.** Only their words are here, with short meanings and credit, and none of their sentences. If one of them objects, take its code (`yua-1998` or `yua-2009`) out of the `fuentes` column of `yua_palabras.tsv`, delete the rows left without a source, and run `unir_maya.py`.
 
 The spelling choices, the joining of repeated words and the English are ours. **The CC BY-NC-SA licence below is for the Nahuatl data, not for `data/maya/`.**
+
+### Wixárika
+
+Juan B. McIntosh and José Grimes, *Niuqui 'Iquisicayari. Vocabulario huichol-castellano, castellano-huichol* (Instituto Lingüístico de Verano, 1954, re-edited 1995-96), and Juan McIntosh, *Vocabulario médico* (La Piedra Gorda, Nayarit, c. 1950), are © SIL International under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). All the sentences come from them. We changed the spelling, joined repeated words, corrected slips in the Spanish and added English.
+
+These have no licence for reuse, and **we have no permission from their owners**. Only their words are here, with short meanings and credit, and none of their sentences:
+
+- `hch-1981`: José E. Grimes with Pedro de la Cruz Avila, José Carrillo Vicente, Filiberto Díaz, Román Díaz, Antonio de la Rosa and Toribio Rentería, *El huichol: apuntes sobre el léxico* (Cornell University, 1981), © Joseph E. Grimes
+- `hch-2007`: Francisco Benítez De la Cruz and Gabino Medina Carrillo (compilers), *Matɨari niukitɨarika. Mi primer vocabulario wixárika-español* (Universidad Pedagógica Nacional, Unidad 145 Zapopan, and Secretaría de Educación Jalisco, 2007)
+- `hch-2018`: Stefanie Ramos Bierge, Félix López and Julián Carrillo Díaz, *El origen de la mujer: un relato de la cosmogonía huichol (wixárika)* (Tlalocan XXIII, UNAM, 2018)
+- `hch-glosario`: *Cuitïrica Není, Wixárika, Glosario*, no author given; it adds no word that the 1954 vocabulary lacks
+
+If one of them objects, take its code out of the `fuentes` column of `hch_palabras.tsv`, delete the rows left without a source, and run `unir_wixarika.py`. The words of the two SIL vocabularies, their sentences and our English for them are shared under the same CC BY-NC-SA licence: credit, no commercial use, no ads.
 
 ### Nahuatl
 
