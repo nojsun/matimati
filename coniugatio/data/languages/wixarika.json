@@ -10,7 +10,7 @@
   "status": "available",
   "order": 8,
   "series": "cempasuchil",
-  "summary": "Lengua yuto-nahua de la Sierra Madre Occidental. Sus hablantes la llaman wixárika o wixaritari niukiyari; en español se le dice huichol.",
+  "summary": "Lengua yuto-nahua de la Sierra Madre Occidental. Sus hablantes la llaman wixárika o Wiixáarika Níukiyáari; en español se le dice huichol.",
   "lang_code": "hch",
   "conjugator": {
     "label": "Verbo",
@@ -60,7 +60,7 @@
   },
   "about": [
     "El wixárika, o huichol, es una lengua de la familia yuto-nahua, pariente cercana del náyeri (cora). Se habla en la Sierra Madre Occidental, en el norte de Jalisco y en partes de Nayarit, Durango y Zacatecas, por unas 60 000 personas.",
-    "Sus hablantes se llaman a sí mismos wixaritari (singular wixárika) y a su lengua wixárika o wixaritari niukiyari. Las comunidades principales son San Andrés Cohamiata (Tateikie), Santa Catarina (Tuapuritari) y San Sebastián (Wautia). Cada año peregrinan a Wirikuta, en San Luis Potosí.",
+    "Sus hablantes se llaman a sí mismos wixaritari (singular wixárika) y a su lengua wixárika o Wiixáarika Níukiyáari. Las comunidades principales son San Andrés Cohamiata (Tateikie), Santa Catarina (Tuapuritari) y San Sebastián (Wautia). Cada año peregrinan a Wirikuta, en San Luis Potosí.",
     "Es una lengua muy polisintética: un solo verbo puede reunir más de veinte piezas, que dicen quién lo hace, a quién, dónde, cómo, cuántas veces y con qué certeza. Muchos verbos cambian de raíz según el número del sujeto o si la acción ya terminó: mie «va», hu «van», tɨa «se fue», kɨ «se fueron»."
   ],
   "orthography": {
